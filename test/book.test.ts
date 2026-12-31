@@ -89,6 +89,29 @@ describe('the split a scholar would choose is among those offered', () => {
   })
 })
 
+describe('my own pace', () => {
+  it('plays back at the tapped speed, chant on or off, whatever the speed was before', async () => {
+    vi.useFakeTimers()
+    const store = new Map<string, string>()
+    vi.stubGlobal('Audio', class { pause() {} play() { return Promise.resolve() } removeAttribute() {} })
+    vi.stubGlobal('window', globalThis); vi.stubGlobal('localStorage', { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => store.set(k, v) })
+    const make = () => new Player(build(raw as unknown as RawBook, timings as unknown as Timings, (f) => f))
+    const p = make()
+    p.setOptions({ voice: false, rate: 0.6 }); p.startPace()
+    await vi.advanceTimersByTimeAsync(9000); p.tap()                         // a slow start is not the reader’s pace
+    for (let i = 1; i < 4; i++) { await vi.advanceTimersByTimeAsync(p.lines[i].dur * 1500); p.tap() }
+    p.finishPace()
+    const q = make(); q.setOptions({ voice: false, rate: 'mine' })           // remembered
+    for (const i of [0, 2, 10, 21]) expect(q.speed(i)).toBeCloseTo(1 / 1.5, 1)
+    void q.play()
+    await vi.advanceTimersByTimeAsync(q.lines[0].dur * 1500 - 300); expect(q.view.line).toBe(0)
+    expect(q.view.t / q.lines[0].dur).toBeGreaterThan(0.9)                   // the fill has kept step
+    await vi.advanceTimersByTimeAsync(600); expect(q.view.line).toBe(1)
+    q.pause(); q.setOptions({ voice: true }); expect(q.speed(5)).toBeCloseTo(1 / 1.5, 1)
+    vi.useRealTimers(); vi.unstubAllGlobals()
+  })
+})
+
 describe('chant switched off', () => {
   it('keeps the chant’s timing and never loads its sound', async () => {
     vi.useFakeTimers()
@@ -131,11 +154,6 @@ describe('silent timing', () => {
     expect(wordMatras(['नमः'], 'sa')).toEqual([3])
     expect(wordMatras(['देवि'], 'sa')).toEqual([3])
     expect(wordMatras(['सर्व'], 'sa')).toEqual([3])
-  })
-  it('fits a saved pace', () => {
-    const e = estimate(['சீதக்', 'களபச்'], 'ta', 4)
-    expect(e.dur).toBeCloseTo(4)
-    expect(e.times[1][0]).toBeCloseTo(e.times[0][1])
   })
 })
 

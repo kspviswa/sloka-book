@@ -36,11 +36,10 @@ export function wordMatras(words: string[], lang: Lang): number[] {
 export const MATRA = { sa: 0.21, ta: 0.26 }
 
 /** Timings for a line that has no recording. The last 0.5 s is the breath at the line end. */
-export function estimate(words: string[], lang: Lang, dur?: number): { dur: number; times: [number, number][] } {
+export function estimate(words: string[], lang: Lang): { dur: number; times: [number, number][] } {
   const m = wordMatras(words, lang)
   const total = m.reduce((a, b) => a + b, 0)
-  const breath = dur ? Math.min(0.5, dur * 0.1) : 0.5
-  const sung = dur ? dur - breath : total * MATRA[lang]
+  const breath = 0.5, sung = total * MATRA[lang]
   let at = 0
   const times = m.map((x): [number, number] => { const s = at; at += (x / total) * sung; return [s, at] })
   return { dur: sung + breath, times }

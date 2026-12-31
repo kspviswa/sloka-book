@@ -1,7 +1,8 @@
 import type { Book, Line } from './types'
-import { estimate } from './metre'
 
-export interface Options { rate: number; repeat: number; turn: boolean; /** false: recorded lines scroll in time, unheard */ voice: boolean }
+/** A multiple of the standard timing, or the reader’s own tapped pace. */
+export type Rate = number | 'mine'
+export interface Options { rate: Rate; repeat: number; turn: boolean; /** false: recorded lines scroll in time, unheard */ voice: boolean }
 export interface View {
   line: number
   /** seconds into the line, at normal speed */ t: number
@@ -26,11 +27,13 @@ export class Player {
   private loaded = -1
   private token = 0
   private taps: number[] = []
+  /** seconds for each line, as tapped */ private saved: number[]
   /** Workbench plays one verse and stops. Undefined plays to the end of the book. */
   private range?: [number, number]
 
   constructor(public book: Book) {
-    this.lines = this.withPace()
+    this.lines = book.lines
+    this.saved = this.readPace()
     this.el.preservesPitch = true
     this.el.onended = () => { if (this.view.playing && this.view.phase === 'chant') this.lineDone() }
   }
@@ -38,15 +41,15 @@ export class Player {
   get = () => this.view
   private set(v: Partial<View>) { this.view = { ...this.view, ...v }; this.subs.forEach((f) => f()) }
 
-  private withPace(): Line[] {
-    let saved: number[] = []
-    try { saved = JSON.parse(localStorage.getItem(paceKey(this.book.id)) ?? '[]') } catch { /* use the default pace */ }
-    return this.book.lines.map((l) => ((l.audio && this.opt.voice) || !(saved[l.i] > 0) ? l : { ...l, ...estimate(l.words.map((w) => w.w), this.book.lang, saved[l.i]) }))
+  private readPace(): number[] {
+    try { const x = JSON.parse(localStorage.getItem(paceKey(this.book.id)) ?? '[]'); return Array.isArray(x) && x.length === this.lines.length && x.every((n) => n > 0) ? x : [] } catch { return [] }
   }
-  /** Nothing is chanted, so the reader’s own pace can apply. */
-  get silent() { return !this.opt.voice || !this.book.lines.some((l) => l.audio) }
-  get hasPace() { return localStorage.getItem(paceKey(this.book.id)) !== null }
-  clearPace() { localStorage.removeItem(paceKey(this.book.id)); this.lines = this.withPace(); this.set({ t: 0 }) }
+  get hasPace() { return this.saved.length > 0 }
+  /** How fast a line runs against its own timing. Fill, scroll and chant all follow this one number. */
+  speed(i = this.view.line) {
+    if (this.opt.rate !== 'mine') return this.opt.rate
+    return this.hasPace ? this.lines[i].dur / this.saved[i] : 1
+  }
 
   /** Whole-file fetch, so the offline cache can keep it. */
   private url(i: number): Promise<string> | undefined {
@@ -64,12 +67,9 @@ export class Player {
   setOptions(o: Partial<Options>) {
     const voice = this.opt.voice
     this.opt = { ...this.opt, ...o }
-    this.el.playbackRate = this.opt.rate
+    this.el.playbackRate = this.speed()
     if (this.opt.voice !== voice) {
       // Carry on from the same place in the line, whichever clock takes over.
-      const at = this.view.t / this.lines[this.view.line].dur
-      this.lines = this.withPace()
-      this.view = { ...this.view, t: at * this.lines[this.view.line].dur }
       this.last = performance.now()
       if (!this.opt.voice) { this.token++; this.el.pause() } else if (this.view.playing && this.view.phase === 'chant') void this.sound()
     }
@@ -103,7 +103,7 @@ export class Player {
       if (my !== this.token) return
       if (this.loaded !== i) { this.el.src = url; this.loaded = i }
       if (Math.abs(this.el.currentTime - this.view.t) > 0.15 || this.el.ended) this.el.currentTime = this.view.t
-      this.el.playbackRate = this.opt.rate
+      this.el.playbackRate = this.speed()
       await this.el.play()
       this.url(i + 1)?.catch(() => {})
     } catch {
@@ -114,7 +114,7 @@ export class Player {
   }
 
   private tick = () => {
-    const now = performance.now(), dt = ((now - this.last) / 1000) * this.opt.rate
+    const now = performance.now(), dt = ((now - this.last) / 1000) * this.speed()
     this.last = now
     const { line, t, phase } = this.view, l = this.lines[line]
     if (phase === 'turn') { if (t + dt >= l.dur) this.next(); else this.set({ t: t + dt }) }
@@ -137,21 +137,33 @@ export class Player {
   }
   seek = (line: number) => { if (!this.view.pace) this.go(Math.max(0, Math.min(this.lines.length - 1, line))) }
 
-  // ---- set your own pace (silent books) ----
+  // ---- set your own pace ----
   startPace() {
     this.pause(); this.taps = []
     this.set({ line: 0, t: 0, phase: 'chant', pace: true })
     this.last = performance.now()
     this.timer = window.setInterval(() => this.set({ t: (performance.now() - this.last) / 1000 }), 40)
   }
-  tap = () => {
+  /** End of a line. True once the whole text has been timed. */
+  tap = (): boolean => {
     const now = performance.now()
     this.taps.push(Math.max(0.6, (now - this.last) / 1000)); this.last = now
-    if (this.view.line + 1 < this.lines.length) return this.set({ line: this.view.line + 1, t: 0 })
+    if (this.view.line + 1 >= this.lines.length) return this.finishPace()
+    this.set({ line: this.view.line + 1, t: 0 })
+    return false
+  }
+  get tapped() { return this.taps.length }
+  /** Lines not yet recited take the average pace of those that were. */
+  finishPace(): boolean {
+    const sum = (x: number[]) => x.reduce((a, b) => a + b, 0), ratio = (from: number) => sum(this.taps.slice(from)) / sum(this.lines.slice(from, this.taps.length).map((l) => l.dur))
+    // The first line also holds the moment taken to begin, so it is never slower than the rest.
+    if (this.taps.length > 1) this.taps[0] = Math.min(this.taps[0], ratio(1) * this.lines[0].dur)
+    const all = ratio(0)
+    this.saved = this.lines.map((l, i) => +(this.taps[i] ?? all * l.dur).toFixed(2))
+    try { localStorage.setItem(paceKey(this.book.id), JSON.stringify(this.saved)) } catch { /* storage is off; keep for this visit */ }
     clearInterval(this.timer)
-    localStorage.setItem(paceKey(this.book.id), JSON.stringify(this.taps.map((x) => +x.toFixed(2))))
-    this.lines = this.withPace()
     this.set({ pace: false, line: 0, t: 0 })
+    return true
   }
   cancelPace() { clearInterval(this.timer); this.set({ pace: false, line: 0, t: 0 }) }
 

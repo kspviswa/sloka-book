@@ -12,7 +12,7 @@ interface Picked { word: Word; at: string; n: number }
 
 /** The whole text line by line with its meaning. Any word opens, piece by piece, down to its root. */
 export function Workbench({ book, player, v, scripts, busy, openVerses, openAbout }: ModeProps) {
-  const { rate, control } = Speed()
+  const { rate, control } = Speed(player)
   const [repeat, setRepeat] = useSaved('repeat', 1), [turn, setTurn] = useSaved('turn', false)
   const [picked, setPicked] = useState<Picked>()
   const [practise, setPractise] = useState<{ word: Word; parts: [string, string][] }>()

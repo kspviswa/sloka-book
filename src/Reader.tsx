@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { findArt } from './books'
 import { Dialog } from './Dialog'
-import { Player } from './player'
+import { Player, type Rate } from './player'
 import { Recital } from './Recital'
 import { useSaved } from './settings'
 import { SCRIPT_NAMES, scriptsFor, show } from './translit'
@@ -78,9 +78,10 @@ export function Progress({ at, label }: { at: number; label: string }) {
   return <div className="progress"><span style={{ transform: `scaleX(${Math.min(1, at)})` }} /><p>{label}</p></div>
 }
 
-export function Speed() {
-  const [rate, setRate] = useSaved('rate', 1)
-  return { rate, control: <label>Speed<select value={rate} onChange={(e) => setRate(+e.target.value)}>{[0.6, 0.7, 0.8, 0.9, 1, 1.15, 1.3, 1.5].map((r) => <option key={r} value={r}>{r}×</option>)}</select></label> }
+export function Speed(player: Player) {
+  const [saved, setRate] = useSaved<Rate>('rate', 1)
+  const rate = saved === 'mine' && !player.hasPace ? 1 : saved
+  return { rate, setRate, control: <label>Speed<select value={rate} onChange={(e) => setRate(e.target.value === 'mine' ? 'mine' : +e.target.value)}>{player.hasPace && <option value="mine">My pace</option>}{[0.6, 0.7, 0.8, 0.9, 1, 1.15, 1.3, 1.5].map((r) => <option key={r} value={r}>{r}×</option>)}</select></label> }
 }
 
 const Icon = ({ d }: { d: string }) => <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d={d} fill="currentColor" /></svg>

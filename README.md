@@ -2,7 +2,7 @@
 
 A static web app for following, reciting and understanding slokas.
 
-- **Recital** scrolls the whole text in time with the chant, or at your own pace for silent books. The chant and the tambura switch on and off separately, so you can recite on your own over the drone.
+- **Recital** scrolls the whole text in time with the chant, or at a pace you tap in yourself. The chant and the tambura switch on and off separately, so you can recite on your own over the drone.
 - **Workbench** shows every line with its meaning. Tap a word to hear it, then break it down piece by piece to its root.
 
 ```bash

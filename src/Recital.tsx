@@ -9,7 +9,7 @@ import type { Book, Line, Script } from './types'
 
 /** The whole text on one long scroll, moving in time with the chant. */
 export function Recital({ book, player, v, scripts, busy, openVerses, openAbout }: ModeProps) {
-  const { rate, control } = Speed()
+  const { rate, setRate, control } = Speed(player)
   const [voice, setVoice] = useSaved('voice', true)
   const chanted = book.lines.some((l) => l.audio)
   const [pace, setPace] = useState(false)
@@ -36,7 +36,7 @@ export function Recital({ book, player, v, scripts, busy, openVerses, openAbout 
       if (performance.now() < heldUntil.current) { pos = el.scrollTop; return }
       const { line, t, pace } = player.view, l = player.lines[line], a = place(line)
       const b = line + 1 < player.lines.length ? place(line + 1) : a
-      const left = l.dur - t, k = still || pace ? 0 : Math.max(0, 1 - left / 0.5)
+      const left = (l.dur - t) / player.speed(line), k = still || pace ? 0 : Math.max(0, 1 - left / 0.5)
       // The title page stays up until the recital begins.
       const goal = line === 0 && t === 0 && !player.view.playing ? 0 : a + (b - a) * k * k * 0.5 - el.clientHeight * 0.4
       const target = Math.max(0, Math.min(el.scrollHeight - el.clientHeight, goal))
@@ -53,9 +53,10 @@ export function Recital({ book, player, v, scripts, busy, openVerses, openAbout 
   useEffect(() => { heldUntil.current = 0 }, [v.playing, v.line])
 
   const seek = (i: number) => { heldUntil.current = 0; player.seek(i) }
+  const tap = () => { if (player.tap()) setRate('mine') }
   const back = v.line > 0 ? () => seek(v.line - 1) : undefined
   const next = v.line + 1 < player.lines.length ? () => seek(v.line + 1) : undefined
-  useKeys(!busy && !pace, v.pace ? player.tap : player.toggle, back, next)
+  useKeys(!busy && !pace, v.pace ? tap : player.toggle, back, next)
   const verse = player.lines[v.line].verse
   const pictures = useMemo(() => hasArt(book), [book])
 
@@ -88,7 +89,8 @@ export function Recital({ book, player, v, scripts, busy, openVerses, openAbout 
         {v.error && <p className="err" role="alert">{v.error}</p>}
         {v.pace ? (
           <div className="transport">
-            <button className="play wide" onClick={player.tap}>{next ? 'Finished this line' : 'Finish'}</button>
+            <button className="play wide" onClick={tap}>{next ? 'Finished this line' : 'Finish'}</button>
+            {next && player.tapped > 1 && <button className="plain" onClick={() => { player.finishPace(); setRate('mine') }}>Use this pace</button>}
             <button className="plain" onClick={() => player.cancelPace()}>Cancel</button>
           </div>
         ) : (
@@ -101,7 +103,7 @@ export function Recital({ book, player, v, scripts, busy, openVerses, openAbout 
               <Transport playing={v.playing} toggle={player.toggle} back={back} next={next} unit="line" />
               <div className="tools right">
                 {control}
-                {player.silent && <button onClick={() => { player.pause(); setPace(true) }}>Set my pace</button>}
+                <button onClick={() => { player.pause(); setPace(true) }}>Set my pace</button>
                 <button onClick={openVerses}>Verses</button>
                 <button onClick={openAbout}>About</button>
               </div>
@@ -111,10 +113,9 @@ export function Recital({ book, player, v, scripts, busy, openVerses, openAbout 
       </footer>
       {pace && (
         <Dialog title="Set my pace" onClose={() => setPace(false)}>
-          <p>Recite the whole text once, tapping at the end of each line. The text will then scroll at your speed.</p>
+          <p>Recite aloud and tap at the end of each line. Three or four lines are enough, or go to the end to time every line. Speed then changes to “My pace”, and the chant follows it too if it is on.</p>
           <div className="actions">
             <button className="gold-btn" onClick={() => { setPace(false); player.startPace() }}>Start reciting</button>
-            {player.hasPace && <button className="plain" onClick={() => { player.clearPace(); setPace(false) }}>Use the standard pace</button>}
           </div>
         </Dialog>
       )}
