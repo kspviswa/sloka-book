@@ -69,7 +69,7 @@ The Workbench opens each word down to its roots. Nothing about any particular te
 .models/venv/bin/python tools/lexicon.py <book id>
 ```
 
-It writes `books/<book id>/words.json`. Sandhi rules are run backwards to find every way a word can be cut, and a cut is kept only if each piece is a word the grammar can form and the dictionary knows. The app shows all of them, because grammar says what is possible, not what the poet meant. One is marked "Most likely", using the word frequencies that Vidyut learned from the Digital Corpus of Sanskrit. Run `tools/render.py <book id>` afterwards to give every piece a voice.
+It writes `books/<book id>/words.json`. Sandhi rules are run backwards to find every way a word can be cut, and a cut is kept only if each piece is a word the grammar can form and the dictionary knows. The app shows all of them, because grammar says what is possible, not what the poet meant. They are ordered by the word frequencies that Vidyut learned from the Digital Corpus of Sanskrit. That order is a guess, and the app says so: Vidyut does not work out compounds (samāsa). Run `tools/render.py <book id>` afterwards to give every piece a voice.
 
 ## Pictures
 

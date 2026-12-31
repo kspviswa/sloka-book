@@ -156,7 +156,6 @@ a { color: var(--zari); text-underline-offset: .2em; }
 .piece.root { background: var(--zari); color: var(--ink); } .piece.root .sub { color: inherit; } button.piece.root:hover { background: var(--zari-hi) !important; }
 .piece.ending, .piece.prefix { background: none; box-shadow: inset 0 0 0 1.5px var(--silk-4); }
 .likely { border: 2px solid var(--zari); border-radius: 14px; padding: .75rem; background: color-mix(in srgb, var(--zari) 9%, transparent); }
-.tag { width: fit-content; margin-bottom: .6rem; padding: .1rem .65rem; border-radius: 99px; background: var(--zari); color: var(--ink); font-size: .95rem; font-weight: 500; }
 .join { font-size: 1rem; color: var(--soft); margin-top: .35rem; }
 .fold summary { min-height: 40px; line-height: 1.35; padding: .55rem 0 .3rem; cursor: pointer; color: var(--soft); } .fold summary:hover { color: var(--pale); } .uses { margin: 0 0 .5rem; padding-left: 1.2rem; color: var(--soft); }
 .rules ol { list-style: none; margin: .4rem 0; padding: 0 0 0 1rem; border-left: 1.5px solid var(--zari-dim); display: grid; gap: .7rem; } .rules li { display: grid; line-height: 1.4; } .rules li > :first-child { font-size: 1.2rem; }
