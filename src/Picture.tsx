@@ -33,9 +33,3 @@ export function Easel({ book, line }: { book: Book; line: number }) {
     </figure>
   )
 }
-
-/** Above a verse in the Workbench, only where a new picture begins. */
-export function VerseArt({ book, first, last }: { book: Book; first: number; last: number }) {
-  const all = pictures(book), fresh = all.slice(first, last + 1).filter((x, k, a) => x && x !== (k ? a[k - 1] : all[first - 1]))
-  return fresh.length ? <figure className="art"><div>{fresh.map((x) => <img key={x} src={x} loading="lazy" alt="" />)}</div>{book.artCredit && <figcaption>{book.artCredit}</figcaption>}</figure> : null
-}
