@@ -1,0 +1,8 @@
+# Section title
+प्रथमं वाक्यम्
+> Translation of the first line.
+द्वितीयं वाक्यम्
+> Translation of the second line.
+
+तृतीयं वाक्यम्
+> A blank line starts a new verse.

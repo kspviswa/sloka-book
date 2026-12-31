@@ -1,0 +1,30 @@
+{
+ "id": "folder-name",
+ "order": 100,
+ "lang": "sa",
+ "title": "पुस्तकनाम",
+ "name": "Name in English",
+ "about": "One or two sentences: what the text is, and where it comes from.",
+ "metre": "anuṣṭubh",
+ "art": "deity",
+ "sources": [
+  { "for": "Sanskrit text", "title": "Title of the edition or page", "by": "Editor or site", "url": "https://example.org/", "licence": "Public domain", "note": "Anything a reader should know, such as what you compared it with." },
+  { "for": "English translation", "title": "Title of the translation", "by": "Translator (year)", "url": "https://example.org/", "licence": "Public domain" }
+ ],
+ "sections": [
+  {
+   "title": "Section title",
+   "art": "deity/form",
+   "verses": [
+    {
+     "n": "1",
+     "en": ["Translation of the first line.", "Translation of the second line."],
+     "lines": [
+      [{ "w": "प्रथमं", "g": "meaning of this word in this verse" }, { "w": "वाक्यम्" }],
+      [{ "w": "द्वितीयं" }, { "w": "वाक्यम्" }]
+     ]
+    }
+   ]
+  }
+ ]
+}

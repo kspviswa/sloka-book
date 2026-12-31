@@ -24,13 +24,17 @@ from vidyut.prakriya import Dhatu, Vyakarana
 sys.setrecursionlimit(10000)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = f"{ROOT}/.models/vidyut-data"
-slp = lambda s: transliterate(s, Scheme.Devanagari, Scheme.Slp1)
+NASAL = {**dict.fromkeys("kKgG", "N"), **dict.fromkeys("cCjJ", "Y"), **dict.fromkeys("wWqQ", "R"), **dict.fromkeys("tTdD", "n"), **dict.fromkeys("pPbB", "m")}
+def norm(s):
+    """One spelling for each word: a dot before a stop is that stop's own nasal, and an avagraha after long a only marks the join."""
+    return re.sub(r"M(?=([kKgGcCjJwWqQtTdDpPbB]))", lambda m: NASAL[m.group(1)], s.replace("A''", "A").replace("A'", "A"))
+slp = lambda s: norm(transliterate(s.replace("ॐ", "ओम्"), Scheme.Devanagari, Scheme.Slp1))
 deva = lambda s: transliterate(s, Scheme.Slp1, Scheme.Devanagari)
 name = lambda x: repr(x).split(".")[-1]
 kosha, grammar = Kosha(f"{DATA}/kosha"), Vyakarana()
 VOWELS = set("aAiIuUfFxXeEoO")
 
-sutra = {r["code"]: r["text"] for r in csv.DictReader(open(f"{DATA}/prakriya/sutrapatha.tsv"), delimiter="\t")}
+sutra = {r["code"]: r["text"] for f in ("varttikas", "sutrapatha") for r in csv.DictReader(open(f"{DATA}/prakriya/{f}.tsv"), delimiter="\t")}
 sandhi = defaultdict(set)
 for r in csv.DictReader(open(f"{DATA}/sandhi/rules.csv")):
     sandhi[r["result"].replace(" ", "")].add((r["first"], r["second"]))
@@ -56,21 +60,22 @@ senses, verbs = defaultdict(list), defaultdict(list)          # nouns and the re
 for r in csv.DictReader(open(f"{ROOT}/.models/sources/dcs-dictionary.csv"), delimiter="\t"):
     if r["word"] and r["meanings"]:
         m = tidy(r["meanings"]); m = [x for x in m if not NAME.match(x)] or m[:3]          # a name counts only if nothing else is meant
-        if m := [x for x in m if (r["grammar"] or "")[:1].isdigit() or not x.startswith("to ")]: (verbs if (r["grammar"] or "")[:1].isdigit() else senses)[transliterate(r["word"], Scheme.Iast, Scheme.Slp1)].append(m)
+        if m := [x for x in m if (r["grammar"] or "")[:1].isdigit() or not x.startswith("to ")]: (verbs if (r["grammar"] or "")[:1].isdigit() else senses)[norm(transliterate(r["word"], Scheme.Iast, Scheme.Slp1))].append(m)
 senses, verbs = dict(senses), dict(verbs)
+senses.setdefault("om", [["the sacred syllable", "so be it"]])                              # the corpus dictionary has no entry for it
 
 # How often each word occurs in real texts: log10 frequencies Vidyut learned from the Digital Corpus of Sanskrit.
 _m = msgpack.unpackb(open(f"{DATA}/cheda/model.msgpack", "rb").read(), object_pairs_hook=tuple, strict_map_key=False, use_list=False)
 _by = {}
 for (i, kind), p in _m[4]: _by.setdefault(i, {})[kind] = p
-seen_as, RARE = {w: _by[i] for w, i in _m[3] if i in _by}, -7.0        # RARE: rarer than anything counted
+seen_as, RARE = {norm(w): _by[i] for w, i in _m[3] if i in _by}, -7.0        # RARE: rarer than anything counted
 FREQ, BASE = 0.5, 1.0       # how much real use counts against the general preferences below
 CLOSE = 3.2                  # a split is suggested over a dictionary word only if it scores this near
 FRONT, VOICED = 0.6, 0.6     # a compound's front is a bare stem (2.4.71); no word ends in a voiced stop (8.4.56)
 
 
 def rarity(kind, *lemmas):
-    return -max((seen_as.get(l, {}).get(kind, RARE) for l in lemmas if l), default=RARE)
+    return -max((seen_as.get(norm(l), {}).get(kind, RARE) for l in lemmas if l), default=RARE)
 
 
 # ---- closed sets from the grammar itself ----
@@ -109,17 +114,18 @@ shown = lambda w: w[:-1] + {"s": "H", "M": "m"}.get(w[-1], w[-1])               
 
 @lru_cache(None)
 def entries(w):
-    return tuple(kosha.get(final(w)) or (kosha.get(w[:-1] + "r") if w[-1] == "H" else []))
+    dotted = re.sub(r"[NYRnm](?=[kKgGcCjJwWqQtTdDpPbB])", "M", final(w))                      # the database may list either spelling
+    return tuple(kosha.get(final(w)) or kosha.get(dotted) or (kosha.get(w[:-1] + "r") if w[-1] == "H" else []))
 
 
 stems = {}
 def stem_of(p):
     """The stem of a noun entry. For words made from a root the database names only the root, so derive it."""
-    if not hasattr(p, "krt"): return p.lemma
+    if not hasattr(p, "krt"): return norm(p.lemma)
     k = repr(p)
     if k not in stems:
-        try: stems[k] = grammar.derive(p)[0].text
-        except Exception: stems[k] = p.lemma
+        try: stems[k] = norm(grammar.derive(p)[0].text)
+        except Exception: stems[k] = norm(p.lemma)
     return stems[k]
 
 
@@ -211,7 +217,7 @@ def loose(s):
     """For a long word with no complete reading: allow one irregular piece at the front, as short as the rest allows."""
     best = []
     for a, b, j, r in cuts_raw(s):
-        if len(a) < 4 or not b or len(b) >= len(s) or b[0] == "'" or not j: continue
+        if len(a) < 4 or len(a) > 1 and a[-1] in VOWELS and a[-2] in VOWELS or not b or len(b) >= len(s) or b[0] == "'" or not j: continue
         cb = total(b)
         if cb is not None and cb < 4.5: best.append((cb + .5 * len(a), a, b, (j, r)))
     return sorted(best, key=lambda x: x[0])[:3]
@@ -236,14 +242,15 @@ def rules(entry, want):
     """Panini's rules from the pieces to the finished form."""
     try: ps = grammar.derive(entry)
     except Exception: return None
-    p = next((p for p in ps if final(p.text) == final(want)), None)
+    p = next((p for p in ps if final(norm(p.text)) == final(norm(want))), None)
     if not p: return None
     out, prev = [], None
     for s in p.history:
         bits = [plain(getattr(x, "text", x)) for x in s.result]
         now = "".join(bits)
-        if now != prev and s.code in sutra:
-            used[s.code] = deva(sutra[s.code]); out.append([s.code, " + ".join(deva(b) for b in bits if b)])
+        if now != prev and (s.code in sutra or s.code.count(".") == 3):                       # x.y.z.n is a varttika
+            if s.code in sutra: used[s.code] = deva(sutra[s.code])
+            out.append([s.code, " + ".join(deva(b) for b in bits if b)])
         prev = now
     return out
 
@@ -292,6 +299,7 @@ class Book:
     def do_cuts(self, w, last):
         out = []
         for _, a, b, j in cuts(w, last):
+            if last and w[-1] == "o" and b[-1] == "s": continue                              # shown under the word in -as
             left = self.key(a, False)
             right = self.add(deva(shown(b)) if last else "=" + deva(b)) if last or b in senses else self.add("~" + deva(b))
             out.append([left, right, join_note(j, a, b)])
@@ -304,6 +312,10 @@ class Book:
         if f in SHORT:
             base, fulls, code = SHORT[f]; used[code] = deva(sutra[code])
             o["short"] = [[self.add(deva(shown(x))) for x in fulls], code]
+        # -as is said -o before a voiced sound; show the word itself first
+        if w[-1] == "o" and total(w[:-1] + "as") is not None:
+            used["6.1.114"] = deva(sutra["6.1.114"]); o["short"] = [[self.add(deva(shown(w[:-1] + "as")))], "6.1.114"]
+            if not any(usable(e) for e in entries(w)): return o
         for e in entries(w):
             if not usable(e): continue
             if hasattr(e, "dhatu_entry"):
@@ -384,7 +396,7 @@ def tokens(book):
 
 
 if __name__ == "__main__":
-    ids = sys.argv[1:] or [os.path.basename(os.path.dirname(p)) for p in glob.glob(f"{ROOT}/books/*/book.json")]
+    ids = sys.argv[1:] or [os.path.basename(os.path.dirname(p)) for p in glob.glob(f"{ROOT}/books/[!_]*/book.json")]
     for i in ids:
         book = json.load(open(f"{ROOT}/books/{i}/book.json"))
         if book["lang"] != "sa": continue

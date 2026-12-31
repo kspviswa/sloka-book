@@ -47,6 +47,16 @@ a.cover:hover { transform: translateY(-6px) rotate(-.4deg); box-shadow: 0 28px 3
 .under { display: flex; flex-wrap: wrap; gap: 0 1rem; align-items: center; margin-top: .6rem; color: var(--soft); font-size: .98rem; } .under span { margin-right: auto; } .under button { min-height: 44px; } .under button:hover { color: var(--pale); text-decoration: underline; text-underline-offset: .25em; }
 .empty { margin-bottom: 2rem; max-width: 34rem; }
 
+.foot { margin-top: 2.5rem; } a { color: var(--zari); text-underline-offset: .2em; }
+
+/* ---- credits ---- */
+.credits { max-width: 46rem; margin: 0 auto; padding: 1rem clamp(1.25rem, 5vw, 3rem) 5rem; } .credits > .round { margin-left: -.8rem; }
+.credits h1 { font-size: clamp(2.4rem, 7vw, 4rem); line-height: 1.1; margin-top: 1rem; } .credits .lead { font-size: 1.25rem; color: var(--soft); margin-top: 1rem; }
+.credits section { margin-top: 3rem; } .credits h2 { font-size: 1.7rem; color: var(--zari); padding-bottom: .9rem; background: var(--temple) bottom left / 16px 10px repeat-x; margin-bottom: .75rem; }
+.credits article { margin-top: 1.5rem; } .credits h3 a { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .8rem; color: var(--pale); text-decoration: none; } .credits h3 .deva, .credits h3 .taml { font-size: 1.6rem; } .credits h3 a:hover { text-decoration: underline; }
+.credits ul { list-style: none; margin: 0; padding: 0; } .credits li, .sources dd { display: grid; gap: .1rem; } .credits li { padding: .9rem 0; } .credits li + li { border-top: 1px solid var(--silk-4); }
+.sources { margin: .75rem 0 0; display: grid; gap: .9rem; } .sources dt { color: var(--soft); } .sources dd { margin: 0; } .lic { color: var(--soft); }
+
 /* ---- reader ---- */
 .reader { height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
 .reader > header { display: flex; align-items: center; gap: .25rem 1rem; padding: max(.6rem, env(safe-area-inset-top)) 1.25rem .6rem .75rem; z-index: 3; }

@@ -1,10 +1,24 @@
-import type { Book } from './types'
+import type { Book, Voices } from './types'
 
 let ctx: AudioContext | undefined
 export const context = () => (ctx ??= new AudioContext())
 
 const sprites = new Map<string, Promise<AudioBuffer>>()
 let current: AudioBufferSourceNode | undefined
+
+const lists = new Map<string, Promise<void>>()
+/** The list of spoken words is long, so it is fetched when the first word is opened. */
+export function loadVoices(book: Book): Promise<void> {
+  if (!book.voices || book.say) return Promise.resolve()
+  const { url } = book.voices
+  let p = lists.get(url)
+  if (!p) {
+    p = fetch(url).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json() }).then((v: Voices) => { book.say = v })
+    p.catch(() => lists.delete(url))
+    lists.set(url, p)
+  }
+  return p
+}
 
 /** Roots are written √पूज्, stems =पूजित and prefixes प्र-; all are spoken plainly. Endings such as -क्त are not spoken. */
 const clipOf = (book: Book, text: string) => (text.startsWith('-') ? undefined : book.say?.clips[text.replace(/[√=~-]/g, '')])
@@ -13,11 +27,13 @@ export function hush() { try { current?.stop() } catch { /* already finished */ 
 
 /** Speak one word or part. Resolves when it ends, or at once if there is no clip. */
 export async function say(book: Book, text: string): Promise<void> {
+  const c = context()
+  void c.resume()                                   // must happen in the tap itself, before anything is fetched
+  await loadVoices(book)
   const clip = clipOf(book, text)
   if (!clip) return
-  const c = context()
-  void c.resume()
-  const url = book.say!.urls[clip[0]]
+  const url = book.voices!.file(book.say!.f[clip[0]])
+  if (!url) return
   let p = sprites.get(url)
   if (!p) {
     p = fetch(url).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.arrayBuffer() }).then((b) => c.decodeAudioData(b))

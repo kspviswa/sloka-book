@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { exportBook, findArt, hiddenIds, importBook, library, parseText, removeBook, restoreBuiltIn, saveBook } from './books'
 import type { Book, Lang } from './types'
+import { Credits } from './Credits'
 import { Reader } from './Reader'
 import { Dialog } from './Dialog'
 import { Emblem, silk } from './Emblem'
@@ -16,7 +17,8 @@ export function App() {
     return () => removeEventListener('hashchange', f)
   }, [])
   const book = books.find((b) => b.id === id)
-  useEffect(() => { document.title = book ? `${book.name} | Sloka Book` : 'Sloka Book' }, [book])
+  useEffect(() => { document.title = book ? `${book.name} | Sloka Book` : id === 'credits' ? 'Credits | Sloka Book' : 'Sloka Book' }, [book, id])
+  if (id === 'credits') return <Credits books={books} />
   return book ? <Reader key={book.id} book={book} workbench={workbench} /> : <Shelf books={books} reload={() => setBooks(library())} />
 }
 
@@ -56,6 +58,7 @@ function Shelf({ books, reload }: { books: Book[]; reload: () => void }) {
         <li><button className="cover add" onClick={() => setAdding(true)}><svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" /></svg>Add a book</button></li>
       </ul>
       {hidden > 0 && <button className="plain" onClick={() => { restoreBuiltIn(); reload() }}>Bring back removed books ({hidden})</button>}
+      <p className="foot"><a href="#/credits">Credits and thanks</a></p>
       {adding && <AddBook onClose={() => setAdding(false)} onAdded={() => { setAdding(false); reload() }} />}
       {removing && (
         <Dialog title={`Remove ${removing.name}?`} onClose={() => setRemoving(undefined)}>

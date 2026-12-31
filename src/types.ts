@@ -9,11 +9,14 @@ export interface RawWord {
 }
 export interface Word { w: string; g?: string }
 
+/** Where something came from, and whom to thank. `for` says what it gave: text, translation, voice. */
+export interface Source { for: string; title: string; by?: string; url?: string; licence?: string; note?: string }
+
 /** `en` holds one translation per line. */
-export interface RawVerse { n?: string; art?: string; en?: string[]; lines: RawWord[][] }
+export interface RawVerse { n?: string; /** only when it differs from the book’s */ metre?: string; art?: string; en?: string[]; lines: RawWord[][] }
 export interface RawBook {
   id: string; order?: number; lang: Lang; title: string; name: string; about?: string; metre?: string
-  art?: string; source?: string; voice?: string; vedic?: boolean
+  art?: string; sources?: Source[]; vedic?: boolean
   sections: { title?: string; art?: string; verses: RawVerse[] }[]
 }
 
@@ -21,8 +24,9 @@ export interface RawBook {
 export interface Timings {
   tonic?: number
   lines: { f: string; d: number; w: [number, number][] }[]
-  /** clip: file number, start, end */ say?: { f: string[]; clips: Record<string, [number, number, number]> }
 }
+/** voices.json: files, and for each word its file number, start and end */
+export interface Voices { f: string[]; clips: Record<string, [number, number, number]> }
 
 export interface Line {
   i: number; words: Word[]; verse: Verse
@@ -33,9 +37,10 @@ export interface Line {
 export interface Verse { i: number; n?: string; art: string[]; section: string; first: number }
 export interface Book {
   id: string; order: number; lang: Lang; title: string; name: string; about?: string; metre?: string
-  source?: string; voice?: string; art: string[]; custom: boolean; vedic: boolean
+  sources: Source[]; art: string[]; custom: boolean; vedic: boolean
   lines: Line[]; verses: Verse[]
   tonic?: number
-  say?: { urls: string[]; clips: Record<string, [number, number, number]> }
+  /** single words, once fetched */ say?: Voices
+  voices?: { url: string; file: (f: string) => string | undefined }
   /** where tools/lexicon.py’s breakdown of every word lives */ words?: string
 }

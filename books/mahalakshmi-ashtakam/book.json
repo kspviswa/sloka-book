@@ -7,8 +7,21 @@
  "about": "Eight verses in which Indra praises Lakshmi, with three closing verses on the fruit of reciting them.",
  "metre": "anuṣṭubh",
  "art": "lakshmi",
- "source": "Traditional text (Padma Purana tradition). English translation prepared for this app; not yet reviewed by a Sanskrit scholar.",
- "voice": "Vāgdhenu chant voice by Prof. Prathosh A P. Single words: Alpa.",
+ "sources": [
+  {
+   "for": "Sanskrit text",
+   "title": "महालक्ष्म्यष्टकम्",
+   "by": "Traditional, said to be from the Padma Purana",
+   "licence": "Public domain",
+   "url": "https://sa.wikisource.org/wiki/श्रीमहालक्ष्मी_अष्टकं",
+   "note": "Compared with the version on Sanskrit Wikisource, which writes some forms of address differently, such as देवी for देवि."
+  },
+  {
+   "for": "English translation",
+   "title": "Prepared for this app",
+   "note": "Not yet reviewed by a Sanskrit scholar."
+  }
+ ],
  "sections": [
   {
    "title": "The eight verses",

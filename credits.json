@@ -1,0 +1,137 @@
+[
+ {
+  "title": "Voice and chant",
+  "about": "The computer voices heard in the app.",
+  "items": [
+   {
+    "name": "Vāgdhenu",
+    "by": "Prof. Prathosh A P",
+    "gave": "The Sanskrit chant, line by line, following the metre.",
+    "licence": "Apache 2.0",
+    "url": "https://github.com/prathoshap/vagdhenu"
+   },
+   {
+    "name": "Vāgbodhinī",
+    "by": "Prof. Prathosh A P",
+    "gave": "The inspiration for learning to recite in a browser.",
+    "url": "https://prathosh.in/vagbodhini/"
+   },
+   {
+    "name": "Alpa",
+    "by": "77ethers",
+    "gave": "The voice that speaks single words and pieces. It is built on tiny-voca by n4ze3m.",
+    "licence": "Apache 2.0",
+    "url": "https://huggingface.co/77ethers/alpa"
+   },
+   {
+    "name": "IndicF5 and the Rasa recordings",
+    "by": "AI4Bharat, IIT Madras",
+    "gave": "The speech model beneath Vāgdhenu, and the recordings Alpa learned from.",
+    "licence": "MIT; CC BY 4.0",
+    "url": "https://huggingface.co/ai4bharat/IndicF5"
+   },
+   {
+    "name": "F5-TTS",
+    "by": "Yushen Chen and colleagues",
+    "gave": "The method IndicF5 is based on.",
+    "url": "https://github.com/SWivid/F5-TTS"
+   },
+   {
+    "name": "BigVGAN",
+    "by": "NVIDIA",
+    "gave": "Turns the model’s output into sound.",
+    "licence": "MIT",
+    "url": "https://huggingface.co/nvidia/bigvgan_v2_24khz_100band_256x"
+   }
+  ]
+ },
+ {
+  "title": "Grammar and meanings",
+  "about": "What opens a word down to its root.",
+  "items": [
+   {
+    "name": "Aṣṭādhyāyī",
+    "by": "Pāṇini",
+    "gave": "The rules themselves, still exact after some 2,400 years.",
+    "licence": "Public domain"
+   },
+   {
+    "name": "Vidyut",
+    "by": "Ambuda",
+    "gave": "Pāṇini’s rules as a program: word forms, roots, sandhi, and how often words are used.",
+    "licence": "MIT",
+    "url": "https://github.com/ambuda-org/vidyut"
+   },
+   {
+    "name": "ashtadhyayi.com",
+    "by": "Neelesh Bodas",
+    "gave": "The sūtras and list of roots that Vidyut carries.",
+    "licence": "MIT, shared with Vidyut",
+    "url": "https://ashtadhyayi.com"
+   },
+   {
+    "name": "Digital Corpus of Sanskrit",
+    "by": "Oliver Hellwig",
+    "gave": "The English word meanings, shortened here, and the texts Vidyut counted words in.",
+    "licence": "CC BY 4.0",
+    "url": "https://github.com/OliverHellwig/sanskrit"
+   },
+   {
+    "name": "Vidyut for the web",
+    "by": "siva-sh",
+    "gave": "Checks the texts when the app is tested.",
+    "licence": "MIT",
+    "url": "https://www.npmjs.com/package/@siva-sh/vidyut"
+   }
+  ]
+ },
+ {
+  "title": "Letters",
+  "about": "The typefaces on every page.",
+  "items": [
+   {
+    "name": "Tiro Devanagari Sanskrit",
+    "by": "Tiro Typeworks",
+    "gave": "Devanagari",
+    "licence": "SIL Open Font License",
+    "url": "https://github.com/TiroTypeworks/Indigo"
+   },
+   {
+    "name": "Noto Serif Tamil",
+    "by": "The Noto Project",
+    "gave": "Tamil",
+    "licence": "SIL Open Font License",
+    "url": "https://github.com/notofonts/tamil"
+   },
+   {
+    "name": "Gentium Book Plus",
+    "by": "SIL International",
+    "gave": "English and Roman Sanskrit",
+    "licence": "SIL Open Font License",
+    "url": "https://software.sil.org/gentium/"
+   }
+  ]
+ },
+ {
+  "title": "Making the app",
+  "items": [
+   {
+    "name": "React",
+    "gave": "The pages",
+    "licence": "MIT",
+    "url": "https://react.dev"
+   },
+   {
+    "name": "Vite, Vitest and vite-plugin-pwa",
+    "gave": "Building, testing and working offline",
+    "licence": "MIT",
+    "url": "https://vite.dev"
+   },
+   {
+    "name": "MLX, ONNX Runtime, librosa and FFmpeg",
+    "gave": "Running the voices, and matching each word to the chant",
+    "url": "https://github.com/ml-explore/mlx"
+   }
+  ]
+ }
+]

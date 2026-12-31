@@ -32,7 +32,9 @@ export function lexicon(book: Book): Promise<Lexicon> | undefined {
 /** Keys: `word`, `=stem`, `~unfinished stem`, `√root`, `-ending`, `prefix-`. */
 export const kindOf = (key: string): Kind => (key[0] === '√' ? 'root' : key[0] === '-' ? 'ending' : key.endsWith('-') ? 'prefix' : 'word')
 export const plain = (key: string) => key.replace(/^[=~]/, '')
-export const keyOf = (word: string) => word.replace(/[।॥,.\d]/g, '').replace(/ं$/, 'म्')
+const NASALS: [RegExp, string][] = [[/ं(?=[क-घ])/g, 'ङ्'], [/ं(?=[च-झ])/g, 'ञ्'], [/ं(?=[ट-ढ])/g, 'ण्'], [/ं(?=[त-ध])/g, 'न्'], [/ं(?=[प-भ])/g, 'म्']]
+/** The spelling tools/lexicon.py files a word under. */
+export const keyOf = (word: string) => NASALS.reduce((w, [dot, n]) => w.replace(dot, n), word.replaceAll('ॐ', 'ओम्').replace(/[।॥,.\d]/g, '').replace(/([ाआ])ऽ+/g, '$1').replace(/ं$/, 'म्'))
 export const opens = (e?: Entry) => !!e && !!(e.short || e.forms?.length || e.roots?.length || e.cuts?.length)
 
 /** The first senses of an entry, for a small card. */

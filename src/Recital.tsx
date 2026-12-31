@@ -1,7 +1,7 @@
 import { memo, useEffect, useMemo, useRef, useState } from 'react'
 import { Dialog } from './Dialog'
 import { Emblem } from './Emblem'
-import { hasArt, ink, Progress, Speed, Transport, useKeys, VerseArt, type ModeProps } from './Reader'
+import { hasArt, ink, placeOf, Progress, Speed, Transport, useKeys, VerseArt, type ModeProps } from './Reader'
 import { useSaved } from './settings'
 import { TamburaControl } from './TamburaControl'
 import { show } from './translit'
@@ -85,7 +85,7 @@ export function Recital({ book, player, v, scripts, busy, openVerses, openAbout 
         </div>
       </div>
       <footer>
-        <Progress at={(v.line + Math.min(1, v.t / player.lines[v.line].dur)) / player.lines.length} label={`Verse ${verse.n ?? verse.i + 1} of ${book.verses.length}`} />
+        <Progress at={(v.line + Math.min(1, v.t / player.lines[v.line].dur)) / player.lines.length} label={placeOf(book, verse)} />
         {v.error && <p className="err" role="alert">{v.error}</p>}
         {v.pace ? (
           <div className="transport">

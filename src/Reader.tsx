@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { findArt } from './books'
+import { Sources } from './Credits'
 import { Dialog } from './Dialog'
 import { Player, type Rate } from './player'
 import { Recital } from './Recital'
@@ -55,11 +56,12 @@ export function Reader({ book, workbench }: { book: Book; workbench: boolean }) 
       {panel === 'about' && (
         <Dialog title={book.name} onClose={() => setPanel(undefined)}>
           {book.about && <p>{book.about}</p>}
-          {book.metre && <p>Metre: {book.metre}.</p>}
+          {book.metre && <p>{book.metre.includes(',') ? 'Metres' : 'Metre'}: {book.metre}.</p>}
           {!book.lines.some((l) => l.audio) && <p>This book scrolls without a voice. The pace is worked out from long and short syllables.</p>}
-          {book.voice && <p>{book.voice} The chant is computer-generated.</p>}
-          {book.source && <p>{book.source}</p>}
-          {book.words && <p>Words are split by rule, with Vidyut by Ambuda, which implements Pāṇini’s grammar. Every split the rules allow is shown, and not all of them suit the verse. Word meanings are from the Digital Corpus of Sanskrit by Oliver Hellwig (CC BY 4.0), shortened.</p>}
+          {book.sources.length > 0 && <Sources list={book.sources} />}
+          {book.lines.some((l) => l.audio) && <p>The chant is a computer voice, Vāgdhenu by Prof. Prathosh A P. Single words are spoken by Alpa.</p>}
+          {book.words && <p>Words are split by Pāṇini’s rules, with Vidyut by Ambuda. Every split the rules allow is shown, and not all of them suit the verse. Dictionary meanings are from the Digital Corpus of Sanskrit by Oliver Hellwig (CC BY 4.0), shortened.</p>}
+          <p><a href="#/credits">All credits and thanks</a></p>
         </Dialog>
       )}
     </main>
@@ -72,6 +74,9 @@ export function VerseArt({ book, verse }: { book: Book; verse: Verse }) {
   return img ? <figure className="art"><img key={img} src={img} alt={`Picture for ${verse.section || book.name}`} /></figure> : null
 }
 export const hasArt = (book: Book) => book.verses.some((x) => findArt(book.id, x.art))
+
+/** Verse numbers can start again in each section, so the section is named too. */
+export const placeOf = (book: Book, v: Verse) => (v.section && book.verses.some((x) => x.section !== v.section) ? `${v.section}, verse ${v.n ?? v.i + 1}` : `Verse ${v.n ?? v.i + 1} of ${book.verses.length}`)
 
 /** How far through the text, as a thread of gold along the top of the controls. */
 export function Progress({ at, label }: { at: number; label: string }) {

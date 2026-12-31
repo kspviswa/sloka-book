@@ -1,10 +1,12 @@
 import type { Book, Lang, Line, RawBook, RawWord, Timings, Verse, Word } from './types'
 import { estimate } from './metre'
 
-// Every folder in /books becomes a book. Adding or deleting a folder is all it takes.
-const raws = import.meta.glob<RawBook>('/books/*/book.json', { eager: true, import: 'default' })
+// Every folder in /books becomes a book, except those whose name starts with _ (the template).
+// Adding or deleting a folder is all it takes.
+const raws = import.meta.glob<RawBook>(['/books/*/book.json', '!/books/_*/**'], { eager: true, import: 'default' })
 const timings = import.meta.glob<Timings>('/books/*/timings.json', { eager: true, import: 'default' })
 const wordFiles = import.meta.glob<string>('/books/*/words.json', { eager: true, query: '?url', import: 'default' })
+const voiceFiles = import.meta.glob<string>('/books/*/voices.json', { eager: true, query: '?url', import: 'default' })
 const audio = import.meta.glob<string>('/books/*/audio/*.m4a', { eager: true, query: '?url', import: 'default' })
 const shared = import.meta.glob<string>('/art/**/*.{jpg,jpeg,png,webp,avif,svg}', { eager: true, query: '?url', import: 'default' })
 const own = import.meta.glob<string>('/books/*/art/**/*.{jpg,jpeg,png,webp,avif,svg}', { eager: true, query: '?url', import: 'default' })
@@ -26,7 +28,7 @@ export function findArt(bookId: string, tags: string[], has: Map<string, string>
   }
 }
 
-export function build(raw: RawBook, t?: Timings, url: (f: string) => string | undefined = () => undefined, custom = false, words?: string): Book {
+export function build(raw: RawBook, t?: Timings, url: (f: string) => string | undefined = () => undefined, custom = false, words?: string, voices?: string): Book {
   const defs = new Map<string, Word>()
   const resolve = (r: RawWord): Word => {
     if (r.ref) {
@@ -53,17 +55,16 @@ export function build(raw: RawBook, t?: Timings, url: (f: string) => string | un
       lines.push({ i, words, verse, ...est, audio: ok ? url(tl.f) : undefined, en: v.en?.[li] })
     }
   }
-  const urls = t?.say?.f.map(url).filter((x): x is string => !!x)
   return {
-    id: raw.id, order: raw.order ?? 1000, lang: raw.lang, title: raw.title, name: raw.name, about: raw.about, metre: raw.metre,
-    source: raw.source, voice: raw.voice, vedic: !!raw.vedic, art: raw.art ? [raw.art] : [], custom, lines, verses,
-    tonic: t?.tonic, say: urls?.length ? { urls, clips: t!.say!.clips } : undefined, words,
+    id: raw.id, order: raw.order ?? 1000, lang: raw.lang, title: raw.title, name: raw.name, about: raw.about, metre: raw.metre && [...new Set([raw.metre, ...raw.sections.flatMap((s) => s.verses.flatMap((v) => v.metre ?? []))])].join(', '),
+    sources: raw.sources ?? [], vedic: !!raw.vedic, art: raw.art ? [raw.art] : [], custom, lines, verses,
+    tonic: t?.tonic, words, voices: voices ? { url: voices, file: url } : undefined,
   }
 }
 
 const builtIn = Object.entries(raws).map(([p, raw]) => {
   const dir = p.replace(/book\.json$/, '')
-  return build(raw, timings[`${dir}timings.json`], (f) => audio[`${dir}audio/${f}`], false, wordFiles[`${dir}words.json`])
+  return build(raw, timings[`${dir}timings.json`], (f) => audio[`${dir}audio/${f}`], false, wordFiles[`${dir}words.json`], voiceFiles[`${dir}voices.json`])
 })
 
 // ---- books kept in this browser ----

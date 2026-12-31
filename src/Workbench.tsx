@@ -1,7 +1,7 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Emblem } from './Emblem'
 import { Lesson } from './Lesson'
-import { ink, Progress, Speed, Transport, useKeys, VerseArt, type ModeProps } from './Reader'
+import { ink, placeOf, Progress, Speed, Transport, useKeys, VerseArt, type ModeProps } from './Reader'
 import { useSaved } from './settings'
 import { hush } from './sound'
 import { show } from './translit'
@@ -86,7 +86,7 @@ export function Workbench({ book, player, v, scripts, busy, openVerses, openAbou
         )}
       </div>
       <footer>
-        <Progress at={(verse.i + 1) / book.verses.length} label={`Verse ${verse.n ?? verse.i + 1} of ${book.verses.length}`} />
+        <Progress at={(verse.i + 1) / book.verses.length} label={placeOf(book, verse)} />
         {v.error && <p className="err" role="alert">{v.error}</p>}
         <div className="bar">
           <div className="tools left">

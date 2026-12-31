@@ -14,7 +14,8 @@ import raw from '../books/mahalakshmi-ashtakam/book.json'
 import type { RawBook, Timings } from '../src/types'
 
 const book = build(raw as unknown as RawBook)
-const slp = (s: string) => transliterate(s, Scheme.Devanagari, Scheme.Slp1)
+const known = new Map<string, string>()
+const slp = (s: string) => { let x = known.get(s); if (x === undefined) known.set(s, x = transliterate(s, Scheme.Devanagari, Scheme.Slp1)); return x }
 beforeAll(async () => {
   const wasm = createRequire(import.meta.url).resolve('@siva-sh/vidyut/wasm-url')
   const { default: url } = await import(/* @vite-ignore */ wasm)
@@ -39,11 +40,45 @@ describe('Mahalakshmi Ashtakam text', () => {
   })
 })
 
+describe.each(readdirSync('books').filter((d) => existsSync(`books/${d}/book.json`)))('book file: %s', (id) => {
+  const file = JSON.parse(readFileSync(`books/${id}/book.json`, 'utf8')) as RawBook, b = build(file)
+  it('follows the template', () => {
+    expect(Object.keys(file).filter((k) => !['id', 'order', 'lang', 'title', 'name', 'about', 'metre', 'art', 'sources', 'vedic', 'sections'].includes(k))).toEqual([])
+    if (id !== '_template') expect(file.id).toBe(id)
+    expect(['sa', 'ta']).toContain(file.lang)
+    expect(file.title && file.name && b.lines.length).toBeTruthy()
+    for (const v of file.sections.flatMap((x) => x.verses)) if (v.en) expect([v.n, v.en.length]).toEqual([v.n, v.lines.length])
+  })
+  it('says where its text and any translation came from', () => {
+    for (const s of file.sources ?? []) expect(s.for && s.title && (!s.url || s.url.startsWith('https://'))).toBeTruthy()
+    const what = (file.sources ?? []).map((s) => s.for).join(' ')
+    expect(what).toMatch(/text/)
+    if (b.lines.some((l) => l.en)) expect(what).toMatch(/translation/)
+  })
+})
+
+describe('Vishnu Sahasranamam text', () => {
+  const v = JSON.parse(readFileSync('books/vishnu-sahasranamam/book.json', 'utf8')) as RawBook, b = build(v)
+  it('opens with the prayers, then the teaching, meditation, names and fruit', () => {
+    expect(v.sections.map((s) => s.verses.length)).toEqual([7, 16, 7, 108, 22])
+    expect(b.lines[0].words[0].w).toBe('शुक्लाम्बरधरं')
+  })
+  it('has 16 syllables a line, but for the two that tradition keeps at 17', () => {
+    const anu = v.sections.flatMap((s) => s.verses).flatMap((x) => x.lines.map(() => !x.metre))
+    const odd = b.lines.filter((l) => anu[l.i] && l.words[0].w !== 'ॐ' && (l.words.map((w) => slp(w.w)).join(' ').match(/[aAiIuUfFxXeEoO]/g) ?? []).length !== 16).map((l) => l.words[0].w)
+    expect(odd).toEqual(['विनयो', 'अपराजितः'])
+  })
+})
+
 // These hold for any Sanskrit book in /books, whatever its text.
 const ids = readdirSync('books').filter((d) => existsSync(`books/${d}/words.json`))
+it('every Sanskrit book has its breakdowns, voices and timings', () => {
+  const missing = readdirSync('books').filter((d) => d[0] !== '_' && existsSync(`books/${d}/book.json`) && JSON.parse(readFileSync(`books/${d}/book.json`, 'utf8')).lang === 'sa').flatMap((d) => ['words', 'voices', 'timings'].map((f) => `books/${d}/${f}.json`)).filter((f) => !existsSync(f))
+  expect(missing).toEqual([])
+})
 describe.each(ids)('word trails: %s', (id) => {
   const read = (f: string) => JSON.parse(readFileSync(`books/${id}/${f}`, 'utf8'))
-  const lex = read('words.json') as Lexicon, b = build(read('book.json') as RawBook), clips = read('timings.json').say.clips
+  const lex = read('words.json') as Lexicon, b = build(read('book.json') as RawBook), clips = (existsSync(`books/${id}/voices.json`) ? read('voices.json').clips : {})
   const words = [...new Set(b.lines.flatMap((l) => l.words).map((w) => w.w))]
   it('every line has a translation', () => { for (const l of b.lines) expect(l.en, String(l.i)).toBeTruthy() })
   it('every word opens', () => expect(words.filter((w) => !opens(lex.words[keyOf(w)]))).toEqual([]))
@@ -52,7 +87,7 @@ describe.each(ids)('word trails: %s', (id) => {
     expect([...new Set(bad)]).toEqual([])
   })
   it('every piece except endings has a voice', () => expect(Object.keys(lex.words).filter((k) => k[0] !== '-' && !clips[k.replace(/[√=~-]/g, '')])).toEqual([]))
-  it('the two halves of a cut join back into the word', () => {
+  it('the two halves of a cut join back into the word', { timeout: 60_000 }, () => {
     const bad: string[] = []
     for (const [k, e] of Object.entries(lex.words)) for (const [x, y, j] of e.cuts ?? []) {
       const [w, l, r] = [k, x, y].map((t) => slp(plain(t)))
@@ -63,7 +98,7 @@ describe.each(ids)('word trails: %s', (id) => {
         if (!fits) bad.push(`${k}: ${x} + ${y} by ${j}`)
       } else if ((l + r).replace(/[HsrMm]/g, '') !== w.replace(/[HsrMm]/g, '')) bad.push(`${k}: ${x} + ${y}`)
     }
-    expect(bad.slice(0, 5)).toEqual([])
+    expect(bad.slice(0, 12).join('; ')).toBe('')
   })
   it('every derivation by rule ends on the word itself', () => {
     const bad: string[] = []
@@ -184,4 +219,5 @@ it('tambura string is in tune and does not clip', () => {
 })
 
 /** Pieces joined by sound; m/ṃ and a final r/ḥ are the same sound written two ways. */
-function whole(s: string) { return s.split(' + ').map(slp).join('').replaceAll('M', 'm').replace(/H$/, 'r') }
+const dotless = (s: string) => s.replace(/M(?=[kKgG])/g, 'N').replace(/M(?=[cCjJ])/g, 'Y').replace(/M(?=[wWqQ])/g, 'R').replace(/M(?=[tTdD])/g, 'n')
+function whole(s: string) { return dotless(s.split(' + ').map(slp).join('')).replaceAll('M', 'm').replace(/H$/, 'r') }

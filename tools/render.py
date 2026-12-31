@@ -1,12 +1,15 @@
 """Render the chant, word clips and timings for a built-in book.
 
-    .models/venv/bin/python tools/render.py mahalakshmi-ashtakam [--only 1,2] [--force]
+    .models/venv/bin/python tools/render.py mahalakshmi-ashtakam [--only 1,2] [--chant] [--force]
 
-Reads  books/<id>/book.json
-Writes books/<id>/audio/*.m4a and books/<id>/timings.json
+Reads  books/<id>/book.json and words.json
+Writes books/<id>/audio/*.m4a, timings.json (the chant) and voices.json (single words)
+--chant only sings the lines, about 16 s each, so that a long book can be started early.
+--words only speaks the words. It uses the processor, not the graphics chip, so it can run beside --chant.
 Lines whose text has not changed are kept, so an interrupted run can simply be repeated.
 """
-import argparse, glob, hashlib, json, os, subprocess, sys, time
+import argparse, glob, hashlib, json, multiprocessing, os, subprocess, sys, time
+from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -15,6 +18,8 @@ sys.path[:0] = [os.path.join(M, "vagdhenu/src"), os.path.join(M, "alpa")]
 SR = 24000
 SEED = 60
 PER_FILE = 80
+SPOKEN = os.path.join(M, "cache", "words")        # single words, shared by every book
+spoken = lambda t: f"{SPOKEN}/{hashlib.sha1(t.encode()).hexdigest()[:16]}.npy"
 
 
 def book_lines(book):
@@ -63,6 +68,15 @@ class Alpa:
         return audio[0], dur[0], p.symbols
 
 
+def speak(texts):
+    """One worker: say each word once and keep it. Returns the ones that could not be said."""
+    alpa, bad = Alpa(), []
+    for t in texts:
+        try: np.save(spoken(t), (np.clip(alpa(t, 0.8)[0], -1, 1) * 32767).astype(np.int16))
+        except Exception as e: bad.append(f"{t} ({e})")
+    return bad
+
+
 def word_times(alpa, words, chant):
     """Speak the line with known word boundaries, then warp those boundaries onto the chant."""
     import librosa
@@ -104,9 +118,27 @@ def tonic(chants):
     return round(hz, 1)
 
 
+def texts_of(d, defs):
+    lex = json.load(open(f"{d}/words.json"))["words"]
+    return [t for t in dict.fromkeys([w["w"] for w in defs.values()] + [k.strip("√=~-") for k in lex if k[0] != "-"]) if t]
+
+
+def say_all(texts):
+    """Speak every word not spoken before, a few at a time in each of four workers."""
+    os.makedirs(SPOKEN, exist_ok=True)
+    todo = [t for t in texts if not os.path.exists(spoken(t))]
+    if not todo: return
+    t0, done, parts = time.time(), 0, [todo[n:n + 100] for n in range(0, len(todo), 100)]
+    print(f"speaking {len(todo)} new words", flush=True)
+    with multiprocessing.get_context("spawn").Pool(4) as pool:
+        for bad in pool.imap_unordered(speak, parts):
+            done += 1; print(f"words: {done}/{len(parts)} parts in {time.time()-t0:.0f}s", flush=True)
+            for t in bad: print("no voice for", t, flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("book"); ap.add_argument("--only"); ap.add_argument("--force", action="store_true")
+    ap.add_argument("book"); ap.add_argument("--only"); ap.add_argument("--force", action="store_true"); ap.add_argument("--chant", action="store_true"); ap.add_argument("--words", action="store_true")
     a = ap.parse_args()
     d = os.path.join(ROOT, "books", a.book)
     book = json.load(open(f"{d}/book.json"))
@@ -114,51 +146,53 @@ def main():
     os.makedirs(f"{d}/audio", exist_ok=True)
     cache = os.path.join(M, "cache", a.book); os.makedirs(cache, exist_ok=True)
     lines, defs = book_lines(book)
+    metres = [v.get("metre", book.get("metre")) for s in book["sections"] for v in s["verses"] for _ in v["lines"]]
+    if a.words: return say_all(texts_of(d, defs))
     only = {int(x) - 1 for x in a.only.split(",")} if a.only else None
     alpa, r, out, chants = Alpa(), None, [], []
     for i, words in enumerate(lines):
         if only is not None and i not in only: continue
         text = " ".join(words)
-        key = hashlib.sha1(f"{SEED}|{book['metre']}|{text}".encode()).hexdigest()[:12]
+        key = hashlib.sha1(f"{SEED}|{metres[i]}|{text}".encode()).hexdigest()[:12]
         npy = f"{cache}/{key}.npy"
         if a.force or not os.path.exists(npy):
             if r is None:
                 from vagdhenu_mlx import Renderer
                 r = Renderer(f"{M}/mlx")
             t = time.time()
-            _, y = r.render_one([text], book["metre"], seed=SEED)
+            _, y = r.render_one([text], metres[i], seed=SEED)
             np.save(npy, y)
             print(f"line {i+1}/{len(lines)}: {len(y)/SR:.1f}s of audio in {time.time()-t:.1f}s", flush=True)
+        if a.chant: continue
         y = level(np.load(npy))
         f = f"{i+1:03d}.m4a"
         save(f"{d}/audio/{f}", y)
         chants.append(y)
         out.append({"f": f, "d": round(len(y) / SR, 3), "w": word_times(alpa, words, y)})
+    if a.chant: return
     if only is not None:
         print(json.dumps(out, ensure_ascii=False)); return
     # every word and every piece the rules can cut it into (endings such as -kta are not spoken).
     # Split over several small files so that a page only fetches the ones it needs.
-    lex = json.load(open(f"{d}/words.json"))["words"]
-    texts = list(dict.fromkeys([w["w"] for w in defs.values()] + [k.strip("√=~-") for k in lex if k[0] != "-"]))
-    texts = [t for t in texts if t]
+    texts = texts_of(d, defs)
     for old in glob.glob(f"{d}/audio/words*.m4a"): os.remove(old)
-    spoken = os.path.join(M, "cache", "words"); os.makedirs(spoken, exist_ok=True)       # shared by every book
-    clips, files = {}, []
+    say_all(texts)
+    texts = [t for t in texts if os.path.exists(spoken(t))]
+    clips, files, jobs = {}, [], []
     for n in range(0, len(texts), PER_FILE):
         buf, at = [], 0
         for t in texts[n:n + PER_FILE]:
-            npy = f"{spoken}/{hashlib.sha1(t.encode()).hexdigest()[:16]}.npy"
-            try:
-                if not os.path.exists(npy): np.save(npy, np.asarray(alpa(t, 0.8)[0], np.float32))
-                y = level(np.load(npy), 0.08)
-            except Exception as e: print("no voice for", t, e); continue
+            y = np.load(spoken(t))
+            y = level(y / 32767 if y.dtype == np.int16 else y, 0.08)
             clips[t] = [len(files), round(at / SR, 3), round((at + len(y)) / SR, 3)]
             buf += [y, np.zeros(SR // 5, np.float32)]; at += len(y) + SR // 5
-        files.append(f"words-{len(files)+1:02d}.m4a")
-        save(f"{d}/audio/{files[-1]}", np.concatenate(buf), "40k")
-    json.dump({"tonic": tonic(chants), "lines": out, "say": {"f": files, "clips": clips}},
-              open(f"{d}/timings.json", "w"), ensure_ascii=False, separators=(",", ":"))
+        files.append(f"words-{len(files)+1:03d}.m4a")
+        jobs.append((f"{d}/audio/{files[-1]}", np.concatenate(buf), "32k"))
+    with ThreadPoolExecutor(6) as ex: list(ex.map(lambda j: save(*j), jobs))
+    dump = lambda f, x: json.dump(x, open(f"{d}/{f}", "w"), ensure_ascii=False, separators=(",", ":"))
+    dump("timings.json", {"tonic": tonic(chants), "lines": out})
+    dump("voices.json", {"f": files, "clips": clips})
     print(f"{len(out)} lines, {sum(x['d'] for x in out):.0f}s of chant, {len(clips)} word clips")
 
 
-main()
+if __name__ == "__main__": main()

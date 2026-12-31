@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { brief, flat, keyOf, kindOf, lexicon, opens, plain, relatives, type Join, type Lexicon, type Rule } from './lexicon'
-import { canSay, hush, say } from './sound'
+import { canSay, hush, loadVoices, say } from './sound'
 import { show } from './translit'
 import type { Book, Script, Word } from './types'
 
@@ -25,7 +25,7 @@ export function WordPanel({ book, word, scripts, onClose, onWord, onPractise }: 
   const spoken = top ? word.w : here
 
   const speak = async (k: string) => {
-    if (!canSay(book, k)) return
+    if (!book.voices) return
     setErr(''); setSpeaking(true)
     try { await say(book, k) } catch { setErr('The word audio could not be loaded. Check your connection and try again.') } finally { setSpeaking(false) }
   }
@@ -34,7 +34,7 @@ export function WordPanel({ book, word, scripts, onClose, onWord, onPractise }: 
   const load = () => {
     const p = lexicon(book)
     if (!p) return setLex(null)
-    p.then(setLex, () => setErr('The word breakdowns could not be loaded. Check your connection, close this word and tap it again.'))
+    Promise.all([p, loadVoices(book).catch(() => {})]).then(([x]) => setLex(x), () => setErr('The word breakdowns could not be loaded. Check your connection, close this word and tap it again.'))
   }
   useEffect(load, [book])
   useEffect(() => { head.current?.focus({ preventScroll: true }); head.current?.closest('.panel')?.scrollTo(0, 0) }, [trail])
@@ -144,7 +144,7 @@ function Rules({ steps, lex, text, script }: { steps?: Rule[] | null; lex: Lexic
     <details className="fold rules"><summary>Pāṇini’s rules, step by step</summary>
       <ol>{steps.map(([n, form], i) => <li key={i}>
         <span className={script}>{form.split(' + ').map((f) => text(f)).join(' + ')}</span>
-        <span className="sutra">{n} <span className={script}>{text(lex.sutras[n] ?? '')}</span></span></li>)}</ol>
+        <span className="sutra">{n.split('.').length > 3 ? `Vārttika ${n}` : n} <span className={script}>{text(lex.sutras[n] ?? '')}</span></span></li>)}</ol>
     </details>
   )
 }

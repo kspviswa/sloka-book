@@ -19,27 +19,18 @@ npm run dev
 
 ## Books
 
-Each folder in `books/` is one book. Add or delete a folder and rebuild; nothing else needs changing.
+Each folder in `books/` is one book. Add or delete a folder and rebuild; nothing else needs changing. To add one, follow [books/_template/README.md](books/_template/README.md): it takes a plain text file and a command or two.
 
 | File | Written by | Holds |
 |---|---|---|
-| `book.json` | you | text, translations, picture tags |
-| `timings.json` | `tools/render.py` | word timings and the tambura pitch |
+| `book.json` | you, or `tools/book.py new` | text, translations, sources, picture tags |
 | `words.json` | `tools/lexicon.py` | every way each word breaks down |
+| `timings.json` | `tools/render.py` | when each word is sung, and the tambura pitch |
+| `voices.json` | `tools/render.py` | where each spoken word is in the audio files |
 | `audio/` | `tools/render.py` | one clip per line, plus every word and piece |
 | `art/` | you, optional | pictures only this book uses |
 
-A book without audio scrolls silently at a pace worked out from its syllables. That is how Tamil books work.
-
-In `book.json`, `lang` is `sa` or `ta`. Set `"vedic": true` for accented texts, which keeps the tambura off at first and stops the chant voice from rendering them. A word is written like this:
-
-```json
-{ "w": "नमोऽस्तु", "g": "let there be salutation" }
-```
-
-`w` is the word and `g` its meaning in this verse, which is optional. Use `{ "ref": "नमोऽस्तु" }` to repeat a word already defined.
-
-`en` on a verse is a list with one translation per line.
+`npm test` fails if a book does not follow the template or does not say where its text and translation came from. A book without audio scrolls silently at a pace worked out from its syllables. That is how Tamil books work.
 
 ## Word breakdowns
 
@@ -73,11 +64,8 @@ tools/setup.sh
 .models/venv/bin/python tools/render.py mahalakshmi-ashtakam
 ```
 
-Unchanged lines are reused.
+Unchanged lines are reused, so a long render can be stopped and started again. `tools/book.py make <book id>` runs the word breakdowns and the audio together.
 
 ## Credits
 
-- Chant: [Vāgdhenu](https://github.com/prathoshap/vagdhenu) by Prof. Prathosh A P, IISc (Apache-2.0). For non-Vedic Sanskrit only.
-- Single words: [Alpa](https://huggingface.co/77ethers/alpa) (Apache-2.0).
-- Word breakdowns and Pāṇini's rules: [Vidyut](https://github.com/ambuda-org/vidyut) by Ambuda (MIT), with rule texts and root list from ashtadhyayi.com.
-- Word meanings: [Digital Corpus of Sanskrit](https://github.com/OliverHellwig/sanskrit) by Oliver Hellwig (CC BY 4.0), shortened.
+The app's Credits page (`#/credits`) thanks everyone whose work it uses. It is built from [credits.json](credits.json), plus the `sources` in each `book.json`. When you add a tool, voice, font or data set, add it to `credits.json`.
