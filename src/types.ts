@@ -16,7 +16,7 @@ export interface Source { for: string; title: string; by?: string; url?: string;
 export interface RawVerse { n?: string; /** only when it differs from the book’s; a list gives one per line, null meaning the book’s own */ metre?: string | (string | null)[]; art?: string; en?: string[]; lines: RawWord[][] }
 export interface RawBook {
   id: string; order?: number; lang: Lang; title: string; name: string; about?: string; metre?: string
-  art?: string; sources?: Source[]; vedic?: boolean
+  art?: string; /** shown under this book’s pictures */ artCredit?: string; sources?: Source[]; vedic?: boolean
   sections: { title?: string; art?: string; verses: RawVerse[] }[]
 }
 
@@ -37,7 +37,7 @@ export interface Line {
 export interface Verse { i: number; n?: string; art: string[]; section: string; first: number }
 export interface Book {
   id: string; order: number; lang: Lang; title: string; name: string; about?: string; metre?: string
-  sources: Source[]; art: string[]; vedic: boolean
+  sources: Source[]; art: string[]; artCredit?: string; vedic: boolean
   lines: Line[]; verses: Verse[]
   tonic?: number
   /** single words, once fetched */ say?: Voices

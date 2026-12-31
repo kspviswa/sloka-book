@@ -43,7 +43,7 @@ describe('Mahalakshmi Ashtakam text', () => {
 describe.each(readdirSync('books').filter((d) => existsSync(`books/${d}/book.json`)))('book file: %s', (id) => {
   const file = JSON.parse(readFileSync(`books/${id}/book.json`, 'utf8')) as RawBook, b = build(file)
   it('follows the template', () => {
-    expect(Object.keys(file).filter((k) => !['id', 'order', 'lang', 'title', 'name', 'about', 'metre', 'art', 'sources', 'vedic', 'sections'].includes(k))).toEqual([])
+    expect(Object.keys(file).filter((k) => !['id', 'order', 'lang', 'title', 'name', 'about', 'metre', 'art', 'artCredit', 'sources', 'vedic', 'sections'].includes(k))).toEqual([])
     if (id !== '_template') expect(file.id).toBe(id)
     expect(['sa', 'ta']).toContain(file.lang)
     expect(file.title && file.name && b.lines.length).toBeTruthy()
