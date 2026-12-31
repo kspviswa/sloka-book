@@ -5,6 +5,7 @@ import { VitePWA } from 'vite-plugin-pwa'
 // Relative base: the same build works at a domain root (Cloudflare) and in a sub-folder (GitHub Pages).
 export default defineConfig({
   base: './',
+  server: { watch: { ignored: ['**/.models/**'] } },      // gigabytes of voice models, no use to the page
   build: { assetsInlineLimit: 0 },
   plugins: [react(), VitePWA({
     registerType: 'autoUpdate',
