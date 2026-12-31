@@ -1,8 +1,9 @@
 import { memo, useEffect, useMemo, useRef, useState } from 'react'
-import { Dialog } from './Dialog'
+import { EditLine, MyChanges, RepeatLines, SplitWords } from './Changes'
 import { Emblem } from './Emblem'
 import { Easel, pictures } from './Picture'
 import { ink, placeOf, Progress, Speed, Transport, useKeys, type ModeProps } from './Reader'
+import { written } from './mine'
 import { useSaved } from './settings'
 import { TamburaControl } from './TamburaControl'
 import { show } from './translit'
@@ -13,10 +14,13 @@ export function Recital({ book, player, v, scripts, busy, openVerses, openAbout 
   const { rate, setRate, control } = Speed(player)
   const [voice, setVoice] = useSaved('voice', true)
   const chanted = book.lines.some((l) => l.audio)
-  const [pace, setPace] = useState(false)
+  const [tapping, setTapping] = useSaved('tap', false), [art, setArt] = useSaved('pictures', true)
+  const silent = !chanted || !voice, tap = silent && tapping
+  const [open, setOpen] = useState<number>()                       // the line whose options are showing
+  const [panel, setPanel] = useState<{ what: 'edit' | 'repeat' | 'split'; line: number } | { what: 'mine' }>()
   const box = useRef<HTMLDivElement>(null)
   const heldUntil = useRef(0)
-  useEffect(() => { player.setRange(); player.setOptions({ rate, repeat: 1, turn: false, voice }) }, [player, rate, voice])
+  useEffect(() => { player.setRange(); player.setOptions({ rate, repeat: 1, turn: false, voice, tap, mine: true }) }, [player, rate, voice, tap])
   useEffect(() => {
     if (!v.playing) return
     let lock: WakeLockSentinel | undefined, gone = false
@@ -35,9 +39,9 @@ export function Recital({ book, player, v, scripts, busy, openVerses, openAbout 
     const frame = () => {
       raf = requestAnimationFrame(frame)
       if (performance.now() < heldUntil.current) { pos = el.scrollTop; return }
-      const { line, t, pace } = player.view, l = player.lines[line], a = place(line)
-      const b = line + 1 < player.lines.length ? place(line + 1) : a
-      const left = (l.dur - t) / player.speed(line), k = still || pace ? 0 : Math.max(0, 1 - left / 0.5)
+      const { line, t } = player.view, l = player.lines[line], a = place(line)
+      const then = player.after()?.line ?? line, b = then > line ? place(then) : a
+      const left = (l.dur - t) / player.speed(line), k = still || player.opt.tap ? 0 : Math.max(0, 1 - left / 0.5)
       // The title page stays up until the recital begins.
       const goal = line === 0 && t === 0 && !player.view.playing ? 0 : a + (b - a) * k * k * 0.5 - el.clientHeight * 0.4
       const target = Math.max(0, Math.min(el.scrollHeight - el.clientHeight, goal))
@@ -54,16 +58,30 @@ export function Recital({ book, player, v, scripts, busy, openVerses, openAbout 
   useEffect(() => { heldUntil.current = 0 }, [v.playing, v.line])
 
   const seek = (i: number) => { heldUntil.current = 0; player.seek(i) }
-  const tap = () => { if (player.tap()) setRate('mine') }
-  const back = v.line > 0 ? () => seek(v.line - 1) : undefined
-  const next = v.line + 1 < player.lines.length ? () => seek(v.line + 1) : undefined
-  useKeys(!busy && !pace, v.pace ? tap : player.toggle, back, next)
+  const beat = () => { player.tap(); if (player.hasPace && rate !== 'mine') setRate('mine') }
+  const before = player.shown(v.line - 1, -1), then = player.shown(v.line + 1)
+  const back = before !== undefined ? () => seek(before) : undefined
+  const next = then !== undefined ? () => seek(then) : undefined
+  const marking = tap && v.playing
+  useKeys(!busy && !panel, marking ? beat : player.toggle, back, next)
+  const act = (what: 'hide' | 'repeat' | 'edit' | 'split', line: number) => {
+    setOpen(undefined)
+    const { hidden } = player.mine
+    if (what === 'hide') player.change({ hidden: hidden.includes(line) ? hidden.filter((i) => i !== line) : [...hidden, line] })
+    else { player.pause(); setPanel({ what, line }) }
+  }
+  // While tapping a pace, the whole text is the button.
+  const onTap = (e: React.MouseEvent) => {
+    if (performance.now() - swiped < 400) { e.stopPropagation(); return }
+    if (marking && !(e.target as HTMLElement).closest('.tray, .more')) { e.stopPropagation(); beat() }
+  }
+  const loop = player.loopAt(v.line)
   const verse = player.lines[v.line].verse
-  const drawn = pictures(book).some(Boolean)
+  const pics = pictures(book).some(Boolean), drawn = pics && art
 
   return (
     <>
-      <div className={`stage ${drawn ? '' : 'solo'}`}>
+      <div className={`stage ${drawn ? '' : 'solo'} ${marking ? 'marking' : ''}`} onClickCapture={onTap}>
         {drawn && <div className="easel"><Easel book={book} line={v.line} /></div>}
         <div className="scroll" ref={box} tabIndex={0} aria-label="Text">
           <div className="titlepage">
@@ -78,7 +96,8 @@ export function Recital({ book, player, v, scripts, busy, openVerses, openAbout 
                 <span className="num">{x.n ?? x.i + 1}</span>
                 {player.lines.slice(x.first, book.verses[x.i + 1]?.first).map((l) => (
                   <Row key={l.i} line={l} book={book} scripts={scripts} seek={seek}
-                    t={l.i < v.line ? Infinity : l.i > v.line || v.pace ? -1 : v.t} now={l.i === v.line} />
+                    t={l.i < v.line ? Infinity : l.i > v.line ? -1 : v.t} now={l.i === v.line}
+                    hidden={player.hides(l.i)} looped={!!player.loopAt(l.i)} times={player.mine.loops.find((x) => x.from === l.i)?.times} open={open === l.i} more={setOpen} act={act} />
                 ))}
               </div>
             </section>
@@ -86,54 +105,75 @@ export function Recital({ book, player, v, scripts, busy, openVerses, openAbout 
         </div>
       </div>
       <footer>
-        <Progress at={(v.line + Math.min(1, v.t / player.lines[v.line].dur)) / player.lines.length} label={placeOf(book, verse)} />
+        <Progress at={(v.line + Math.min(1, v.t / player.lines[v.line].dur)) / player.lines.length} label={marking ? 'Tap the text as you finish each line' : placeOf(book, verse) + (loop ? `, ${v.round + 1} of ${loop.times}` : '')} />
         {v.error && <p className="err" role="alert">{v.error}</p>}
-        {v.pace ? (
-          <div className="transport">
-            <button className="play wide" onClick={tap}>{next ? 'Finished this line' : 'Finish'}</button>
-            {next && player.tapped > 1 && <button className="plain" onClick={() => { player.finishPace(); setRate('mine') }}>Use this pace</button>}
-            <button className="plain" onClick={() => player.cancelPace()}>Cancel</button>
+        <div className="bar">
+          <div className="tools left">
+            {chanted && <button role="switch" aria-checked={voice} onClick={() => setVoice(!voice)}><span className="track" aria-hidden="true" />Chant</button>}
+            {silent && <button role="switch" aria-checked={tapping} onClick={() => setTapping(!tapping)}><span className="track" aria-hidden="true" />Tap my pace</button>}
+            {pics && <button role="switch" aria-checked={art} onClick={() => setArt(!art)}><span className="track" aria-hidden="true" />Pictures</button>}
+            <TamburaControl book={book} />
           </div>
-        ) : (
-          <>
-            <div className="bar">
-              <div className="tools left">
-                {chanted && <button role="switch" aria-checked={voice} onClick={() => setVoice(!voice)}><span className="track" aria-hidden="true" />Chant</button>}
-                <TamburaControl book={book} />
-              </div>
-              <Transport playing={v.playing} toggle={player.toggle} back={back} next={next} unit="line" />
-              <div className="tools right">
-                {control}
-                <button onClick={() => { player.pause(); setPace(true) }}>Set my pace</button>
-                <button onClick={openVerses}>Verses</button>
-                <button onClick={openAbout}>About</button>
-              </div>
-            </div>
-          </>
-        )}
+          <Transport playing={v.playing} toggle={player.toggle} back={back} next={next} unit="line" />
+          <div className="tools right">
+            {control}
+            <button onClick={() => { player.pause(); setPanel({ what: 'mine' }) }}>My changes</button>
+            <button onClick={openVerses}>Verses</button>
+            <button onClick={openAbout}>About</button>
+          </div>
+        </div>
       </footer>
-      {pace && (
-        <Dialog title="Set my pace" onClose={() => setPace(false)}>
-          <p>Recite aloud and tap at the end of each line. Three or four lines are enough, or go to the end to time every line. Speed then changes to “My pace”, and the chant follows it too if it is on.</p>
-          <div className="actions">
-            <button className="gold-btn" onClick={() => { setPace(false); player.startPace() }}>Start reciting</button>
-          </div>
-        </Dialog>
-      )}
+      {panel?.what === 'edit' && <EditLine {...{ book, player, scripts }} line={panel.line} onClose={() => setPanel(undefined)} />}
+      {panel?.what === 'split' && <SplitWords {...{ book, player, scripts }} line={panel.line} onClose={() => setPanel(undefined)} />}
+      {panel?.what === 'repeat' && <RepeatLines {...{ book, player, scripts }} line={panel.line} onClose={() => setPanel(undefined)} />}
+      {panel?.what === 'mine' && <MyChanges {...{ book, player, scripts }} onClose={() => setPanel(undefined)} />}
     </>
   )
 }
 
-/** Only the current line re-renders while the text plays. */
-const Row = memo(function Row({ line, book, scripts, t, now, seek }: { line: Line; book: Book; scripts: Script[]; t: number; now: boolean; seek: (i: number) => void }) {
-  const text = useMemo(() => scripts.map((s) => line.words.map((w) => show(w.w, book.lang, s))), [line, book, scripts.join()])
+/** Only the lines that change re-render while the text plays. */
+const Row = memo(function Row({ line, book, scripts, t, now, seek, hidden, times, looped, open, more, act }: {
+  line: Line; book: Book; scripts: Script[]; t: number; now: boolean; seek: (i: number) => void
+  hidden: boolean; /** on the first line of a repeat */ times?: number; looped: boolean; open: boolean; more: (i?: number) => void; act: (what: 'hide' | 'repeat' | 'edit' | 'split', i: number) => void
+}) {
+  const text = useMemo(() => scripts.map((s) => line.words.map((w) => show(written(w), book.lang, s))), [line, book, scripts.join()])
+  const from = useRef<{ x: number; y: number; dx: number }>(undefined)
+  const move = (e: React.PointerEvent<HTMLElement>) => {
+    const f = from.current
+    if (!f) return
+    const dx = e.clientX - f.x
+    if (!f.dx && (Math.abs(dx) < 10 || Math.abs(dx) < 1.5 * Math.abs(e.clientY - f.y))) return
+    f.dx = dx
+    e.currentTarget.style.translate = `${Math.max(-60, Math.min(60, dx))}px`
+  }
+  const drop = (e: React.PointerEvent<HTMLElement>) => {
+    const dx = from.current?.dx ?? 0
+    from.current = undefined
+    e.currentTarget.style.translate = ''
+    if (e.type === 'pointerup' && Math.abs(dx) > 40) { swiped = performance.now(); more(open ? undefined : line.i) }
+  }
   return (
-    <button className={`row ${now ? 'now' : t === Infinity ? 'past' : ''}`} data-line={line.i} aria-current={now || undefined} onClick={() => seek(line.i)}>
-      {scripts.map((s, si) => (
-        <span key={s} className={`${s} ${si ? 'sub' : ''}`} lang={s === 'deva' ? 'sa' : s === 'taml' ? 'ta' : `${book.lang}-Latn`}>
-          {text[si].map((w, i) => <span key={i} {...ink(line.times[i], t)}>{w}{' '}</span>)}
-        </span>
-      ))}
-    </button>
+    <div className={`rowbox ${hidden ? 'hid' : ''} ${looped ? 'looped' : ''} ${now ? 'cur' : ''}`} data-line={line.i}>
+      {times && <p className="times">Sung {times} times</p>}
+      <button className={`row ${now ? 'now' : t === Infinity ? 'past' : ''}`} aria-current={now || undefined} onClick={() => seek(line.i)}
+        onPointerDown={(e) => { if (e.isPrimary) from.current = { x: e.clientX, y: e.clientY, dx: 0 } }} onPointerMove={move} onPointerUp={drop} onPointerCancel={drop} onPointerLeave={drop}>
+        {scripts.map((s, si) => (
+          <span key={s} className={`${s} ${si ? 'sub' : ''}`} lang={s === 'deva' ? 'sa' : s === 'taml' ? 'ta' : `${book.lang}-Latn`}>
+            {text[si].map((w, i) => <span key={i} {...ink(line.times[i], t)}>{w}{' '}</span>)}
+          </span>
+        ))}
+        {hidden && <span className="tagged">Hidden</span>}
+      </button>
+      <button className="more" aria-label={`Options for line ${line.i + 1}`} aria-expanded={open} onClick={() => more(open ? undefined : line.i)}><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M5 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4z" /></svg></button>
+      {open && <div className="tray">
+        <button onClick={() => act('hide', line.i)}>{hidden ? 'Show' : 'Hide'}</button>
+        <button onClick={() => act('repeat', line.i)}>Repeat</button>
+        <button onClick={() => act('split', line.i)}>Split</button>
+        <button onClick={() => act('edit', line.i)}>Edit</button>
+      </div>}
+    </div>
   )
-}, (a, b) => a.line === b.line && a.t === b.t && a.now === b.now && a.scripts.join() === b.scripts.join())
+}, (a, b) => a.line === b.line && a.t === b.t && a.now === b.now && a.hidden === b.hidden && a.times === b.times && a.looped === b.looped && a.open === b.open && a.scripts.join() === b.scripts.join())
+
+/** When a line was last swiped: the click some browsers send after a swipe is not a tap. */
+let swiped = 0

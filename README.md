@@ -4,6 +4,7 @@ A static web app for following, reciting and understanding slokas.
 
 - **Recital** scrolls the whole text in time with the chant, or at a pace you tap in yourself. The chant and the tambura switch on and off separately, so you can recite on your own over the drone.
 - **Workbench** shows every line with its meaning. Tap a word to hear it, then break it down piece by piece to its root.
+- **Make it yours**: swipe a line in Recital to hide it, repeat it, split its long words or edit them. Without the chant, tap the text as you finish each line and it learns your pace. All of this stays in the reader's own browser (`src/mine.ts`).
 
 ```bash
 npm install

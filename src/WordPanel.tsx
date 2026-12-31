@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { brief, flat, keyOf, kindOf, lexicon, opens, plain, relatives, type Join, type Lexicon, type Rule } from './lexicon'
+import { brief, entryFor, flat, keyOf, kindOf, lexicon, members, opens, plain, relatives, type Join, type Lexicon, type Rule } from './lexicon'
 import { canSay, hush, loadVoices, say } from './sound'
 import { show } from './translit'
 import type { Book, Script, Word } from './types'
@@ -13,8 +13,8 @@ const LEAF = {
 const SpeakerIcon = () => <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4.5v-15L8 9z" /><path fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" d="M16.2 8.8a4.5 4.5 0 0 1 0 6.4M18.9 6a8.4 8.4 0 0 1 0 12" /></svg>
 
 /** Follow one word down to its roots. Every reading the rules allow is offered; the reader decides which one fits. */
-export function WordPanel({ book, word, scripts, onClose, onWord, onPractise }: {
-  book: Book; word: Word; scripts: Script[]; onClose: () => void; onWord: (w: Word) => void; onPractise: (w: Word, parts: [string, string][]) => void
+export function WordPanel({ book, word, own, scripts, onClose, onWord, onPractise }: {
+  book: Book; word: Word; /** the pieces the reader has split it into */ own?: string[]; scripts: Script[]; onClose: () => void; onWord: (w: Word) => void; onPractise: (w: Word, parts: [string, string][]) => void
 }) {
   const [trail, setTrail] = useState([keyOf(word.w)])
   const [open, setOpen] = useState(false)
@@ -51,14 +51,19 @@ export function WordPanel({ book, word, scripts, onClose, onWord, onPractise }: 
       {scripts[1] && <span className={`${scripts[1]} sub`}>{text(k, scripts[1])}</span>}
       <span className="g">{brief(x?.g) ?? 'Not in the dictionary'}</span>
     </>
-    return kd === 'word' || kd === 'root' ? <button key={i} className={`piece ${kd}`} disabled={loop} onClick={() => go([...trail, k])}>{body}</button> : <span key={i} className={`piece ${kd}`}>{body}</span>
+    return x && (kd === 'word' || kd === 'root') ? <button key={i} className={`piece ${kd}`} disabled={loop} onClick={() => go([...trail, k])}>{body}</button> : <span key={i} className={`piece ${kd}`}>{body}</span>
   }
   const join = (j: Join) => j ? <p className="join">{text(j[0])} + {text(j[1])} becomes {text(j[2])}{j[3] ? ` (rule ${j[3]})` : ''}</p> : <p className="join">Joined with no change of sound</p>
 
+  const mine = top && lex && own?.length ? own.map((w) => entryFor(lex, w)) : undefined
+  const found = lex ? members(lex, here) : [], joined = mine ?? (found.length > 2 ? found : undefined)
+  const membersPart = () => joined && <Group title={mine ? 'Its words, as you split it' : `It is ${joined.length} words joined`} note={mine ? 'Tap a word to open it further.' : 'Tap a word to open it further. This is the likeliest reading, so check that it fits the line.'}>
+    <li className="likely"><div className="pieces many">{joined.map(piece)}</div></li>
+  </Group>
   /** The suggestion is marked only where there is something to choose between. */
-  const pick = (kind: 'cut' | 'one', i: number, list: unknown[], other: unknown[] = []) => e!.likely === kind && i === 0 && list.length + other.length > 1 ? 'likely' : undefined
+  const pick = (kind: 'cut' | 'one', i: number, list: unknown[], other: unknown[] = []) => !joined && e!.likely === kind && i === 0 && list.length + other.length > 1 ? 'likely' : undefined
   const cutsPart = () => <>
-          {!!e!.cuts?.length && <Group title={e!.cuts.length === 1 ? 'It splits one way' : `It can split ${e!.cuts.length} ways`} note={e!.likely === 'one' ? 'Grammar allows this too, but it is most likely one word.' : e!.cuts.length > 1 ? 'Grammar allows all of these. The suggestion goes by how often each word appears in Sanskrit texts, so check that its meaning fits the line.' : undefined}>
+          {!!e!.cuts?.length && <Group title={joined ? 'Cut in two, with the rule that joins them' : e!.cuts.length === 1 ? 'It splits one way' : `It can split ${e!.cuts.length} ways`} note={e!.likely === 'one' ? 'Grammar allows this too, but it is most likely one word.' : e!.cuts.length > 1 ? 'Grammar allows all of these. The suggestion goes by how often each word appears in Sanskrit texts, so check that its meaning fits the line.' : undefined}>
             {e!.cuts.map(([a, b, j], i) => <li key={i} className={pick('cut', i, e!.cuts!)}>{pick('cut', i, e!.cuts!) && <Likely />}
               <div className="pieces plus">{[a, b].map(piece)}</div>{join(j)}
               {top && <button className="plain small" onClick={() => { hush(); onPractise(word, [...flat(lex!, a), ...flat(lex!, b)].map((k) => [plain(k), brief(lex!.words[k]?.g) ?? ''])) }}>Practise this split</button>}
@@ -92,18 +97,19 @@ export function WordPanel({ book, word, scripts, onClose, onWord, onPractise }: 
           {canSay(book, spoken) && <button className={`round gold ${speaking ? 'on' : ''}`} onClick={() => void speak(spoken)} aria-label="Hear it"><SpeakerIcon /></button>}
         </div>
         {top && word.g && <p className="sense">{word.g}</p>}
-        {!(top && word.g) && <Senses list={senses} />}
+        {!(top && word.g) && !(top && word.mine && !e) && <Senses list={senses} />}
       </div>
       {err && <p className="err" role="alert">{err}</p>}
       {lex === null && <p className="hint">This book has no word breakdowns yet. They are prepared on a computer and come with the book.</p>}
 
-      {lex && (!opens(e) ? <p className={`end ${kind}`}>{LEAF[kind]}</p>
+      {lex && (top && word.mine && !e ? <p className="end">You added this word, so the book has no meaning or breakdown for it.</p> : !opens(e) && !mine ? <p className={`end ${kind}`}>{LEAF[kind]}</p>
         : !open ? <button className="gold-btn" onClick={() => setOpen(true)}>Break it down</button>
         : <>
-          {e!.short && <Group title="It stands in for">
+          {membersPart()}
+          {e?.short && <Group title="It stands in for">
             <li><div className="pieces or">{e!.short[0].map(piece)}</div><p className="join">Rule {e!.short[1]}, <span className={scripts[0]}>{text(lex.sutras[e!.short[1]] ?? '')}</span></p></li>
           </Group>}
-          {e!.likely === 'cut' ? <>{cutsPart()}{sourcePart()}</> : <>{sourcePart()}{cutsPart()}</>}
+          {e && (e.likely === 'cut' || joined ? <>{cutsPart()}{sourcePart()}</> : <>{sourcePart()}{cutsPart()}</>)}
         </>)}
       {kin.length > 0 && <div className="kin">
         <h3>From the same root in this text</h3>

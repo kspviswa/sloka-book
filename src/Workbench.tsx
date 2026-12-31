@@ -2,13 +2,14 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Emblem } from './Emblem'
 import { Lesson } from './Lesson'
 import { ink, placeOf, Progress, Speed, Transport, useKeys, type ModeProps } from './Reader'
+import { written } from './mine'
 import { useSaved } from './settings'
 import { hush } from './sound'
 import { show } from './translit'
 import type { Book, Line, Script, Word } from './types'
 import { WordPanel } from './WordPanel'
 
-interface Picked { word: Word; at: string; n: number }
+interface Picked { word: Word; own?: string[]; at: string; n: number }
 
 /** The whole text line by line with its meaning. Any word opens, piece by piece, down to its root. */
 export function Workbench({ book, player, v, scripts, busy, openVerses, openAbout }: ModeProps) {
@@ -21,7 +22,7 @@ export function Workbench({ book, player, v, scripts, busy, openVerses, openAbou
   const lastOf = (i: number) => (book.verses[i + 1]?.first ?? book.lines.length) - 1
   const started = v.playing || v.t > 0
 
-  useEffect(() => { player.setOptions({ rate, repeat, turn, voice: true }) }, [player, rate, repeat, turn])
+  useEffect(() => { player.setOptions({ rate, repeat, turn, voice: true, tap: false, mine: false }) }, [player, rate, repeat, turn])
   // Arriving mid-chant from Recital: begin at the top of the sloka.
   useEffect(() => { player.seek(verse.first) }, [])
   const mounted = useRef(false)
@@ -48,7 +49,8 @@ export function Workbench({ book, player, v, scripts, busy, openVerses, openAbou
   }, [player])
   const pick = useCallback((word: Word, at: string) => {
     player.pause()
-    setPicked((p) => ({ word, at, n: (p?.n ?? 0) + 1 }))
+    const own = word.of && player.lines[+at.split('.')[0]].words.filter((w) => w.of === word.of).map(written)
+    setPicked((p) => ({ word: word.of ?? word, own, at, n: (p?.n ?? 0) + 1 }))
   }, [player])
   const close = useCallback(() => {
     hush()
@@ -78,8 +80,8 @@ export function Workbench({ book, player, v, scripts, busy, openVerses, openAbou
           ))}
         </div>
         {picked ? (
-          <WordPanel key={picked.n} book={book} word={picked.word} scripts={scripts} onClose={close} onPractise={(word, parts) => setPractise({ word, parts })}
-            onWord={(w) => { const l = book.lines.find((l) => l.words.includes(w))!; player.seek(l.i); pick(w, `${l.i}.${l.words.indexOf(w)}`) }} />
+          <WordPanel key={picked.n} book={book} word={picked.word} own={picked.own} scripts={scripts} onClose={close} onPractise={(word, parts) => setPractise({ word, parts })}
+            onWord={(w) => { const is = (x: Word) => x === w || x.of === w, l = player.lines.find((l) => l.words.some(is)); if (l) { player.seek(l.i); pick(w, `${l.i}.${l.words.findIndex(is)}`) } }} />
         ) : (
           <aside className="panel empty"><Emblem petals={book.verses.length} /><p>Tap any word to hear it, see what it means, and open it down to its root.</p></aside>
         )}
@@ -108,7 +110,7 @@ export function Workbench({ book, player, v, scripts, busy, openVerses, openAbou
 const MetreLine = memo(function MetreLine({ book, line, scripts, t, turn, chosen, pick, hear }: {
   book: Book; line: Line; scripts: Script[]; t?: number; turn: boolean; chosen?: string; pick: (w: Word, at: string) => void; hear: (i: number) => void
 }) {
-  const text = useMemo(() => line.words.map((w) => scripts.map((s) => show(w.w, book.lang, s))), [line, book, scripts.join()])
+  const text = useMemo(() => line.words.map((w) => scripts.map((s) => show(written(w), book.lang, s))), [line, book, scripts.join()])
   return (
     <div className={`mline ${t !== undefined || turn ? 'now' : ''}`}>
       <div className="mwords">

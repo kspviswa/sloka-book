@@ -75,6 +75,27 @@ function tamil(text: string): string {
   return out
 }
 
+// English letters as scholars write them, and the plain-keyboard spellings that cannot be mistaken for something else.
+const PLAIN: [RegExp, string][] = [[/aa|A/g, 'ā'], [/ii|I/g, 'ī'], [/uu|U/g, 'ū'], [/Sh/g, 'ṣ'], [/sh/g, 'ś'], [/T/g, 'ṭ'], [/D/g, 'ḍ'], [/N/g, 'ṇ'], [/R/g, 'ṛ'], [/M|ṁ/g, 'ṃ'], [/H/g, 'ḥ'], [/['‘]/g, '’']]
+const CONS = Object.entries(C).map(([d, [i]]): [string, string] => [i, d]).sort((a, b) => b[0].length - a[0].length)
+const VOWELS = V_IAST.map((x, i): [string, number] => [x, i]).sort((a, b) => b[0].length - a[0].length)
+/** Sanskrit typed in either Devanagari or English letters, as Devanagari. Letters it does not know are left as they are. */
+export function toDeva(text: string): string {
+  if (/[\u0900-\u097F]/.test(text)) return text.normalize('NFC')
+  let t = text.normalize('NFC'), out = '', open = false       // open: a consonant still waiting for its vowel
+  for (const [a, b] of PLAIN) t = t.replace(a, b)
+  t = t.replace(/m\u0310/g, '\u0310').replace(/(^|\s)oṃ(?=\s|$)/g, '$1ॐ')
+  while (t) {
+    const v = VOWELS.find(([x]) => t.startsWith(x)), c = v ? undefined : CONS.find(([x]) => t.startsWith(x))
+    if (v) { out += open ? SIGNS[v[1]].trim() : V[v[1]]; open = false; t = t.slice(v[0].length); continue }
+    if (open) out += '्'
+    open = !!c
+    out += c ? c[1] : ({ ṃ: 'ं', ḥ: 'ः', '’': 'ऽ', '\u0310': 'ँ' }[t[0]] ?? t[0])
+    t = t.slice(c ? c[0].length : 1)
+  }
+  return out + (open ? '्' : '')
+}
+
 export const scriptsFor = (lang: Lang): Script[] => (lang === 'ta' ? ['taml', 'iast'] : ['deva', 'iast', 'taml'])
 export const SCRIPT_NAMES: Record<Script, string> = { deva: 'देवनागरी', iast: 'English', taml: 'தமிழ்' }
 

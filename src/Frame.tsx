@@ -32,7 +32,8 @@ export const About = () => (
     <section>
       <h2>What it does</h2>
       <div>
-        <p><strong>Recite.</strong> The lines scroll in time with a chant, and each word fills with colour as it is sung. Turn the chant off to recite on your own, set your own pace, or keep a tambura playing behind you.</p>
+        <p><strong>Recite.</strong> The lines scroll in time with a chant, and each word fills with colour as it is sung. Turn the chant off to recite on your own and tap out your own pace, or keep a tambura playing behind you.</p>
+        <p><strong>Make it yours.</strong> Swipe a line to hide it, repeat it, split its long words, or change them to match the version you learnt.</p>
         <p><strong>Understand.</strong> In the Workbench every line has its meaning in English. Tap a word to hear it, then open it piece by piece until you reach its root.</p>
         <p><strong>Read.</strong> Follow along in Devanagari, Tamil or English letters, or all three together.</p>
       </div>

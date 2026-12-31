@@ -21,7 +21,7 @@ export function Reader({ book, workbench }: { book: Book; workbench: boolean }) 
 
   useEffect(() => () => player.destroy(), [player])
   // Changing mode stops the sound but keeps your place.
-  useEffect(() => () => { if (player.view.pace) player.cancelPace(); else player.pause() }, [player, workbench])
+  useEffect(() => () => player.pause(), [player, workbench])
 
   const base = `#/${encodeURIComponent(book.id)}`
   const Mode = workbench ? Workbench : Recital
@@ -50,7 +50,7 @@ export function Reader({ book, workbench }: { book: Book; workbench: boolean }) 
           <ol className="verses">{book.verses.map((x) => (
             <li key={x.i}>{(x.i === 0 || book.verses[x.i - 1].section !== x.section) && x.section && <h3>{x.section}</h3>}
               <button aria-current={x.i === verse.i} onClick={() => { player.seek(x.first); setPanel(undefined) }}>
-                <span>{x.n ?? x.i + 1}</span><span className={scripts[0]}>{show(book.lines[x.first].words.map((w) => w.w).join(' '), book.lang, scripts[0])}</span></button></li>
+                <span>{x.n ?? x.i + 1}</span><span className={scripts[0]}>{show(player.lines[x.first].words.map((w) => w.w).join(' '), book.lang, scripts[0])}</span></button></li>
           ))}</ol>
         </Dialog>
       )}

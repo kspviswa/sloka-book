@@ -1,13 +1,14 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
-import { beforeAll, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import init, { Scheme, transliterate } from '@siva-sh/vidyut'
 import { artByLine, build, findArt } from '../src/books'
-import { show } from '../src/translit'
+import { show, toDeva } from '../src/translit'
 import { estimate, wordMatras } from '../src/metre'
 import { pluck } from '../src/tambura'
-import { keyOf, opens, plain, type Lexicon } from '../src/lexicon'
+import { entryFor, keyOf, members, opens, plain, type Lexicon } from '../src/lexicon'
+import { units } from '../src/mine'
 import { Player } from '../src/player'
 import timings from '../books/mahalakshmi-ashtakam/timings.json'
 import raw from '../books/mahalakshmi-ashtakam/book.json'
@@ -115,6 +116,12 @@ describe.each(ids)('word trails: %s', (id) => {
   })
 })
 
+it('opens a compound into its member words in one step', () => {
+  const lex = JSON.parse(readFileSync('books/vishnu-sahasranamam/words.json', 'utf8')) as Lexicon
+  expect(members(lex, keyOf('श्रीविष्णोर्दिव्यसहस्रनामस्तोत्रमहामन्त्रस्य')).map(plain)).toEqual(['श्री', 'विष्णोः', 'दिव्य', 'सहस्रनाम', 'स्तोत्र', 'महामन्त्रस्य'])
+  expect(entryFor(lex, 'दिव्य')).toMatch(/दिव्य$/); expect(lex.words[entryFor(lex, 'विष्णोः')]).toBeTruthy()
+})
+
 describe('the split a scholar would choose is among those offered', () => {
   const lex = JSON.parse(readFileSync('books/mahalakshmi-ashtakam/words.json', 'utf8')) as Lexicon
   const answers = JSON.parse(readFileSync('test/answers/splits.json', 'utf8')) as Record<string, string[]>
@@ -132,27 +139,94 @@ describe('the split a scholar would choose is among those offered', () => {
   })
 })
 
-describe('my own pace', () => {
-  it('plays back at the tapped speed, chant on or off, whatever the speed was before', async () => {
-    vi.useFakeTimers()
-    const store = new Map<string, string>()
+describe('the reader’s own way of reciting', () => {
+  const store = new Map<string, string>()
+  const make = (r: unknown = raw) => new Player(build(r as RawBook, timings as unknown as Timings, (f) => f))
+  const solo = { voice: false, mine: true, rate: 1 }
+  beforeEach(() => {
+    vi.useFakeTimers(); store.clear()
     vi.stubGlobal('Audio', class { pause() {} play() { return Promise.resolve() } removeAttribute() {} })
     vi.stubGlobal('window', globalThis); vi.stubGlobal('localStorage', { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => store.set(k, v) })
-    const make = () => new Player(build(raw as unknown as RawBook, timings as unknown as Timings, (f) => f))
-    const p = make()
-    p.setOptions({ voice: false, rate: 0.6 }); p.startPace()
-    await vi.advanceTimersByTimeAsync(9000); p.tap()                         // a slow start is not the reader’s pace
+  })
+  afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals() })
+  /** Which lines are sung, in order, until it stops by itself or `max` is reached. */
+  const sung = async (p: Player, max = 12) => {
+    const out: number[] = []; let last = ''
+    const off = p.subscribe(() => { const k = `${p.view.line}/${p.view.round}`; if (p.view.playing && k !== last) { last = k; out.push(p.view.line) } })
+    void p.play()
+    for (let i = 0; i < 400 && p.view.playing && out.length < max; i++) await vi.advanceTimersByTimeAsync(500)
+    p.pause(); off(); return out.slice(0, max)
+  }
+
+  it('keeps the pace that is tapped, waiting at each line, and remembers it', async () => {
+    const p = make(); p.setOptions({ ...solo, tap: true }); void p.play()
+    await vi.advanceTimersByTimeAsync(20000); expect(p.view.line).toBe(0)    // waits for the tap
+    p.tap(); p.tap()                                                          // the second is an accident
+    expect(p.view.line).toBe(1)
     for (let i = 1; i < 4; i++) { await vi.advanceTimersByTimeAsync(p.lines[i].dur * 1500); p.tap() }
-    p.finishPace()
-    const q = make(); q.setOptions({ voice: false, rate: 'mine' })           // remembered
-    for (const i of [0, 2, 10, 21]) expect(q.speed(i)).toBeCloseTo(1 / 1.5, 1)
+    p.pause()
+    const q = make(); q.setOptions({ ...solo, rate: 'mine' })
+    for (const i of [0, 2, 10, 21]) expect(q.speed(i)).toBeCloseTo(1 / 1.5, 1)  // a slow start is not the reader’s pace
     void q.play()
     await vi.advanceTimersByTimeAsync(q.lines[0].dur * 1500 - 300); expect(q.view.line).toBe(0)
-    expect(q.view.t / q.lines[0].dur).toBeGreaterThan(0.9)                   // the fill has kept step
     await vi.advanceTimersByTimeAsync(600); expect(q.view.line).toBe(1)
-    q.pause(); q.setOptions({ voice: true }); expect(q.speed(5)).toBeCloseTo(1 / 1.5, 1)
-    vi.useRealTimers(); vi.unstubAllGlobals()
+    // tapping one line again changes only that line
+    q.pause(); q.setOptions({ tap: true }); q.seek(7); void q.play(); await vi.advanceTimersByTimeAsync(q.lines[7].dur * 1000); q.tap(); q.pause()
+    expect(q.speed(7)).toBeCloseTo(1, 1); expect(q.speed(2)).toBeCloseTo(1 / 1.5, 1)
+    q.forgetPace(); expect(make().hasPace).toBe(false)
   })
+  it('passes over hidden lines, and remembers them', async () => {
+    make().change({ hidden: [0, 2, 3] })
+    const p = make(); p.setOptions(solo)
+    expect(await sung(p, 3)).toEqual([1, 4, 5])
+    p.setOptions({ mine: false }); p.seek(0); expect(await sung(p, 3)).toEqual([0, 1, 2])   // the Workbench shows the whole text
+    p.setOptions(solo); p.change({ hidden: p.lines.map((l) => l.i) }); await p.play()
+    expect(p.view.playing).toBe(false); expect(p.view.error).toMatch(/hidden/)
+  })
+  it('sings a repeat as often as asked, then goes on', async () => {
+    const p = make(); p.setOptions(solo); p.change({ loops: [{ from: 1, to: 3, times: 2 }], hidden: [2] })
+    expect(await sung(p, 7)).toEqual([0, 1, 3, 1, 3, 4, 5])
+    const q = make(); q.setOptions(solo); q.change({ hidden: [], loops: [{ from: 21, to: 21, times: 3 }] }); q.seek(20)
+    expect(await sung(q)).toEqual([20, 21, 21, 21]); expect(q.view.playing).toBe(false)
+    expect(await sung(q, 2)).toEqual([0, 1])                                  // and begins again from the top
+  })
+  it('puts the reader’s words in a line, keeps the rest, and has no recording for it', () => {
+    const p = make(), was = p.lines[1].words
+    p.change({ words: { 1: [was[0].w, 'देवि', ...was.slice(1).map((w) => w.w)] } })
+    const q = make(), l = q.lines[1]
+    expect(l.words.map((w) => w.w)).toEqual([was[0].w, 'देवि', ...was.slice(1).map((w) => w.w)])
+    expect(l.words[0].g).toBe(was[0].g); expect(l.words[1].mine).toBe(true)
+    expect(l.audio).toBeUndefined(); expect(l.times).toHaveLength(l.words.length); expect(l.dur).toBeGreaterThan(book.lines[1].words.length)
+    expect(q.lines[0]).toBe(q.book.lines[0])
+    q.change({ words: {} }); expect(make().lines[1].audio).toBeTruthy()
+  })
+  it('splits a long word without losing the chant, its timing or its meaning', () => {
+    const p = make(), l0 = p.lines[1], first = l0.words[0].w, u = units(first)
+    p.setWords(1, [u.slice(0, 2).join(''), u.slice(2).join(''), ...l0.words.slice(1).map((w) => w.w)])
+    const l = make().lines[1]
+    expect(l.audio).toBe(l0.audio); expect(l.dur).toBe(l0.dur); expect(l.words).toHaveLength(l0.words.length + 1)
+    expect(l.words[0].of).toBe(l.words[1].of); expect(l.words[0].of?.g).toBe(l0.words[0].g)
+    expect(l.times[0][0]).toBe(l0.times[0][0]); expect(l.times[1][1]).toBeCloseTo(l0.times[0][1], 6); expect(l.times[0][1]).toBeCloseTo(l.times[1][0], 6); expect(l.times[0][1]).toBeGreaterThan(l.times[0][0])
+    expect(l.times[2][0]).toBeCloseTo(l0.times[1][0], 6); expect(l.times.at(-1)![1]).toBeCloseTo(l0.times.at(-1)![1], 6)
+  })
+  it('writes a piece as it stands alone while the chant sings it joined', () => {
+    const p = make(), l0 = p.lines[1], u = units(l0.words[0].w), a = u.slice(0, 2).join(''), b = u.slice(2).join('')
+    p.setWords(1, [[a, a + 'ः'], b, ...l0.words.slice(1).map((w) => w.w)])
+    const l = make().lines[1]
+    expect(l.words[0]).toMatchObject({ w: a, as: a + 'ः', of: { g: l0.words[0].g } }); expect(l.audio).toBe(l0.audio); expect(l.dur).toBe(l0.dur)
+  })
+  it('offers cuts only where every piece can be sung', () => {
+    expect(units('श्रीविष्णोर्दिव्यसहस्रनाम')).toEqual(['श्री', 'वि', 'ष्', 'णो', 'र्', 'दि', 'व्', 'य', 'स', 'ह', 'स्', 'र', 'ना', 'म'])
+    expect(units('विष्णुम्')).toEqual(['वि', 'ष्', 'णुम्'])
+    for (const w of new Set(book.lines.flatMap((l) => l.words.map((x) => x.w)))) expect(units(w).join('')).toBe(w)
+  })
+  it('keeps a change on its own line when the book gains a line above it', () => {
+    make().change({ hidden: [5] })
+    const longer = structuredClone(raw) as unknown as RawBook
+    longer.sections[0].verses.unshift({ lines: [[{ w: 'ॐ' }]] })
+    expect(make(longer).mine.hidden).toEqual([6])
+  })
+  it('survives a damaged record', () => { store.set('sloka.mine.mahalakshmi-ashtakam', '{"hidden":3}'); expect(make().mine.hidden).toEqual([]) })
 })
 
 describe('chant switched off', () => {
@@ -173,6 +247,11 @@ describe('chant switched off', () => {
 })
 
 describe('scripts', () => {
+  it('reads English letters back into Devanagari, for every word in every book', () => {
+    const words = readdirSync('books').filter((d) => existsSync(`books/${d}/book.json`) && d[0] !== '_').map((d) => JSON.parse(readFileSync(`books/${d}/book.json`, 'utf8')) as RawBook).filter((b) => b.lang === 'sa').flatMap((b) => build(b).lines.flatMap((l) => l.words.map((w) => w.w)))
+    expect([...new Set(words)].filter((w) => toDeva(show(w, 'sa', 'iast')) !== w.normalize('NFC'))).toEqual([])
+    expect(toDeva("namaste mahaamaaye viShNuM oM so'ham")).toBe('नमस्ते महामाये विष्णुं ॐ सोऽहम्')
+  })
   it('writes IAST', () => {
     expect(show('शङ्खचक्रगदाहस्ते', 'sa', 'iast')).toBe('śaṅkhacakragadāhaste')
     expect(show('नमोऽस्तु', 'sa', 'iast')).toBe('namo’stu')

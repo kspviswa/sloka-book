@@ -7,7 +7,7 @@ export interface RawWord {
   w?: string
   /** meaning */ g?: string
 }
-export interface Word { w: string; g?: string }
+export interface Word { w: string; g?: string; /** put there by the reader */ mine?: true; /** the longer word this is a piece of */ of?: Word; /** how it is written when it stands alone, विष्णोः for the विष्णोर् that is sung */ as?: string }
 
 /** Where something came from, and whom to thank. `for` says what it gave: text, translation, voice. */
 export interface Source { for: string; title: string; by?: string; url?: string; licence?: string; note?: string }
