@@ -1,7 +1,8 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Emblem } from './Emblem'
 import { Lesson } from './Lesson'
-import { ink, placeOf, Progress, Speed, Transport, useKeys, VerseArt, type ModeProps } from './Reader'
+import { ink, placeOf, Progress, Speed, Transport, useKeys, type ModeProps } from './Reader'
+import { VerseArt } from './Picture'
 import { useSaved } from './settings'
 import { hush } from './sound'
 import { show } from './translit'
@@ -65,7 +66,7 @@ export function Workbench({ book, player, v, scripts, busy, openVerses, openAbou
           {book.verses.map((x) => (
             <section key={x.i} data-verse={x.i} className={`sloka ${x.i === verse.i ? 'here' : ''}`} aria-label={`Verse ${x.n ?? x.i + 1}`}>
               {(x.i === 0 || book.verses[x.i - 1].section !== x.section) && x.section && <h2>{x.section}</h2>}
-              <VerseArt book={book} verse={x} />
+              <VerseArt book={book} first={x.first} last={lastOf(x.i)} />
               <div className="leaf">
                 <span className="num">{x.n ?? x.i + 1}</span>
                 {player.lines.slice(x.first, lastOf(x.i) + 1).map((l) => (

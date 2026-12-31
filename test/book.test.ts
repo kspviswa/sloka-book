@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import { beforeAll, describe, expect, it, vi } from 'vitest'
 import init, { Scheme, transliterate } from '@siva-sh/vidyut'
-import { build, findArt } from '../src/books'
+import { artByLine, build, findArt } from '../src/books'
 import { show } from '../src/translit'
 import { estimate, wordMatras } from '../src/metre'
 import { pluck } from '../src/tambura'
@@ -201,6 +201,16 @@ describe('silent timing', () => {
 })
 
 describe('books and art', () => {
+  it('gives each line its own picture, the shortest run first', () => {
+    const b = { ...book, id: 'mb' }
+    const art = artByLine(b, new Map([['mb:lines-1-4', 'A'], ['mb:lines-3', 'B'], ['mb:verse-3', 'C'], ['lakshmi', 'D'], ['other:lines-1-22', 'X']]))
+    expect(art.slice(0, 8)).toEqual(['A', 'A', 'B', 'A', 'C', 'C', 'D', 'D'])
+  })
+  it('does not guess when a verse number is used twice', () => {
+    const v = (n: string) => ({ n, lines: [[{ w: 'अ' }]] })
+    const b = build({ id: 'x', lang: 'sa', title: 'x', name: 'x', sections: [{ verses: [v('1'), v('2')] }, { verses: [v('1')] }] })
+    expect(b.verses.map((x) => x.art)).toEqual([[], ['verse-2'], []])
+  })
   it('falls back from verse to form to deity', () => {
     const m = new Map([['lakshmi', 'A'], ['lakshmi/garuda', 'B'], ['mb:verse-3', 'C']])
     expect(findArt('mb', ['verse-2', 'lakshmi/garuda'], m)).toBe('B')

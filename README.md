@@ -72,13 +72,22 @@ It writes `books/<book id>/words.json`. Sandhi rules are run backwards to find e
 
 ## Pictures
 
-Sections and verses carry an `art` tag such as `lakshmi/garuda`. Save a picture under that name and it appears:
+Save a picture under one of these names and it appears; nothing else needs changing. PNG, JPG, WebP, AVIF and SVG all work, and a transparent background sits straight on the page.
 
-- `art/lakshmi/garuda.jpg` for this form, in every book
-- `art/lakshmi.jpg` for any Lakshmi verse without its own picture
-- `books/<id>/art/verse-3.jpg` for one verse of one book
+| Name | Shown for |
+|---|---|
+| `books/<id>/art/lines-12-15.png` | lines 12 to 15 of that book (`lines-12.png` for one line) |
+| `books/<id>/art/verse-3.png` | verse 3 of that book, unless its numbering starts again in each section |
+| `art/lakshmi/garuda.png` | every verse tagged `lakshmi/garuda`, in any book |
+| `art/lakshmi.png` | every other Lakshmi verse |
 
-The most specific picture wins. With none, the text takes the full width.
+The first that fits, from the top, is used. To see the number of every line:
+
+```bash
+python3 tools/book.py lines mahalakshmi-ashtakam
+```
+
+In Recital the picture follows the line being sung: beside the text on a wide screen, above it on a phone or an upright tablet. In the Workbench it stands above the verse where it begins. About 1200 × 1500 pixels suits every screen. A book with no pictures gives the text the full width.
 
 ## Making the audio
 

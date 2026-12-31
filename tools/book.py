@@ -2,6 +2,7 @@
 
     python3 tools/book.py new <id> <text file> --name "Sri Suktam" --title "श्रीसूक्तम्" [--lang sa|ta]
     python3 tools/book.py make <id>
+    python3 tools/book.py lines <id>        every line with its number, for naming pictures
 
 See books/_template/README.md.
 """
@@ -57,8 +58,20 @@ def make(a):
     subprocess.run([py, "-W", "ignore", f"{ROOT}/tools/render.py", a.id], check=True)
 
 
+def lines(a):
+    book, n = json.load(open(f"{ROOT}/books/{a.id}/book.json", encoding="utf-8")), 0
+    for s in book["sections"]:
+        print(f"\n# {s.get('title', '')}")
+        for v in s["verses"]:
+            for k, ln in enumerate(v["lines"]):
+                n += 1
+                print(f"{n:4}  {v.get('n', '') if k == 0 else '':>4}  {' '.join(w.get('ref') or w['w'] for w in ln)}")
+                if v.get("en"): print(f"            {v['en'][k]}")
+
+
 ap = argparse.ArgumentParser(); sub = ap.add_subparsers(required=True)
 n = sub.add_parser("new"); n.add_argument("id"); n.add_argument("text"); n.add_argument("--name", required=True); n.add_argument("--title", required=True)
 n.add_argument("--lang", choices=["sa", "ta"], default="sa"); n.set_defaults(run=new)
 m = sub.add_parser("make"); m.add_argument("id"); m.set_defaults(run=make)
+l = sub.add_parser("lines"); l.add_argument("id"); l.set_defaults(run=lines)
 a = ap.parse_args(); a.run(a)

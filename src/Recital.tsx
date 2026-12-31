@@ -1,7 +1,8 @@
 import { memo, useEffect, useMemo, useRef, useState } from 'react'
 import { Dialog } from './Dialog'
 import { Emblem } from './Emblem'
-import { hasArt, ink, placeOf, Progress, Speed, Transport, useKeys, VerseArt, type ModeProps } from './Reader'
+import { Easel, pictures } from './Picture'
+import { ink, placeOf, Progress, Speed, Transport, useKeys, type ModeProps } from './Reader'
 import { useSaved } from './settings'
 import { TamburaControl } from './TamburaControl'
 import { show } from './translit'
@@ -58,12 +59,12 @@ export function Recital({ book, player, v, scripts, busy, openVerses, openAbout 
   const next = v.line + 1 < player.lines.length ? () => seek(v.line + 1) : undefined
   useKeys(!busy && !pace, v.pace ? tap : player.toggle, back, next)
   const verse = player.lines[v.line].verse
-  const pictures = useMemo(() => hasArt(book), [book])
+  const drawn = pictures(book).some(Boolean)
 
   return (
     <>
-      <div className={`stage ${pictures ? '' : 'solo'}`}>
-        {pictures && <div className="easel"><VerseArt book={book} verse={verse} /></div>}
+      <div className={`stage ${drawn ? '' : 'solo'}`}>
+        {drawn && <div className="easel"><Easel book={book} line={v.line} /></div>}
         <div className="scroll" ref={box} tabIndex={0} aria-label="Text">
           <div className="titlepage">
             <Emblem petals={book.verses.length} />

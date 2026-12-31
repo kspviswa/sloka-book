@@ -35,6 +35,15 @@ export function findArt(bookId: string, tags: string[], has: Map<string, string>
   }
 }
 
+/** The picture for each line. One drawn for a run of lines, `lines-12-15` or `lines-12`, comes before the verse's own tags; the shortest run wins. */
+export function artByLine(book: Pick<Book, 'id' | 'lines'>, has: Map<string, string> = images): (string | undefined)[] {
+  const runs = [...has].flatMap(([k, url]) => {
+    const m = k.startsWith(`${book.id}:`) && /^lines-(\d+)(?:-(\d+))?$/.exec(k.slice(book.id.length + 1))
+    return m ? [{ from: +m[1], to: +(m[2] ?? m[1]), url }] : []
+  }).sort((a, b) => (a.to - a.from) - (b.to - b.from))
+  return book.lines.map((l) => runs.find((r) => l.i + 1 >= r.from && l.i + 1 <= r.to)?.url ?? findArt(book.id, l.verse.art, has))
+}
+
 export function build(raw: RawBook, t?: Timings, url: (f: string) => string | undefined = () => undefined, words?: string, voices?: string): Book {
   const defs = new Map<string, Word>()
   const resolve = (r: RawWord): Word => {
@@ -49,10 +58,12 @@ export function build(raw: RawBook, t?: Timings, url: (f: string) => string | un
     return w
   }
   const lines: Line[] = [], verses: Verse[] = []
+  // where numbering starts again in each section, a number does not say which verse is meant
+  const nums = raw.sections.flatMap((s) => s.verses.map((v) => v.n)), only = (n?: string) => !!n && nums.indexOf(n) === nums.lastIndexOf(n)
   for (const s of raw.sections) for (const v of s.verses) {
     const verse: Verse = {
       i: verses.length, n: v.n, section: s.title ?? '', first: lines.length,
-      art: [v.n && `verse-${v.n}`, v.art, s.art, raw.art].filter((x): x is string => !!x),
+      art: [only(v.n) && `verse-${v.n}`, v.art, s.art, raw.art].filter((x): x is string => !!x),
     }
     verses.push(verse)
     for (const [li, l] of v.lines.entries()) {

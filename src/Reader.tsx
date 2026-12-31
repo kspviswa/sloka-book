@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
-import { findArt } from './books'
 import { Sources } from './Credits'
 import { Dialog } from './Dialog'
 import { Player, type Rate } from './player'
@@ -70,13 +69,6 @@ export function Reader({ book, workbench }: { book: Book; workbench: boolean }) 
     </main>
   )
 }
-
-/** Pictures appear only where one has been added. */
-export function VerseArt({ book, verse }: { book: Book; verse: Verse }) {
-  const img = findArt(book.id, verse.art)
-  return img ? <figure className="art"><img key={img} src={img} alt={`Picture for ${verse.section || book.name}`} /></figure> : null
-}
-export const hasArt = (book: Book) => book.verses.some((x) => findArt(book.id, x.art))
 
 /** Verse numbers can start again in each section, so the section is named too. */
 export const placeOf = (book: Book, v: Verse) => (v.section && book.verses.some((x) => x.section !== v.section) ? `${v.section}, verse ${v.n ?? v.i + 1}` : `Verse ${v.n ?? v.i + 1} of ${book.verses.length}`)
