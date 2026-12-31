@@ -89,6 +89,8 @@ python3 tools/book.py lines mahalakshmi-ashtakam
 
 In Recital the picture follows the line being sung: beside the text on a wide screen, above it on a phone or an upright tablet. In the Workbench it stands above the verse where it begins. About 1200 × 1500 pixels suits every screen. A book with no pictures gives the text the full width.
 
+**The Upakatha sketches are not for reuse.** The pictures in `books/mahalakshmi-ashtakam/art` and `books/vishnu-sahasranamam/art` are © Viswa Kumar, ByteBanyan Arts, all rights reserved. If you copy this project, delete them; the books work without pictures.
+
 ## Making the audio
 
 The audio is not in git, because it is large and can be made again. Until you make it, every book still scrolls and opens its words, silently.
