@@ -37,7 +37,7 @@ export interface Line {
 export interface Verse { i: number; n?: string; art: string[]; section: string; first: number }
 export interface Book {
   id: string; order: number; lang: Lang; title: string; name: string; about?: string; metre?: string
-  sources: Source[]; art: string[]; custom: boolean; vedic: boolean
+  sources: Source[]; art: string[]; vedic: boolean
   lines: Line[]; verses: Verse[]
   tonic?: number
   /** single words, once fetched */ say?: Voices

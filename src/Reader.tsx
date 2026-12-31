@@ -5,6 +5,7 @@ import { Dialog } from './Dialog'
 import { Player, type Rate } from './player'
 import { Recital } from './Recital'
 import { useSaved } from './settings'
+import { ThemeSwitch } from './Theme'
 import { SCRIPT_NAMES, scriptsFor, show } from './translit'
 import type { Book, Script, Verse } from './types'
 import { Workbench } from './Workbench'
@@ -40,6 +41,7 @@ export function Reader({ book, workbench }: { book: Book; workbench: boolean }) 
               onClick={() => { const n = scripts.includes(s) ? scripts.filter((x) => x !== s) : [...scripts, s]; if (n.length) setPicked(n) }}>{{ deva: 'अ', iast: 'ā', taml: 'அ' }[s]}</button>
           ))}
         </div>
+        <ThemeSwitch />
       </header>
       <Mode book={book} player={player} v={v} scripts={scripts} busy={!!panel}
         openVerses={() => { player.pause(); setPanel('verses') }} openAbout={() => { player.pause(); setPanel('about') }} />

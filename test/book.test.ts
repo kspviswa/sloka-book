@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import { beforeAll, describe, expect, it, vi } from 'vitest'
 import init, { Scheme, transliterate } from '@siva-sh/vidyut'
-import { build, findArt, importBook, parseText } from '../src/books'
+import { build, findArt } from '../src/books'
 import { show } from '../src/translit'
 import { estimate, wordMatras } from '../src/metre'
 import { pluck } from '../src/tambura'
@@ -201,11 +201,6 @@ describe('silent timing', () => {
 })
 
 describe('books and art', () => {
-  it('splits pasted text', () => {
-    const b = build(parseText('x', 'sa', 'अ क । ख ग ॥ १ ॥\nघ ङ |\nच छ ॥ २ ॥'))
-    expect(b.verses).toHaveLength(2); expect(b.lines).toHaveLength(4)
-  })
-  it('rejects bad files', () => { expect(() => importBook('{}')).toThrow(/missing/); expect(() => importBook('x')).toThrow(/not a sloka book/) })
   it('falls back from verse to form to deity', () => {
     const m = new Map([['lakshmi', 'A'], ['lakshmi/garuda', 'B'], ['mb:verse-3', 'C']])
     expect(findArt('mb', ['verse-2', 'lakshmi/garuda'], m)).toBe('B')
