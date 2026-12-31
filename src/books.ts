@@ -64,7 +64,9 @@ export function build(raw: RawBook, t?: Timings, url: (f: string) => string | un
 
 const builtIn = Object.entries(raws).map(([p, raw]) => {
   const dir = p.replace(/book\.json$/, '')
-  return build(raw, timings[`${dir}timings.json`], (f) => audio[`${dir}audio/${f}`], false, wordFiles[`${dir}words.json`], voiceFiles[`${dir}voices.json`])
+  // The audio is not kept in git. Without it the book still scrolls in time, silently, and offers no word voices.
+  const spoken = Object.keys(audio).some((f) => f.startsWith(`${dir}audio/words`))
+  return build(raw, timings[`${dir}timings.json`], (f) => audio[`${dir}audio/${f}`], false, wordFiles[`${dir}words.json`], spoken ? voiceFiles[`${dir}voices.json`] : undefined)
 })
 
 // ---- books kept in this browser ----

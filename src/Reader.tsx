@@ -57,7 +57,7 @@ export function Reader({ book, workbench }: { book: Book; workbench: boolean }) 
         <Dialog title={book.name} onClose={() => setPanel(undefined)}>
           {book.about && <p>{book.about}</p>}
           {book.metre && <p>{book.metre.includes(',') ? 'Metres' : 'Metre'}: {book.metre}.</p>}
-          {!book.lines.some((l) => l.audio) && <p>This book scrolls without a voice. The pace is worked out from long and short syllables.</p>}
+          {!book.lines.some((l) => l.audio) && <p>This book scrolls without a voice. {book.tonic ? 'The pace is taken from its chant.' : 'The pace is worked out from long and short syllables.'}</p>}
           {book.sources.length > 0 && <Sources list={book.sources} />}
           {book.lines.some((l) => l.audio) && <p>The chant is a computer voice, Vāgdhenu by Prof. Prathosh A P. Single words are spoken by Alpa.</p>}
           {book.words && <p>Words are split by Pāṇini’s rules, with Vidyut by Ambuda. Every split the rules allow is shown, and not all of them suit the verse. Dictionary meanings are from the Digital Corpus of Sanskrit by Oliver Hellwig (CC BY 4.0), shortened.</p>}

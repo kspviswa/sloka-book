@@ -12,7 +12,7 @@ A book is a folder in `books/`. Folders whose name starts with `_`, like this on
 
 3. Open `books/sri-suktam/book.json` and fill in `about`, `metre` and `sources`. The checks fail until every book says where its text and translation came from. `sources` appear in the book's About box and on the Credits page.
 
-4. For a Sanskrit book, make the word breakdowns, chant and word voices (Apple silicon Mac, after `tools/setup.sh`). Tamil books skip this step and scroll silently. A long book takes a while, about 16 seconds a line, and can be stopped and started again.
+4. For a Sanskrit book, make the word breakdowns, chant and word voices (Apple silicon Mac; run `tools/setup.sh` once first). Tamil books skip this step and scroll silently. A long book takes a while, about 16 seconds a line, and can be stopped and started again.
 
    ```bash
    python3 tools/book.py make sri-suktam

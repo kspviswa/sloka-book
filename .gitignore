@@ -3,3 +3,5 @@ dist/
 .models/
 .DS_Store
 *.log
+# made by tools/audio.sh
+books/*/audio/

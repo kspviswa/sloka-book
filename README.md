@@ -14,6 +14,18 @@ npm run dev
 
 ## Deploy
 
+The audio is not in git, so a site built by GitHub or Cloudflare from the repository is silent. To publish with sound, make the audio first, then build and upload `dist/` from your own computer:
+
+```bash
+npm run build
+```
+
+```bash
+npx wrangler pages deploy dist
+```
+
+For a silent site, either host can build it:
+
 - **Cloudflare Pages:** build command `npm run build`, output folder `dist`.
 - **GitHub Pages:** push to `main` with Pages set to "GitHub Actions". The workflow is in `.github/workflows/pages.yml`.
 
@@ -27,7 +39,7 @@ Each folder in `books/` is one book. Add or delete a folder and rebuild; nothing
 | `words.json` | `tools/lexicon.py` | every way each word breaks down |
 | `timings.json` | `tools/render.py` | when each word is sung, and the tambura pitch |
 | `voices.json` | `tools/render.py` | where each spoken word is in the audio files |
-| `audio/` | `tools/render.py` | one clip per line, plus every word and piece |
+| `audio/` | `tools/render.py` | one clip per line, plus every word and piece; not in git |
 | `art/` | you, optional | pictures only this book uses |
 
 `npm test` fails if a book does not follow the template or does not say where its text and translation came from. A book without audio scrolls silently at a pace worked out from its syllables. That is how Tamil books work.
@@ -52,19 +64,31 @@ Sections and verses carry an `art` tag such as `lakshmi/garuda`. Save a picture 
 
 The most specific picture wins. With none, the text takes the full width.
 
-## Rendering audio
+## Making the audio
 
-Needs an Apple silicon Mac, `uv` and `ffmpeg`, and downloads about 1.8 GB of models into `.models/`.
+The audio is not in git, because it is large and can be made again. Until you make it, every book still scrolls and opens its words, silently.
 
-```bash
-tools/setup.sh
-```
+You need a Mac with Apple silicon, about 8 GB of free disk space, and `git`, `uv` and `ffmpeg`:
 
 ```bash
-.models/venv/bin/python tools/render.py mahalakshmi-ashtakam
+brew install git uv ffmpeg
 ```
 
-Unchanged lines are reused, so a long render can be stopped and started again. `tools/book.py make <book id>` runs the word breakdowns and the audio together.
+Then one command downloads the voices, grammar data and dictionary into `.models/` and makes the audio for every book:
+
+```bash
+tools/audio.sh
+```
+
+Name a book to make only that one. Mahalakshmi Ashtakam is short, so it is a good first try:
+
+```bash
+tools/audio.sh mahalakshmi-ashtakam
+```
+
+The chant takes about 17 seconds a line on an M2 Pro: some 6 minutes for Mahalakshmi Ashtakam and 2 hours for Vishnu Sahasranamam. It can be stopped and run again; finished lines are kept. It also rewrites `timings.json` and `voices.json`, which must match the audio on your disk.
+
+The voices, code and dictionary are fixed to the versions this app was made with. Python packages are listed in [tools/requirements.txt](tools/requirements.txt).
 
 ## Credits
 
