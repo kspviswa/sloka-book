@@ -6,12 +6,14 @@ export const context = () => (ctx ??= new AudioContext())
 const sprites = new Map<string, Promise<AudioBuffer>>()
 let current: AudioBufferSourceNode | undefined
 
-export const canSay = (book: Book, text: string) => !!book.say?.clips[text]
+/** Roots are written √पूज् and prefixes प्र-; both are spoken plainly. Endings such as -आ are not spoken. */
+const clipOf = (book: Book, text: string) => (text.startsWith('-') ? undefined : book.say?.clips[text.replace(/[√-]/g, '')])
+export const canSay = (book: Book, text: string) => !!clipOf(book, text)
 export function hush() { try { current?.stop() } catch { /* already finished */ } current = undefined }
 
 /** Speak one word or part. Resolves when it ends, or at once if there is no clip. */
 export async function say(book: Book, text: string): Promise<void> {
-  const clip = book.say?.clips[text]
+  const clip = clipOf(book, text)
   if (!clip) return
   const c = context()
   void c.resume()

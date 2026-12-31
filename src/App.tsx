@@ -43,6 +43,7 @@ function Shelf({ books, reload }: { books: Book[]; reload: () => void }) {
                 {img && <img src={img} alt="" />}
                 <span className={`t ${b.lang === 'ta' ? 'taml' : 'deva'}`} lang={b.lang}>{b.title}</span>
                 {b.name !== b.title && <span className="n">{b.name}</span>}
+                <span className={`incipit ${b.lang === 'ta' ? 'taml' : 'deva'}`} lang={b.lang}>{b.lines[0]?.words.map((w) => w.w).join(' ')} …</span>
                 <span className="d">{b.verses.length} {b.verses.length === 1 ? 'verse' : 'verses'}{b.lines.some((l) => l.audio) ? ', chanted' : ', silent scroll'}</span>
               </a>
               <div className="row">

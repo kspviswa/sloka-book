@@ -3,7 +3,7 @@
 A static web app for following, reciting and understanding slokas.
 
 - **Recital** scrolls the whole text in time with the chant, or at your own pace for silent books. It has the tambura.
-- **Workbench** shows one sloka at a time, split into words and meanings, with practice for each word.
+- **Workbench** shows every line with its meaning. Tap a word to hear it, then break it down piece by piece to its root.
 
 ```bash
 npm install
@@ -40,6 +40,18 @@ In `book.json`, `lang` is `sa` or `ta`. Set `"vedic": true` for accented texts, 
 
 `w` word, `g` meaning, `k` `sandhi` or `samasa`, `p` parts, `b` the joins in between (needed for three or more parts), `r` rule. Use `{ "ref": "नमोऽस्तु" }` to repeat a word already defined.
 
+`en` on a verse is a list with one translation per line.
+
+## Word breakdowns
+
+The Workbench opens each word down to its root using `lexicon/sa.json`, which all Sanskrit books share. It is generated, so don't edit it. For a new word, add its pieces and meaning to `lexicon/readings.sa.json`, then run:
+
+```bash
+.models/venv/bin/python tools/lexicon.py
+```
+
+The tool derives every split with Pāṇini's rules and lists the ones it could not confirm, along with meanings the dictionary does not support. Run `tools/render.py` afterwards to give new pieces a voice.
+
 ## Pictures
 
 Sections and verses carry an `art` tag such as `lakshmi/garuda`. Save a picture under that name and it appears:
@@ -48,7 +60,7 @@ Sections and verses carry an `art` tag such as `lakshmi/garuda`. Save a picture 
 - `art/lakshmi.jpg` for any Lakshmi verse without its own picture
 - `books/<id>/art/verse-3.jpg` for one verse of one book
 
-The most specific picture wins. With none, the app shows a lamp.
+The most specific picture wins. With none, the text takes the full width.
 
 ## Rendering audio
 
@@ -68,4 +80,5 @@ Unchanged lines are reused.
 
 - Chant: [Vāgdhenu](https://github.com/prathoshap/vagdhenu) by Prof. Prathosh A P, IISc (Apache-2.0). For non-Vedic Sanskrit only.
 - Single words: [Alpa](https://huggingface.co/77ethers/alpa) (Apache-2.0).
-- Sandhi checks in the tests: [Vidyut](https://www.npmjs.com/package/@siva-sh/vidyut) (MIT).
+- Word breakdowns and Pāṇini's rules: [Vidyut](https://github.com/ambuda-org/vidyut) by Ambuda (MIT), with rule texts and root list from ashtadhyayi.com.
+- Meanings cross-checked against the [Digital Corpus of Sanskrit](https://github.com/OliverHellwig/sanskrit) dictionary by Oliver Hellwig (CC BY 4.0). No text from it is included.

@@ -11,7 +11,7 @@
   "voice": "Vāgdhenu chant voice by Prof. Prathosh A P. Single words: Alpa.",
   "sections": [
     { "title": "The eight verses", "art": "lakshmi", "verses": [
-      { "n": "1", "art": "lakshmi/conch-discus-mace", "en": "Salutations to you, great Māyā, worshipped by the gods at the sacred seat. You who hold conch, discus and mace, Mahalakshmi, salutations to you.", "lines": [
+      { "n": "1", "art": "lakshmi/conch-discus-mace", "en": ["Salutations to you, great Māyā, worshipped by the gods at the sacred seat.", "You who hold conch, discus and mace, Mahalakshmi, salutations to you."], "lines": [
         [ {"w":"नमस्तेऽस्तु","g":"let there be salutation to you","k":"sandhi","p":[["नमः","salutation"],["ते","to you"],["अस्तु","let there be"]],"b":["नमस्ते"],"r":"ः before त becomes स्. Then अ after ए drops out, marked by ऽ."},
           {"w":"महामाये","g":"O great Māyā, power behind the world's appearance","k":"samasa","p":[["महा","great"],["माये","O Māyā"]],"r":"Karmadhāraya: the first word describes the second."},
           {"w":"श्रीपीठे","g":"at the sacred seat","k":"samasa","p":[["श्री","sacred, auspicious"],["पीठे","at the seat"]],"r":"Can also be read as addressing the goddess: you whose seat is sacred."},
@@ -20,46 +20,46 @@
           {"w":"महालक्ष्मि","g":"O Mahalakshmi","k":"samasa","p":[["महा","great"],["लक्ष्मि","O Lakshmi"]],"r":"Karmadhāraya: the first word describes the second."},
           {"w":"नमोऽस्तु","g":"let there be salutation","k":"sandhi","p":[["नमः","salutation"],["अस्तु","let there be"]],"r":"अः before अ becomes ओ, and the अ drops out, marked by ऽ."},
           {"w":"ते","g":"to you"} ] ] },
-      { "n": "2", "art": "lakshmi/garuda", "en": "Salutations to you who ride Garuda and terrify the demon Kola. Goddess who removes every sin, Mahalakshmi, salutations to you.", "lines": [
+      { "n": "2", "art": "lakshmi/garuda", "en": ["Salutations to you who ride Garuda and terrify the demon Kola.", "Goddess who removes every sin, Mahalakshmi, salutations to you."], "lines": [
         [ {"w":"नमस्ते","g":"salutation to you","k":"sandhi","p":[["नमः","salutation"],["ते","to you"]],"r":"ः before त becomes स्."},
           {"w":"गरुडारूढे","g":"O you mounted on Garuda","k":"samasa","p":[["गरुड","Garuda, the divine eagle"],["आरूढे","O mounted one"]],"r":"Tatpuruṣa. अ + आ join into आ."},
           {"w":"कोलासुरभयङ्करि","g":"O terror of the demon Kola","k":"samasa","p":[["कोल","Kola, a demon's name"],["असुर","demon"],["भयङ्करि","O you who cause fear"]],"b":["कोलासुर"],"r":"Tatpuruṣa. अ + अ join into आ."} ],
         [ {"w":"सर्वपापहरे","g":"O remover of all sin","k":"samasa","p":[["सर्व","all"],["पाप","sin"],["हरे","O remover"]],"b":["सर्वपाप"],"r":"Tatpuruṣa: remover of all sin."},
           {"w":"देवि","g":"O goddess"},
           {"ref":"महालक्ष्मि"}, {"ref":"नमोऽस्तु"}, {"ref":"ते"} ] ] },
-      { "n": "3", "art": "lakshmi/boon-giving", "en": "You know all, grant every boon, and terrify all the wicked. Goddess who removes every sorrow, Mahalakshmi, salutations to you.", "lines": [
+      { "n": "3", "art": "lakshmi/boon-giving", "en": ["You know all, grant every boon, and terrify all the wicked.", "Goddess who removes every sorrow, Mahalakshmi, salutations to you."], "lines": [
         [ {"w":"सर्वज्ञे","g":"O all-knowing one","k":"samasa","p":[["सर्व","all"],["ज्ञे","O knower"]],"r":"Tatpuruṣa: knower of all."},
           {"w":"सर्ववरदे","g":"O giver of every boon","k":"samasa","p":[["सर्व","all"],["वर","boon"],["दे","O giver"]],"b":["सर्ववर"],"r":"Tatpuruṣa: giver of all boons."},
           {"w":"सर्वदुष्टभयङ्करि","g":"O terror of all the wicked","k":"samasa","p":[["सर्व","all"],["दुष्ट","wicked"],["भयङ्करि","O you who cause fear"]],"b":["सर्वदुष्ट"],"r":"Tatpuruṣa: causing fear to all the wicked."} ],
         [ {"w":"सर्वदुःखहरे","g":"O remover of all sorrow","k":"samasa","p":[["सर्व","all"],["दुःख","sorrow"],["हरे","O remover"]],"b":["सर्वदुःख"],"r":"Tatpuruṣa: remover of all sorrow."},
           {"ref":"देवि"}, {"ref":"महालक्ष्मि"}, {"ref":"नमोऽस्तु"}, {"ref":"ते"} ] ] },
-      { "n": "4", "art": "lakshmi/mantra", "en": "Goddess who gives success and wisdom, enjoyment and liberation. Goddess whose form is always the mantra, Mahalakshmi, salutations to you.", "lines": [
+      { "n": "4", "art": "lakshmi/mantra", "en": ["Goddess who gives success and wisdom, enjoyment and liberation.", "Goddess whose form is always the mantra, Mahalakshmi, salutations to you."], "lines": [
         [ {"w":"सिद्धिबुद्धिप्रदे","g":"O giver of success and wisdom","k":"samasa","p":[["सिद्धि","success, attainment"],["बुद्धि","wisdom"],["प्रदे","O giver"]],"b":["सिद्धिबुद्धि"],"r":"A dvandva pair (success and wisdom) inside a tatpuruṣa."},
           {"ref":"देवि"},
           {"w":"भुक्तिमुक्तिप्रदायिनि","g":"O giver of enjoyment and liberation","k":"samasa","p":[["भुक्ति","enjoyment"],["मुक्ति","liberation"],["प्रदायिनि","O giver"]],"b":["भुक्तिमुक्ति"],"r":"A dvandva pair (enjoyment and liberation) inside a tatpuruṣa."} ],
         [ {"w":"मन्त्रमूर्ते","g":"O you whose form is the mantra","k":"samasa","p":[["मन्त्र","sacred formula"],["मूर्ते","O you whose form"]],"r":"Bahuvrīhi: whose form is the mantra."},
           {"w":"सदा","g":"always"},
           {"ref":"देवि"}, {"ref":"महालक्ष्मि"}, {"ref":"नमोऽस्तु"}, {"ref":"ते"} ] ] },
-      { "n": "5", "art": "lakshmi/yoga", "en": "Goddess without beginning or end, primal power, great sovereign. Born of yoga and arising through yoga, Mahalakshmi, salutations to you.", "lines": [
+      { "n": "5", "art": "lakshmi/yoga", "en": ["Goddess without beginning or end, primal power, great sovereign.", "Born of yoga and arising through yoga, Mahalakshmi, salutations to you."], "lines": [
         [ {"w":"आद्यन्तरहिते","g":"O you without beginning or end","k":"samasa","p":[["आदि","beginning"],["अन्त","end"],["रहिते","O you who are without"]],"b":["आद्यन्त"],"r":"इ before अ becomes य्."},
           {"ref":"देवि"},
           {"w":"आद्यशक्तिमहेश्वरि","g":"O primal power, great sovereign","k":"samasa","p":[["आद्य","primal"],["शक्ति","power"],["महा","great"],["ईश्वरि","O sovereign"]],"b":["आद्यशक्ति","आद्यशक्तिमहा"],"r":"आ + ई join into ए."} ],
         [ {"w":"योगजे","g":"O you born of yoga","k":"samasa","p":[["योग","yoga, union"],["जे","O born one"]],"r":"Tatpuruṣa: born from yoga."},
           {"w":"योगसम्भूते","g":"O you who arise through yoga","k":"samasa","p":[["योग","yoga, union"],["सम्भूते","O arisen one"]],"r":"Tatpuruṣa: arisen from yoga."},
           {"ref":"महालक्ष्मि"}, {"ref":"नमोऽस्तु"}, {"ref":"ते"} ] ] },
-      { "n": "6", "art": "lakshmi/cosmic", "en": "Gross, subtle and immensely fierce, great power who holds the worlds within. Goddess who removes great sins, Mahalakshmi, salutations to you.", "lines": [
+      { "n": "6", "art": "lakshmi/cosmic", "en": ["Gross, subtle and immensely fierce, great power who holds the worlds within.", "Goddess who removes great sins, Mahalakshmi, salutations to you."], "lines": [
         [ {"w":"स्थूलसूक्ष्ममहारौद्रे","g":"O gross, subtle and immensely fierce one","k":"samasa","p":[["स्थूल","gross, visible"],["सूक्ष्म","subtle"],["महा","great"],["रौद्रे","O fierce one"]],"b":["स्थूलसूक्ष्म","स्थूलसूक्ष्ममहा"],"r":"Several descriptions of the goddess joined in one compound."},
           {"w":"महाशक्तिमहोदरे","g":"O great power, vast within","k":"samasa","p":[["महा","great"],["शक्ति","power"],["महा","great"],["उदरे","O you whose belly holds"]],"b":["महाशक्ति","महाशक्तिमहा"],"r":"आ + उ join into ओ. The great belly is taken as holding all the worlds."} ],
         [ {"w":"महापापहरे","g":"O remover of great sins","k":"samasa","p":[["महा","great"],["पाप","sin"],["हरे","O remover"]],"b":["महापाप"],"r":"Tatpuruṣa: remover of great sins."},
           {"ref":"देवि"}, {"ref":"महालक्ष्मि"}, {"ref":"नमोऽस्तु"}, {"ref":"ते"} ] ] },
-      { "n": "7", "art": "lakshmi/lotus-seat", "en": "Goddess seated on the lotus, whose own nature is the supreme Brahman. Supreme ruler, mother of the world, Mahalakshmi, salutations to you.", "lines": [
+      { "n": "7", "art": "lakshmi/lotus-seat", "en": ["Goddess seated on the lotus, whose own nature is the supreme Brahman.", "Supreme ruler, mother of the world, Mahalakshmi, salutations to you."], "lines": [
         [ {"w":"पद्मासनस्थिते","g":"O you seated on a lotus","k":"samasa","p":[["पद्म","lotus"],["आसन","seat"],["स्थिते","O you who are settled"]],"b":["पद्मासन"],"r":"Tatpuruṣa. अ + आ join into आ."},
           {"ref":"देवि"},
           {"w":"परब्रह्मस्वरूपिणि","g":"O you whose nature is the supreme Brahman","k":"samasa","p":[["पर","supreme"],["ब्रह्म","Brahman, the absolute"],["स्वरूपिणि","O you whose own nature"]],"b":["परब्रह्म"],"r":"The goddess is identified with the absolute itself."} ],
         [ {"w":"परमेशि","g":"O supreme ruler","k":"samasa","p":[["परम","supreme"],["ईशि","O ruler"]],"r":"अ + ई join into ए."},
           {"w":"जगन्मातर्महालक्ष्मि","g":"O mother of the world, Mahalakshmi","k":"sandhi","p":[["जगत्","world"],["मातर्","O mother"],["महालक्ष्मि","O Mahalakshmi"]],"b":["जगन्मातर्"],"r":"त् before म becomes न्. The र् of मातर् stays and joins the next word."},
           {"ref":"नमोऽस्तु"}, {"ref":"ते"} ] ] },
-      { "n": "8", "art": "lakshmi/white-robes", "en": "Goddess dressed in white, adorned with many ornaments. Present throughout the world, mother of the world, Mahalakshmi, salutations to you.", "lines": [
+      { "n": "8", "art": "lakshmi/white-robes", "en": ["Goddess dressed in white, adorned with many ornaments.", "Present throughout the world, mother of the world, Mahalakshmi, salutations to you."], "lines": [
         [ {"w":"श्वेताम्बरधरे","g":"O you who wear white robes","k":"samasa","p":[["श्वेत","white"],["अम्बर","garment"],["धरे","O wearer"]],"b":["श्वेताम्बर"],"r":"Tatpuruṣa. अ + अ join into आ."},
           {"ref":"देवि"},
           {"w":"नानालङ्कारभूषिते","g":"O you adorned with many ornaments","k":"samasa","p":[["नाना","many kinds of"],["अलङ्कार","ornament"],["भूषिते","O adorned one"]],"b":["नानालङ्कार"],"r":"Tatpuruṣa. आ + अ join into आ."} ],
@@ -67,20 +67,20 @@
           {"ref":"जगन्मातर्महालक्ष्मि"}, {"ref":"नमोऽस्तु"}, {"ref":"ते"} ] ] }
     ] },
     { "title": "The fruit of recitation", "art": "lakshmi/blessing", "verses": [
-      { "n": "9", "en": "The devoted person who recites this hymn of eight verses to Mahalakshmi gains every attainment and always finds sovereignty.", "lines": [
+      { "n": "9", "en": ["The devoted person who recites this hymn of eight verses to Mahalakshmi", "gains every attainment and always finds sovereignty."], "lines": [
         [ {"w":"महालक्ष्म्यष्टकं","g":"the eight verses to Mahalakshmi","k":"samasa","p":[["महालक्ष्मी","Mahalakshmi"],["अष्टकं","set of eight"]],"r":"ई before अ becomes य्."},
           {"w":"स्तोत्रं","g":"hymn of praise"}, {"w":"यः","g":"who"},
           {"w":"पठेद्भक्तिमान्नरः","g":"a devoted person should recite","k":"sandhi","p":[["पठेत्","should recite"],["भक्तिमान्","devoted"],["नरः","person"]],"b":["पठेद्भक्तिमान्"],"r":"त् before भ becomes द्."} ],
         [ {"w":"सर्वसिद्धिमवाप्नोति","g":"gains every attainment","k":"sandhi","p":[["सर्व","all"],["सिद्धिम्","attainment"],["अवाप्नोति","gains"]],"b":["सर्वसिद्धिम्"],"r":"The final म् simply joins the vowel that follows."},
           {"w":"राज्यं","g":"sovereignty, kingdom"}, {"w":"प्राप्नोति","g":"obtains"}, {"w":"सर्वदा","g":"always"} ] ] },
-      { "n": "10", "en": "Reciting it once daily destroys great sins. Whoever recites it twice daily is blessed with wealth and grain.", "lines": [
+      { "n": "10", "en": ["Reciting it once daily destroys great sins.", "Whoever recites it twice daily is blessed with wealth and grain."], "lines": [
         [ {"w":"एककाले","g":"at one time of day","k":"samasa","p":[["एक","one"],["काले","at a time"]],"r":"Karmadhāraya: the first word describes the second."},
           {"w":"पठेन्नित्यं","g":"should recite daily","k":"sandhi","p":[["पठेत्","should recite"],["नित्यं","daily, always"]],"r":"त् before न becomes न्."},
           {"w":"महापापविनाशनम्","g":"destruction of great sins","k":"samasa","p":[["महा","great"],["पाप","sin"],["विनाशनम्","destruction"]],"b":["महापाप"],"r":"Tatpuruṣa: destruction of great sins."} ],
         [ {"w":"द्विकालं","g":"at two times of day","k":"samasa","p":[["द्वि","two"],["कालं","time"]],"r":"Dvigu: a compound that starts with a number."},
           {"ref":"यः"}, {"ref":"पठेन्नित्यं"},
           {"w":"धनधान्यसमन्वितः","g":"endowed with wealth and grain","k":"samasa","p":[["धन","wealth"],["धान्य","grain"],["समन्वितः","endowed with"]],"b":["धनधान्य"],"r":"A dvandva pair (wealth and grain) inside a tatpuruṣa."} ] ] },
-      { "n": "11", "en": "For whoever recites it three times daily, great enemies are destroyed. May Mahalakshmi always be gracious, boon-giving and auspicious.", "lines": [
+      { "n": "11", "en": ["For whoever recites it three times daily, great enemies are destroyed.", "May Mahalakshmi always be gracious, boon-giving and auspicious."], "lines": [
         [ {"w":"त्रिकालं","g":"at three times of day","k":"samasa","p":[["त्रि","three"],["कालं","time"]],"r":"Dvigu: a compound that starts with a number."},
           {"ref":"यः"}, {"ref":"पठेन्नित्यं"},
           {"w":"महाशत्रुविनाशनम्","g":"destruction of great enemies","k":"samasa","p":[["महा","great"],["शत्रु","enemy"],["विनाशनम्","destruction"]],"b":["महाशत्रु"],"r":"Tatpuruṣa: destruction of great enemies."} ],

@@ -13,7 +13,8 @@ export interface RawWord {
 }
 export interface Word { w: string; g?: string; k?: 'sandhi' | 'samasa'; p?: [string, string][]; b?: string[]; r?: string }
 
-export interface RawVerse { n?: string; art?: string; en?: string; lines: RawWord[][] }
+/** `en` holds one translation per line. */
+export interface RawVerse { n?: string; art?: string; en?: string[]; lines: RawWord[][] }
 export interface RawBook {
   id: string; order?: number; lang: Lang; title: string; name: string; about?: string; metre?: string
   art?: string; source?: string; voice?: string; vedic?: boolean
@@ -31,8 +32,9 @@ export interface Line {
   i: number; words: Word[]; verse: Verse
   dur: number; times: [number, number][]
   audio?: string
+  en?: string
 }
-export interface Verse { i: number; n?: string; en?: string; art: string[]; section: string; first: number }
+export interface Verse { i: number; n?: string; art: string[]; section: string; first: number }
 export interface Book {
   id: string; order: number; lang: Lang; title: string; name: string; about?: string; metre?: string
   source?: string; voice?: string; art: string[]; custom: boolean; vedic: boolean

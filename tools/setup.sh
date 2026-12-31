@@ -10,7 +10,7 @@ if [ ! -d "$M/vagdhenu" ]; then
   git -C "$M/vagdhenu" checkout -q 8bd7733dd1aba6352235fe83eb3dfac322a343eb
 fi
 [ -d "$M/venv" ] || uv venv -q -p 3.12 "$M/venv"
-uv pip install -q -p "$M/venv/bin/python" -r "$M/vagdhenu/requirements-mlx.txt" huggingface_hub onnxruntime librosa
+uv pip install -q -p "$M/venv/bin/python" -r "$M/vagdhenu/requirements-mlx.txt" huggingface_hub onnxruntime librosa vidyut==0.4.0
 PY=$M/venv/bin/python
 "$PY" - "$M" <<'P'
 import sys
@@ -31,4 +31,12 @@ if [ ! -f "$M/mlx/dit.safetensors" ]; then
     --vocab "$M/ckpt/vocab.txt" --out "$M/mlx"
   rm -rf "$M/convert"
 fi
+# grammar rules and dictionary for tools/lexicon.py
+if [ ! -d "$M/vidyut-data" ]; then
+  mkdir -p "$M/vidyut-data"
+  curl -fsSL https://github.com/ambuda-org/vidyut/releases/download/py-0.4.0/data-0.4.0.zip -o "$M/vidyut-data.zip"
+  unzip -q "$M/vidyut-data.zip" -d "$M/vidyut-data" && rm "$M/vidyut-data.zip"
+fi
+mkdir -p "$M/sources"
+[ -f "$M/sources/dcs-dictionary.csv" ] || curl -fsSL https://raw.githubusercontent.com/OliverHellwig/sanskrit/master/dcs/data/conllu/lookup/dictionary.csv -o "$M/sources/dcs-dictionary.csv"
 echo "setup complete"

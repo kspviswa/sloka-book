@@ -59,25 +59,19 @@ export function Reader({ book, workbench }: { book: Book; workbench: boolean }) 
           {player.silent && <p>This book scrolls without a voice. The pace is worked out from long and short syllables.</p>}
           {book.voice && <p>{book.voice} The chant is computer-generated.</p>}
           {book.source && <p>{book.source}</p>}
+          {book.lang === 'sa' && <p>Word breakdowns are checked with Vidyut, Ambuda’s implementation of Pāṇini’s grammar.</p>}
         </Dialog>
       )}
     </main>
   )
 }
 
-export function Art({ book, verse }: { book: Book; verse: Verse }) {
+/** Pictures appear only where one has been added. */
+export function VerseArt({ book, verse }: { book: Book; verse: Verse }) {
   const img = findArt(book.id, verse.art)
-  return (
-    <figure className={img ? 'art' : 'art bare'}>
-      {img ? <img key={img} src={img} alt={`Picture for ${verse.section || book.name}`} /> : (
-        <svg viewBox="0 0 200 200" role="img" aria-label="Oil lamp">
-          <path className="flame" d="M100 38c14 20 17 30 17 39a17 17 0 0 1-34 0c0-9 3-19 17-39z" />
-          <path className="brass" d="M44 98h112c-4 22-26 34-46 36v26h22l8 14H60l8-14h22v-26c-20-2-42-14-46-36z" />
-        </svg>
-      )}
-    </figure>
-  )
+  return img ? <figure className="art"><img key={img} src={img} alt={`Picture for ${verse.section || book.name}`} /></figure> : null
 }
+export const hasArt = (book: Book) => book.verses.some((x) => findArt(book.id, x.art))
 
 export function Speed() {
   const [rate, setRate] = useSaved('rate', 1)

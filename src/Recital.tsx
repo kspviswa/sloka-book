@@ -1,6 +1,6 @@
 import { memo, useEffect, useMemo, useRef, useState } from 'react'
 import { Dialog } from './Dialog'
-import { Art, ink, Speed, Transport, useKeys, type ModeProps } from './Reader'
+import { hasArt, ink, Speed, Transport, useKeys, VerseArt, type ModeProps } from './Reader'
 import { TamburaControl } from './TamburaControl'
 import { show } from './translit'
 import type { Book, Line, Script } from './types'
@@ -51,11 +51,12 @@ export function Recital({ book, player, v, scripts, busy, openVerses, openAbout 
   const next = v.line + 1 < player.lines.length ? () => seek(v.line + 1) : undefined
   useKeys(!busy && !pace, v.pace ? player.tap : player.toggle, back, next)
   const verse = player.lines[v.line].verse
+  const pictures = useMemo(() => hasArt(book), [book])
 
   return (
     <>
-      <div className="stage">
-        <Art book={book} verse={verse} />
+      <div className={`stage ${pictures ? '' : 'solo'}`}>
+        {pictures && <div className="easel"><VerseArt book={book} verse={verse} /></div>}
         <div className="scroll" ref={box} tabIndex={0} aria-label="Text">
           {book.verses.map((x) => (
             <section key={x.i} className={`verse ${x.i === verse.i ? 'here' : ''}`}>
@@ -80,13 +81,15 @@ export function Recital({ book, player, v, scripts, busy, openVerses, openAbout 
           </div>
         ) : (
           <>
-            <Transport playing={v.playing} toggle={player.toggle} back={back} next={next} unit="line" />
-            <div className="tools">
-              <TamburaControl book={book} />
-              {control}
-              {player.silent && <button onClick={() => { player.pause(); setPace(true) }}>Set my pace</button>}
-              <button onClick={openVerses}>Verse {verse.n ?? verse.i + 1} of {book.verses.length}</button>
-              <button onClick={openAbout}>About</button>
+            <div className="bar">
+              <div className="tools left"><TamburaControl book={book} /></div>
+              <Transport playing={v.playing} toggle={player.toggle} back={back} next={next} unit="line" />
+              <div className="tools right">
+                {control}
+                {player.silent && <button onClick={() => { player.pause(); setPace(true) }}>Set my pace</button>}
+                <button onClick={openVerses}>Verse {verse.n ?? verse.i + 1} of {book.verses.length}</button>
+                <button onClick={openAbout}>About</button>
+              </div>
             </div>
           </>
         )}

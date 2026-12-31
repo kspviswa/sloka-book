@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import { beforeAll, describe, expect, it } from 'vitest'
@@ -6,6 +7,8 @@ import { build, findArt, importBook, parseText } from '../src/books'
 import { show } from '../src/translit'
 import { estimate, wordMatras } from '../src/metre'
 import { pluck } from '../src/tambura'
+import { analyse, reach, relatives } from '../src/lexicon'
+import timings from '../books/mahalakshmi-ashtakam/timings.json'
 import raw from '../books/mahalakshmi-ashtakam/book.json'
 import type { RawBook, Word } from '../src/types'
 
@@ -61,6 +64,29 @@ describe('word splits', () => {
     }
     words.forEach(run)
     expect(bad).toEqual([])
+  })
+})
+
+describe('breaking words down to the root', () => {
+  const words = [...new Set(book.lines.flatMap((l) => l.words).map((w) => w.w))]
+  const pieces = new Set(words.flatMap((w) => [...reach(book, w)]))
+  it('every line has a translation', () => { for (const l of book.lines) expect(l.en, String(l.i)).toBeTruthy() })
+  it('every trail ends at a root, ending, prefix or base word, with a meaning at every step', () => {
+    for (const p of pieces) { const a = analyse(book, p); expect([p, a.kind]).not.toEqual([p, 'unknown']); expect(a.g, p).toBeTruthy() }
+  })
+  it('no trail loops back on itself', () => {
+    const walk = (t: string, path: string[]) => { expect(path).not.toContain(t); for (const p of analyse(book, t).pieces) walk(p.t, [...path, t]) }
+    words.forEach((w) => walk(w, []))
+  })
+  it('goes from a compound to its verbal root', () => {
+    let t = 'सुरपूजिते'; const trail = [t]
+    while (analyse(book, t).pieces.length) { const p = analyse(book, t).pieces; t = (p.find((x) => /पूज/.test(x.t)) ?? p[0]).t; trail.push(t) }
+    expect(trail).toEqual(['सुरपूजिते', 'पूजिते', 'पूजिता', 'पूजित', '√पूज्'])
+  })
+  it('finds words that share a root', () => expect(relatives(book, '√दा', 'वरदा').map((w) => w.w)).toEqual(expect.arrayContaining(['सर्ववरदे', 'सिद्धिबुद्धिप्रदे', 'भुक्तिमुक्तिप्रदायिनि'])))
+  it('every piece except endings has a voice', () => {
+    const clips = timings.say.clips as Record<string, unknown>
+    expect([...pieces].filter((p) => !p.startsWith('-') && !clips[p.replace(/[√-]/g, '')])).toEqual([])
   })
 })
 
@@ -122,3 +148,19 @@ it('tambura string is in tune and does not clip', () => {
   for (let l = 120; l < 260; l++) if (corr(l) > best) { best = corr(l); lag = l }
   expect(r / lag).toBeGreaterThan(127); expect(r / lag).toBeLessThan(133)
 })
+
+describe('Pāṇini’s rules', () => {
+  const lex = JSON.parse(readFileSync('lexicon/sa.json', 'utf8')) as Record<string, { p?: string[]; s?: [string, string, string][] }>
+  it('ends every confirmed derivation on the word itself', () => {
+    const bad = Object.entries(lex).filter(([k, e]) => {
+      if (!e.s) return false
+      return whole(e.s.at(-1)![2]) !== whole(k)
+    }).map(([k, e]) => `${k}: ${e.s!.at(-1)![2]}`)
+    expect(bad).toEqual([])
+  })
+  it('never claims rules for a word that is not split', () => {
+    expect(Object.entries(lex).filter(([, e]) => e.s && !e.p).map(([k]) => k)).toEqual([])
+  })
+})
+/** Pieces joined by sound; m/ṃ and a final r/ḥ are the same sound written two ways. */
+function whole(s: string) { return s.split(' + ').map(slp).join('').replaceAll('M', 'm').replace(/H$/, 'r') }

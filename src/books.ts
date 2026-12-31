@@ -41,15 +41,15 @@ export function build(raw: RawBook, t?: Timings, url: (f: string) => string | un
   const lines: Line[] = [], verses: Verse[] = []
   for (const s of raw.sections) for (const v of s.verses) {
     const verse: Verse = {
-      i: verses.length, n: v.n, en: v.en, section: s.title ?? '', first: lines.length,
+      i: verses.length, n: v.n, section: s.title ?? '', first: lines.length,
       art: [v.n && `verse-${v.n}`, v.art, s.art, raw.art].filter((x): x is string => !!x),
     }
     verses.push(verse)
-    for (const l of v.lines) {
+    for (const [li, l] of v.lines.entries()) {
       const words = l.map(resolve), i = lines.length, tl = t?.lines[i]
       const ok = tl && tl.w.length === words.length
       const est = ok ? { dur: tl.d, times: tl.w } : estimate(words.map((w) => w.w), raw.lang)
-      lines.push({ i, words, verse, ...est, audio: ok ? url(tl.f) : undefined })
+      lines.push({ i, words, verse, ...est, audio: ok ? url(tl.f) : undefined, en: v.en?.[li] })
     }
   }
   const say = t?.say && url(t.say.f)

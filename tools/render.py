@@ -135,10 +135,17 @@ def main():
         out.append({"f": f, "d": round(len(y) / SR, 3), "w": word_times(alpa, words, y)})
     if only is not None:
         print(json.dumps(out, ensure_ascii=False)); return
-    texts = []
-    for w in defs.values():
-        for t in [w["w"], *[p[0] for p in w.get("p", [])], *w.get("b", [])]:
-            if t not in texts: texts.append(t)
+    # every word, every join, and every piece down to the root (endings such as -आ are not spoken)
+    lex = json.load(open(os.path.join(ROOT, "lexicon", "sa.json")))
+    texts, queue = [], [t for w in defs.values() for t in [w["w"], *w.get("b", []), *[p[0] for p in w.get("p", [])]]]
+    done = set()
+    while queue:
+        k = queue.pop(0)
+        if k in done: continue
+        done.add(k)
+        queue += lex.get(k, {}).get("p", [])
+        t = k.strip("√-")
+        if not k.startswith("-") and t not in texts: texts.append(t)
     clips, buf, at = {}, [], 0
     for t in texts:
         y = level(alpa(t, 0.8)[0], 0.08)
