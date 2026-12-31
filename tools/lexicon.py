@@ -14,6 +14,7 @@ Meanings: Digital Corpus of Sanskrit dictionary (Oliver Hellwig, CC BY 4.0) for 
 Writes books/<id>/words.json. Keys: "word", "=stem", "√root", "-ending", "prefix-".
 """
 import csv, glob, json, os, re, sys
+import msgpack
 from collections import defaultdict
 from functools import lru_cache
 from vidyut.kosha import Kosha
@@ -57,6 +58,20 @@ for r in csv.DictReader(open(f"{ROOT}/.models/sources/dcs-dictionary.csv"), deli
         m = tidy(r["meanings"]); m = [x for x in m if not NAME.match(x)] or m[:3]          # a name counts only if nothing else is meant
         if m := [x for x in m if (r["grammar"] or "")[:1].isdigit() or not x.startswith("to ")]: (verbs if (r["grammar"] or "")[:1].isdigit() else senses)[transliterate(r["word"], Scheme.Iast, Scheme.Slp1)].append(m)
 senses, verbs = dict(senses), dict(verbs)
+
+# How often each word occurs in real texts: log10 frequencies Vidyut learned from the Digital Corpus of Sanskrit.
+_m = msgpack.unpackb(open(f"{DATA}/cheda/model.msgpack", "rb").read(), object_pairs_hook=tuple, strict_map_key=False, use_list=False)
+_by = {}
+for (i, kind), p in _m[4]: _by.setdefault(i, {})[kind] = p
+seen_as, RARE = {w: _by[i] for w, i in _m[3] if i in _by}, -7.0        # RARE: rarer than anything counted
+FREQ, BASE = 0.5, 1.0       # how much real use counts against the general preferences below
+CLOSE = 3.2                  # a split is suggested over a dictionary word only if it scores this near
+FRONT, VOICED = 0.6, 0.6     # a compound's front is a bare stem (2.4.71); no word ends in a voiced stop (8.4.56)
+
+
+def rarity(kind, *lemmas):
+    return -max((seen_as.get(l, {}).get(kind, RARE) for l in lemmas if l), default=RARE)
+
 
 # ---- closed sets from the grammar itself ----
 PRONOUN = {"yuzmad", "asmad", "tad", "etad", "yad", "kim", "idam", "adas", "sarva", "viSva", "Bavat"}      # 1.1.27
@@ -131,27 +146,34 @@ def cost(w, last):
     if not any(c in VOWELS for c in w): return None
     small = 4.0 if len(w) == 1 else 2.0 if len(w) <= 2 else .8 if len(w) == 3 else 0
     best = 99
-    if final(w) in SHORT: best = 1.2
+    if final(w) in SHORT: best = BASE * 1.2 + FREQ * rarity("Subanta", SHORT[final(w)][0])
     for e in entries(w):
         if not usable(e): continue
-        if hasattr(e, "dhatu_entry"): c = 1.6 + small + (0 if name(e.vacana) == "Eka" else .5)
-        elif e.is_avyaya: c = (1.0 if len(w) > 1 else 5) if final(w) in senses or w in senses else 2 + small
+        if hasattr(e, "dhatu_entry"): c = BASE * (1.6 + small + (0 if name(e.vacana) == "Eka" else .5)) + FREQ * rarity("Tinanta", e.lemma, e.dhatu_entry.clean_text)
+        elif e.is_avyaya: c = BASE * ((1.0 if len(w) > 1 else 5) if final(w) in senses or w in senses else 2 + small) + FREQ * rarity("Avyaya", e.lemma, final(w))
         else:
             l = stem_of(e.pratipadika_entry)
-            c = (1.2 if l in PRONOUN else (1.3 if head(l) in senses else 2.6) + small) + {"Dvi": .7, "Bahu": .4}.get(name(e.vacana), 0)
+            c = BASE * ((1.2 if l in PRONOUN else (1.3 if head(l) in senses else 2.6) + small) + {"Dvi": .7, "Bahu": .4}.get(name(e.vacana), 0)) + FREQ * rarity("Subanta", l, head(l), e.lemma) + (0 if last or l in PRONOUN else FRONT)
         best = min(best, c)
     if stem(w):
-        c = (.8 if w in PRONOUN else 1.0) + (4.0 if len(w) == 1 else 1.5 if len(w) <= 2 else .3 if len(w) == 3 else 0)
+        c = cost_stem(w)
         if not last: best = min(best, c)
-        elif w in senses and best == 99 and w[-1] not in "aiufn": best = c + .6
+        elif w in senses and best == 99 and w[-1] not in "aiufn": best = c + .6 * BASE
     if best == 99: return None
-    if w[0] == "a" and len(w) > 3 and (w[1:] in senses or w[2:] in senses or entries(w[1:])): best += .6       # "not-X" only if needed
+    if not last and w[-1] in "gqdb": best += VOICED
+    if w[0] == "a" and len(w) > 3 and (w[1:] in senses or w[2:] in senses or entries(w[1:])): best += .6 * BASE       # "not-X" only if needed
     return best
 
 
 def stem(w):
     """The dictionary stem that w is at the front of a compound, if any."""
     return "mahat" if w == "mahA" else w if w in senses else w + "n" if w + "n" in senses else None       # 6.3.46, 8.2.7
+
+
+def as_stem(w):
+    """Is w better read as a bare compound front than as a finished word?"""
+    c = cost(w, True)
+    return bool(stem(w)) and (c is None or cost_stem(w) <= c)
 
 
 def cuts_raw(s):
@@ -173,7 +195,7 @@ def cuts(s, last=True):
         if ca is None: continue
         cb = total(b, last)
         if cb is None: continue
-        key, c = (final(a), final(b)), ca + cb + (0 if a + b == s else .35)                # the plainer join first
+        key, c = (final(a), final(b)), ca + cb + (0 if a + b == s else .35 * BASE)                # the plainer join first
         if key not in best or best[key][0] > c: best[key] = (c, a, b, (j, r))
     return tuple(sorted(best.values(), key=lambda x: (x[0], x[1])))
 
@@ -257,8 +279,15 @@ class Book:
         return k
 
     def key(self, w, last):
-        if not last and stem(w) not in (None, w) and cost(w, False) == cost_stem(w): return self.front(w)
-        return self.add(("=" + deva(stem(w)) if not last and stem(w) and cost(w, False) == cost_stem(w) else deva(shown(w))))
+        if not last and stem(w) not in (None, w) and as_stem(w): return self.front(w)
+        return self.add(("=" + deva(stem(w)) if not last and as_stem(w) else deva(shown(w))))
+
+    def likely(self, w, last, o):
+        """Which reading to suggest first: "cut" for the first split, "one" for a single word."""
+        own, c = cost(w, last), cuts(w, last)
+        rooted = any(hasattr(e, "dhatu_entry") or hasattr(getattr(e, "pratipadika_entry", None), "dhatu_entry") for e in entries(w) if usable(e)) or bool(o.get("roots"))
+        if o.get("cuts") and (own is None or c and not rooted and c[0][0] - own <= CLOSE): o["likely"] = "cut"
+        elif (o.get("forms") or o.get("roots")) and not o.get("short"): o["likely"] = "one"
 
     def do_cuts(self, w, last):
         out = []
@@ -290,12 +319,13 @@ class Book:
             else: x["as"].setdefault(label, [])
         def rank(x):
             l = slp(x["p"][-1].strip("=√"))
-            return (x["p"][-1][0] == "=" and l not in senses and l not in PRONOUN, l not in PRONOUN and len(w) <= 3, len(x["p"]))
+            return (x["p"][-1][0] == "=" and l not in senses and l not in PRONOUN, l not in PRONOUN and len(w) <= 3, len(x["p"]), rarity("Tinanta" if x["p"][-1][0] != "=" else "Avyaya" if x["e"].is_avyaya else "Subanta", l, head(l)))
         if (p := {"A": "AN"}.get(w, w)) in PREFIX: o["g"] = " / ".join(x for x in (PREFIX[p], meaning(w)) if x)
         o["forms"] = [{"p": x["p"], "as": [k + (f" ({', '.join(v)})" if v else "") for k, v in x["as"].items()], "s": rules(x["e"], w)} for x in sorted(forms.values(), key=rank)]
         o["cuts"] = self.do_cuts(w, True)
         if not o["cuts"] and not o["forms"] and len(w) > 8:
             o["cuts"] = [[self.add(deva(shown(a))), self.add(deva(shown(b))), join_note(j, a, b)] for _, a, b, j in loose(w)]
+        self.likely(w, True, o)
         return o
 
     def stem(self, w):
@@ -315,6 +345,7 @@ class Book:
             both = [lit, o["g"]] if r["p"][-1][1:] in map(deva, ("kta", "ktavatu", "ktvA")) else [o["g"], lit]
             o["g"] = " / ".join(x for x in both if x)
         o["cuts"] = self.do_cuts(w, False)
+        self.likely(w, False, o)
         return o
 
     def run(self, words):
@@ -344,7 +375,8 @@ class Book:
         return g
 
 
-def cost_stem(w): return (.8 if w in PRONOUN else 1.0) + (4.0 if len(w) == 1 else 1.5 if len(w) <= 2 else .3 if len(w) == 3 else 0) + (.6 if w[0] == "a" and len(w) > 3 and (w[1:] in senses or w[2:] in senses or entries(w[1:])) else 0)
+def cost_stem(w):
+    return BASE * ((.8 if w in PRONOUN else 1.0) + (4.0 if len(w) == 1 else 1.5 if len(w) <= 2 else .3 if len(w) == 3 else 0)) + FREQ * rarity("Subanta", stem(w), w)
 
 
 def tokens(book):

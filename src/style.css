@@ -115,6 +115,8 @@ a.cover:hover { transform: translateY(-6px) rotate(-.4deg); box-shadow: 0 28px 3
 .piece .sub { font-size: 1rem; color: var(--soft); } .piece .g { font: 1rem/1.35 var(--latn); margin-top: .2rem; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 .piece.root { background: var(--zari); color: var(--ink); } .piece.root .sub { color: inherit; } button.piece.root:hover { background: #f8cf7c !important; }
 .piece.ending, .piece.prefix { background: none; box-shadow: inset 0 0 0 1.5px var(--silk-4); }
+.likely { border: 2px solid var(--zari); border-radius: 14px; padding: .75rem; background: color-mix(in srgb, var(--zari) 9%, transparent); }
+.tag { width: fit-content; margin-bottom: .6rem; padding: .1rem .65rem; border-radius: 99px; background: var(--zari); color: #2b0e17; font-size: 1rem; font-weight: 700; }
 .join { font-size: 1rem; color: var(--soft); margin-top: .35rem; }
 .fold summary { min-height: 40px; line-height: 1.35; padding: .55rem 0 .3rem; cursor: pointer; color: var(--soft); } .fold summary:hover { color: var(--pale); } .uses { margin: 0 0 .5rem; padding-left: 1.2rem; color: var(--soft); }
 .rules ol { list-style: none; margin: .4rem 0; padding: 0 0 0 1rem; border-left: 1.5px solid var(--zari-dim); display: grid; gap: .7rem; } .rules li { display: grid; line-height: 1.4; } .rules li > :first-child { font-size: 1.2rem; }

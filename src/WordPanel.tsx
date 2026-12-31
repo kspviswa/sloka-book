@@ -55,9 +55,11 @@ export function WordPanel({ book, word, scripts, onClose, onWord, onPractise }: 
   }
   const join = (j: Join) => j ? <p className="join">{text(j[0])} + {text(j[1])} becomes {text(j[2])}{j[3] ? ` (rule ${j[3]})` : ''}</p> : <p className="join">Joined with no change of sound</p>
 
+  /** The suggestion is marked only where there is something to choose between. */
+  const pick = (kind: 'cut' | 'one', i: number, list: unknown[], other: unknown[] = []) => e!.likely === kind && i === 0 && list.length + other.length > 1 ? 'likely' : undefined
   const cutsPart = () => <>
-          {!!e!.cuts?.length && <Group title={e!.cuts.length === 1 ? 'It splits one way' : `It can split ${e!.cuts.length} ways`} note={e!.cuts.length > 1 ? 'Grammar allows all of these. Choose the one whose meaning fits the line.' : undefined}>
-            {e!.cuts.map(([a, b, j], i) => <li key={i}>
+          {!!e!.cuts?.length && <Group title={e!.cuts.length === 1 ? 'It splits one way' : `It can split ${e!.cuts.length} ways`} note={e!.likely === 'one' ? 'Grammar allows this too, but it is most likely one word.' : e!.cuts.length > 1 ? 'Grammar allows all of these. The suggestion goes by how often each word appears in Sanskrit texts, so check that its meaning fits the line.' : undefined}>
+            {e!.cuts.map(([a, b, j], i) => <li key={i} className={pick('cut', i, e!.cuts!)}>{pick('cut', i, e!.cuts!) && <Likely />}
               <div className="pieces plus">{[a, b].map(piece)}</div>{join(j)}
               {top && <button className="plain small" onClick={() => { hush(); onPractise(word, [...flat(lex!, a), ...flat(lex!, b)].map((k) => [plain(k), brief(lex!.words[k]?.g) ?? ''])) }}>Practise this split</button>}
             </li>)}
@@ -65,10 +67,10 @@ export function WordPanel({ book, word, scripts, onClose, onWord, onPractise }: 
   </>
   const sourcePart = () => <>
           {!!e!.forms?.length && <Group title={e!.forms.length === 1 ? 'As one word, it comes from' : `As one word, it can come from ${e!.forms.length} sources`}>
-            {e!.forms.map((f, i) => <li key={i}><div className="pieces plus">{f.p.map(piece)}</div><Uses list={f.as ?? []} /><Rules steps={f.s} lex={lex!} text={text} script={scripts[0]} /></li>)}
+            {e!.forms.map((f, i) => <li key={i} className={pick('one', i, e!.forms!, e!.cuts)}>{pick('one', i, e!.forms!, e!.cuts) && <Likely />}<div className="pieces plus">{f.p.map(piece)}</div><Uses list={f.as ?? []} /><Rules steps={f.s} lex={lex!} text={text} script={scripts[0]} /></li>)}
           </Group>}
           {!!e!.roots?.length && <Group title={e!.roots.length === 1 ? 'It grows from' : `It can grow from ${e!.roots.length} root and ending pairs`}>
-            {e!.roots.map((f, i) => <li key={i}><div className="pieces plus">{f.p.map(piece)}</div><Rules steps={f.s} lex={lex!} text={text} script={scripts[0]} /></li>)}
+            {e!.roots.map((f, i) => <li key={i} className={pick('one', i, e!.roots!, e!.cuts)}>{pick('one', i, e!.roots!, e!.cuts) && <Likely />}<div className="pieces plus">{f.p.map(piece)}</div><Rules steps={f.s} lex={lex!} text={text} script={scripts[0]} /></li>)}
           </Group>}
   </>
   const senses = (e?.g ?? '').split(' / ').filter(Boolean)
@@ -101,8 +103,7 @@ export function WordPanel({ book, word, scripts, onClose, onWord, onPractise }: 
           {e!.short && <Group title="It stands in for">
             <li><div className="pieces or">{e!.short[0].map(piece)}</div><p className="join">Rule {e!.short[1]}, <span className={scripts[0]}>{text(lex.sutras[e!.short[1]] ?? '')}</span></p></li>
           </Group>}
-          {/* A word in the line is most often a compound, so splits lead; a piece is most often one word, so its source leads. */}
-          {top ? <>{cutsPart()}{sourcePart()}</> : <>{sourcePart()}{cutsPart()}</>}
+          {e!.likely === 'cut' ? <>{cutsPart()}{sourcePart()}</> : <>{sourcePart()}{cutsPart()}</>}
         </>)}
       {kin.length > 0 && <div className="kin">
         <h3>From the same root in this text</h3>
@@ -142,8 +143,10 @@ function Rules({ steps, lex, text, script }: { steps?: Rule[] | null; lex: Lexic
   return (
     <details className="fold rules"><summary>Pāṇini’s rules, step by step</summary>
       <ol>{steps.map(([n, form], i) => <li key={i}>
-        <span className={script}>{form.split(' + ').map(text).join(' + ')}</span>
+        <span className={script}>{form.split(' + ').map((f) => text(f)).join(' + ')}</span>
         <span className="sutra">{n} <span className={script}>{text(lex.sutras[n] ?? '')}</span></span></li>)}</ol>
     </details>
   )
 }
+
+const Likely = () => <p className="tag">Most likely</p>

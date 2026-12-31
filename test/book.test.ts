@@ -76,11 +76,16 @@ describe('the split a scholar would choose is among those offered', () => {
   const lex = JSON.parse(readFileSync('books/mahalakshmi-ashtakam/words.json', 'utf8')) as Lexicon
   const answers = JSON.parse(readFileSync('test/answers/splits.json', 'utf8')) as Record<string, string[]>
   const same = (a: string, b: string) => whole(plain(a)).replace(/s$/, 'r') === whole(b)
-  const offers = (k: string, want: string[]): boolean => (want.length === 1 && same(k, want[0])) || (lex.words[k]?.cuts ?? []).some(([a, b]) => want.some((_, n) => n > 0 && offers(a, want.slice(0, n)) && offers(b, want.slice(n))))
+  const offers = (k: string, want: string[], top = 99): boolean => (want.length === 1 && same(k, want[0])) || (lex.words[k]?.cuts ?? []).slice(0, top).some(([a, b]) => want.some((_, n) => n > 0 && offers(a, want.slice(0, n), top) && offers(b, want.slice(n), top)))
   it('for at least nine words in ten', () => {
     const missed = Object.entries(answers).filter(([w, want]) => !offers(keyOf(w), want)).map(([w]) => w)
     if (missed.length) console.log('not offered:', missed.join(' '))
     expect(missed.length / Object.keys(answers).length).toBeLessThan(0.1)
+  })
+  it('and is the one suggested for at least four in five', () => {
+    const wrong = Object.entries(answers).filter(([w, want]) => lex.words[keyOf(w)].likely !== 'cut' || !offers(keyOf(w), want, 1)).map(([w]) => w)
+    if (wrong.length) console.log('suggested otherwise:', wrong.length, wrong.join(' '))
+    expect(wrong.length / Object.keys(answers).length).toBeLessThan(0.2)
   })
 })
 

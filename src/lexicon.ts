@@ -11,6 +11,7 @@ export interface Entry {
   /** stems or roots this form can come from */ forms?: Way[]
   /** roots and endings this stem can be made from */ roots?: Way[]
   /** every way to cut it in two */ cuts?: [string, string, Join][]
+  /** which reading to suggest: the first cut, or one whole word */ likely?: 'cut' | 'one'
 }
 export interface Lexicon { words: Record<string, Entry>; sutras: Record<string, string> }
 export type Kind = 'root' | 'ending' | 'prefix' | 'word'
