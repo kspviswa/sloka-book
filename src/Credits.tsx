@@ -1,5 +1,6 @@
 import groups from '../credits.json'
 import type { Book, Source } from './types'
+import { Colophon, Masthead } from './Frame'
 
 interface Item { name: string; by?: string; gave: string; licence?: string; url?: string }
 interface Group { title: string; about?: string; items: Item[] }
@@ -20,9 +21,9 @@ export function Sources({ list }: { list: Source[] }) {
 
 export function Credits({ books }: { books: Book[] }) {
   return (
-    <main className="credits">
+    <div className="paper"><Masthead /><main className="credits">
       <a className="round" href="#/" aria-label="All books"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></a>
-      <h1>With thanks</h1>
+      <h1>With <em>thanks</em></h1>
       <p className="lead">The slokas belong to everyone. This app only brings them together with the work of people who have shared their texts, voices, grammar and letters freely. Thank you.</p>
       <section>
         <h2>The books</h2>
@@ -36,6 +37,6 @@ export function Credits({ books }: { books: Book[] }) {
           <ul>{g.items.map((x) => <li key={x.name}><strong><Name url={x.url}>{x.name}</Name></strong>{x.by && <span>{x.by}</span>}<span>{x.gave}</span>{x.licence && <span className="lic">{x.licence}</span>}</li>)}</ul>
         </section>
       ))}
-    </main>
+    </main><Colophon /></div>
   )
 }

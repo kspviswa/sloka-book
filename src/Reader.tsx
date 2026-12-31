@@ -62,6 +62,7 @@ export function Reader({ book, workbench }: { book: Book; workbench: boolean }) 
           {book.lines.some((l) => l.audio) && <p>The chant is a computer voice, Vāgdhenu by Prof. Prathosh A P. Single words are spoken by Alpa.</p>}
           {book.words && <p>Words are split by Pāṇini’s rules, with Vidyut by Ambuda. Every split the rules allow is shown, and not all of them suit the verse. Dictionary meanings are from the Digital Corpus of Sanskrit by Oliver Hellwig (CC BY 4.0), shortened.</p>}
           <p><a href="#/credits">All credits and thanks</a></p>
+          <p>Made by <a href="https://viswakumar.com">Viswa Kumar</a>. The <a href="https://github.com/kspviswa/sloka-book">source is on GitHub</a>.</p>
         </Dialog>
       )}
     </main>

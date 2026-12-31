@@ -20,7 +20,7 @@ export default defineConfig(({ mode }) => ({
     registerType: 'autoUpdate',
     manifest: {
       name: 'Sloka Book', short_name: 'Sloka Book', display: 'standalone', start_url: './', scope: './',
-      background_color: '#2b0e17', theme_color: '#2b0e17',
+      background_color: '#f4f1ea', theme_color: '#f4f1ea',
       icons: [{ src: 'icon.svg', sizes: 'any', type: 'image/svg+xml' }],
     },
     workbox: {

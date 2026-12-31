@@ -4,6 +4,7 @@ import type { Book, Lang } from './types'
 import { Credits } from './Credits'
 import { Reader } from './Reader'
 import { Dialog } from './Dialog'
+import { Beat, Colophon, Masthead } from './Frame'
 import { Emblem, silk } from './Emblem'
 
 const route = () => { const [id = '', mode = ''] = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent); return { id, workbench: mode === 'workbench' } }
@@ -18,6 +19,7 @@ export function App() {
   }, [])
   const book = books.find((b) => b.id === id)
   useEffect(() => { document.title = book ? `${book.name} | Sloka Book` : id === 'credits' ? 'Credits | Sloka Book' : 'Sloka Book' }, [book, id])
+  useEffect(() => { document.querySelector('meta[name=theme-color]')?.setAttribute('content', book ? '#2b0e17' : '#f4f1ea') }, [book])
   if (id === 'credits') return <Credits books={books} />
   return book ? <Reader key={book.id} book={book} workbench={workbench} /> : <Shelf books={books} reload={() => setBooks(library())} />
 }
@@ -34,8 +36,9 @@ function Shelf({ books, reload }: { books: Book[]; reload: () => void }) {
     setTimeout(() => URL.revokeObjectURL(a.href), 1000)
   }
   return (
-    <main className="shelf">
-      <header><h1>Sloka Book</h1><p>Recite along, line by line. Open any word to its root.</p></header>
+    <div className="paper"><Masthead /><main className="shelf">
+      <header><Emblem petals={16} /><h1>Sloka <em>Book</em></h1><p>Recite along, line by line. Open any word to its root.</p></header>
+      <Beat />
       {books.length === 0 && <p className="empty">Your shelf is empty. Add a book, or bring back the ones that came with the app.</p>}
       <ul className="books">
         {books.map((b) => {
@@ -58,7 +61,6 @@ function Shelf({ books, reload }: { books: Book[]; reload: () => void }) {
         <li><button className="cover add" onClick={() => setAdding(true)}><svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" /></svg>Add a book</button></li>
       </ul>
       {hidden > 0 && <button className="plain" onClick={() => { restoreBuiltIn(); reload() }}>Bring back removed books ({hidden})</button>}
-      <p className="foot"><a href="#/credits">Credits and thanks</a></p>
       {adding && <AddBook onClose={() => setAdding(false)} onAdded={() => { setAdding(false); reload() }} />}
       {removing && (
         <Dialog title={`Remove ${removing.name}?`} onClose={() => setRemoving(undefined)}>
@@ -69,7 +71,7 @@ function Shelf({ books, reload }: { books: Book[]; reload: () => void }) {
           </div>
         </Dialog>
       )}
-    </main>
+    </main><Colophon /></div>
   )
 }
 

@@ -58,6 +58,8 @@ Each folder in `books/` is one book. Add or delete a folder and rebuild; nothing
 
 `npm test` fails if a book does not follow the template or does not say where its text and translation came from. A book without audio scrolls silently at a pace worked out from its syllables. That is how Tamil books work.
 
+To share a book with everyone, read the rules in [CONTRIBUTING.md](CONTRIBUTING.md) first.
+
 ## Word breakdowns
 
 The Workbench opens each word down to its roots. Nothing about any particular text is written into the code: `tools/lexicon.py` works on whatever Sanskrit is in the book.

@@ -104,6 +104,20 @@
     "url": "https://github.com/notofonts/tamil"
    },
    {
+    "name": "Instrument Serif",
+    "by": "Rodrigo Fuenzalida and Jordan Egstad",
+    "gave": "Headings",
+    "licence": "SIL Open Font License",
+    "url": "https://github.com/Instrument/instrument-serif"
+   },
+   {
+    "name": "IBM Plex",
+    "by": "IBM and Bold Monday",
+    "gave": "Menus and notes",
+    "licence": "SIL Open Font License",
+    "url": "https://github.com/IBM/plex"
+   },
+   {
     "name": "Gentium Book Plus",
     "by": "SIL International",
     "gave": "English and Roman Sanskrit",

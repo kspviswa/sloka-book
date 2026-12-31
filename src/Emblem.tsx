@@ -15,4 +15,4 @@ export function Emblem({ petals, className = '' }: { petals: number; className?:
   )
 }
 /** Silk colours for a cover, picked from the book’s id so a book always keeps its own. */
-export const silk = (id: string) => `silk-${[...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % 5}`
+export const silk = (id: string) => `silk-${[...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 186) % 5}`

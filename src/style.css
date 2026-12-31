@@ -47,7 +47,7 @@ a.cover:hover { transform: translateY(-6px) rotate(-.4deg); box-shadow: 0 28px 3
 .under { display: flex; flex-wrap: wrap; gap: 0 1rem; align-items: center; margin-top: .6rem; color: var(--soft); font-size: .98rem; } .under span { margin-right: auto; } .under button { min-height: 44px; } .under button:hover { color: var(--pale); text-decoration: underline; text-underline-offset: .25em; }
 .empty { margin-bottom: 2rem; max-width: 34rem; }
 
-.foot { margin-top: 2.5rem; } a { color: var(--zari); text-underline-offset: .2em; }
+a { color: var(--zari); text-underline-offset: .2em; }
 
 /* ---- credits ---- */
 .credits { max-width: 46rem; margin: 0 auto; padding: 1rem clamp(1.25rem, 5vw, 3rem) 5rem; } .credits > .round { margin-left: -.8rem; }
@@ -205,4 +205,36 @@ fieldset { border: 0; padding: 0; margin: 0; display: flex; gap: 1.25rem; align-
   @keyframes rise { from { transform: translateY(40%); } }
   .play { width: 56px; height: 56px; } .transport { min-height: 56px; } .tools { gap: 0 1.1rem; } .tools.right { gap: 0 .95rem; font-size: 1rem; } .tambura { display: contents; } .tambura input { width: 5.5rem; }
 }
+/* ---- the pages around the books: the paper, ink and vermilion of viswakumar.com ---- */
+html:has(.paper) { background: #f4f1ea; }
+.paper { --silk: #f4f1ea; --silk-2: #fbf9f3; --silk-3: #ebe6da; --silk-4: #d9d4c7; --zari: #b3330a; --zari-dim: #b5ad9b; --pale: #14130f; --soft: #625d51; --ink: #fffdf7;
+  --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace; --head: 'Instrument Serif', Georgia, serif;
+  --temple: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath fill='%23b3330a' fill-opacity='.45' d='M8 0l1.6 3h1.3l1.7 3H14l2 4H0l2-4h1.4l1.7-3h1.3z'/%3E%3C/svg%3E");
+  color-scheme: light; color: var(--pale); font: 1.0625rem/1.55 'IBM Plex Sans', system-ui, sans-serif; min-height: 100dvh; display: flex; flex-direction: column; overflow-x: clip; }
+.paper > main { flex: 1; width: 100%; }
+.paper h1, .paper .sheet h2, .paper .credits h2 { font-family: var(--head); } .paper h1 em { color: var(--zari); }
+.paper .gold-btn { border-radius: 4px; font: 500 1rem/1.4 'IBM Plex Sans', sans-serif; } .paper .gold-btn:hover { background: #922806; }
+.paper .err { color: #a3200a; } .paper strong { font-weight: 500; }
+.paper dialog { border: 1px solid var(--silk-4); border-radius: 6px; } .paper dialog::backdrop { background: rgb(42 41 36 / .5); }
+.paper form input:not([type=radio]), .paper textarea { border-radius: 4px; }
+/* a cover is still silk and gold thread */
+.paper .cover:not(.add) { --zari: #ecbb5a; --zari-dim: #a87f3f; --pale: #fbf0d9; font-family: var(--latn); box-shadow: 0 16px 26px -14px rgb(60 30 20 / .55);
+  --temple: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath fill='%23ecbb5a' d='M8 0l1.6 3h1.3l1.7 3H14l2 4H0l2-4h1.4l1.7-3h1.3z'/%3E%3C/svg%3E"); }
+.paper .shelf { max-width: 74rem; padding-top: clamp(2rem, 6vh, 4rem); padding-bottom: 3rem; }
+.paper .shelf header { position: relative; margin-bottom: 1.75rem; }
+.paper .shelf h1 { font-size: clamp(3.4rem, 9vw, 6rem); line-height: .95; }
+.paper .shelf header .emblem { position: absolute; z-index: -1; right: -6rem; top: 50%; width: 21rem; translate: 0 -56%; color: var(--zari); opacity: .1; pointer-events: none; }
+.paper .shelf { position: relative; z-index: 0; }
+.mast, .colophon { font: .86rem/1.5 var(--mono); color: var(--soft); }
+.mast a, .colophon a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; gap: .5rem; } .mast a:hover, .colophon a:hover { color: var(--zari); text-decoration: underline; }
+.mast { display: flex; justify-content: space-between; gap: 1rem; padding: .3rem clamp(1.25rem, 5vw, 3rem); border-bottom: 1px solid var(--silk-4); } .mast .path a:first-child { color: var(--zari); }
+.beat { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem 1.5rem; padding: .5rem 0 .6rem; border-block: 1px solid var(--silk-4); margin-bottom: 2.75rem; }
+.marks { display: flex; gap: .62rem; font-size: 1.15rem; line-height: 1.5; color: var(--zari); } .marks i { font-style: normal; min-width: .35rem; text-align: center; }
+.beat .cap { font: .82rem/1.5 var(--mono); color: var(--soft); }
+.colophon { padding: 0 clamp(1.25rem, 5vw, 3rem) max(.6rem, env(safe-area-inset-bottom)); }
+.bless { display: grid; justify-items: center; padding: 1.5rem 0 1.75rem; } .bless .deva { font-size: 1.45rem; line-height: 1.6; color: var(--zari); }
+.colophon > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 2rem; border-top: 1px solid var(--silk-4); padding-top: .4rem; } .colophon div p a { color: var(--pale); text-decoration: underline; text-underline-offset: .25em; }
+.colophon ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
+@media (max-width: 52rem) { .paper .shelf header .emblem { width: 14rem; right: -6.5rem; }
+  .paper .cover .emblem { width: 56%; } .paper .cover { padding-inline: 1rem .4rem; } .paper .cover .t { font-size: min(1.25rem, 4.2vw); } .mast { font-size: .8rem; } fieldset label { white-space: nowrap; } .beat { margin-bottom: 2rem; } .marks { gap: .4rem; } }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
