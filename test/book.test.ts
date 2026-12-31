@@ -78,6 +78,11 @@ it('every Sanskrit book has its breakdowns, voices and timings', () => {
   const missing = readdirSync('books').filter((d) => d[0] !== '_' && existsSync(`books/${d}/book.json`) && JSON.parse(readFileSync(`books/${d}/book.json`, 'utf8')).lang === 'sa').flatMap((d) => ['words', 'voices', 'timings'].map((f) => `books/${d}/${f}.json`)).filter((f) => !existsSync(f))
   expect(missing).toEqual([])
 })
+// Audio is not in git, so this only runs where it has been made.
+it.each(ids.filter((id) => existsSync(`books/${id}/audio`)))('the audio folder of %s holds exactly the sounds the app asks for', (id) => {
+  const read = (f: string) => JSON.parse(readFileSync(`books/${id}/${f}`, 'utf8'))
+  expect(readdirSync(`books/${id}/audio`).sort()).toEqual([...read('timings.json').lines.map((l: { f: string }) => l.f), ...read('voices.json').f].sort())
+})
 describe.each(ids)('word trails: %s', (id) => {
   const read = (f: string) => JSON.parse(readFileSync(`books/${id}/${f}`, 'utf8'))
   const lex = read('words.json') as Lexicon, b = build(read('book.json') as RawBook), clips = (existsSync(`books/${id}/voices.json`) ? read('voices.json').clips : {})

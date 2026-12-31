@@ -12,22 +12,36 @@ npm run dev
 
 `npm test` checks the text, metre, word splits and scripts. `npm run build` writes the site to `dist/`.
 
-## Deploy
+## Publish
 
-The audio is not in git, so a site built by GitHub or Cloudflare from the repository is silent. To publish with sound, make the audio first, then build and upload `dist/` from your own computer:
+The app and its sounds live in two repositories, so that neither host carries both:
+
+| Repository | Served by | Holds |
+|---|---|---|
+| [sloka-book](https://github.com/kspviswa/sloka-book) | Cloudflare Pages, on your own domain | the app |
+| [sloka-book-audio](https://github.com/kspviswa/sloka-book-audio) | GitHub Pages | the sounds, streamed as they are needed |
+
+`VITE_AUDIO` in [.env.production](.env.production) is the address of the sounds.
+
+1. Copy the finished audio into `sloka-book-audio/` and push it. Always do this before pushing the app, so the app never asks for a sound that is not there yet.
+
+   ```bash
+   tools/audio-repo.sh
+   ```
+
+   ```bash
+   git -C sloka-book-audio push -u origin main
+   ```
+
+2. The first time only: in that repository on GitHub, open Settings, Pages, choose "Deploy from a branch", then `main` and `/ (root)`.
+
+3. Push the app. In Cloudflare Pages, connect the `sloka-book` repository with build command `npm run build` and output folder `dist`, then add your domain. Later pushes publish by themselves.
+
+`npm run dev` always uses the audio on your own computer. To ship the sounds inside the site instead, build with an empty address:
 
 ```bash
-npm run build
+VITE_AUDIO= npm run build
 ```
-
-```bash
-npx wrangler pages deploy dist
-```
-
-For a silent site, either host can build it:
-
-- **Cloudflare Pages:** build command `npm run build`, output folder `dist`.
-- **GitHub Pages:** push to `main` with Pages set to "GitHub Actions". The workflow is in `.github/workflows/pages.yml`.
 
 ## Books
 

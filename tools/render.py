@@ -17,7 +17,7 @@ M = os.path.join(ROOT, ".models")
 sys.path[:0] = [os.path.join(M, "vagdhenu/src"), os.path.join(M, "alpa")]
 SR = 24000
 SEED = 60
-PER_FILE = 80
+PER_FILE = 20                                     # words in one file: small, so that a tap fetches little
 SPOKEN = os.path.join(M, "cache", "words")        # single words, shared by every book
 spoken = lambda t: f"{SPOKEN}/{hashlib.sha1(t.encode()).hexdigest()[:16]}.npy"
 
@@ -42,6 +42,15 @@ def save(path, y, rate="64k"):
     y = np.asarray(y, np.float32)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
                     "-c:a", "aac", "-b:a", rate, "-movflags", "+faststart", path], input=y.tobytes(), check=True)
+
+
+def keep(folder, name, y, rate="64k"):
+    """Save under a name that changes with the sound, so no phone or server ever plays an old copy."""
+    tmp = f"{folder}/{name}.part.m4a"
+    save(tmp, y, rate)
+    f = f"{name}-{hashlib.sha1(open(tmp, 'rb').read()).hexdigest()[:8]}.m4a"
+    os.replace(tmp, f"{folder}/{f}")
+    return f
 
 
 def level(y, rms=0.09):
@@ -166,8 +175,7 @@ def main():
             print(f"line {i+1}/{len(lines)}: {len(y)/SR:.1f}s of audio in {time.time()-t:.1f}s", flush=True)
         if a.chant: continue
         y = level(np.load(npy))
-        f = f"{i+1:03d}.m4a"
-        save(f"{d}/audio/{f}", y)
+        f = keep(f"{d}/audio", f"{i+1:03d}", y)
         chants.append(y)
         out.append({"f": f, "d": round(len(y) / SR, 3), "w": word_times(alpa, words, y)})
     if a.chant: return
@@ -176,23 +184,24 @@ def main():
     # every word and every piece the rules can cut it into (endings such as -kta are not spoken).
     # Split over several small files so that a page only fetches the ones it needs.
     texts = texts_of(d, defs)
-    for old in glob.glob(f"{d}/audio/words*.m4a"): os.remove(old)
     say_all(texts)
     texts = [t for t in texts if os.path.exists(spoken(t))]
-    clips, files, jobs = {}, [], []
+    clips, jobs = {}, []
     for n in range(0, len(texts), PER_FILE):
         buf, at = [], 0
         for t in texts[n:n + PER_FILE]:
             y = np.load(spoken(t))
             y = level(y / 32767 if y.dtype == np.int16 else y, 0.08)
-            clips[t] = [len(files), round(at / SR, 3), round((at + len(y)) / SR, 3)]
+            clips[t] = [len(jobs), round(at / SR, 3), round((at + len(y)) / SR, 3)]
             buf += [y, np.zeros(SR // 5, np.float32)]; at += len(y) + SR // 5
-        files.append(f"words-{len(files)+1:03d}.m4a")
-        jobs.append((f"{d}/audio/{files[-1]}", np.concatenate(buf), "32k"))
-    with ThreadPoolExecutor(6) as ex: list(ex.map(lambda j: save(*j), jobs))
+        jobs.append((f"{d}/audio", f"words-{len(jobs)+1:03d}", np.concatenate(buf), "32k"))
+    with ThreadPoolExecutor(6) as ex: files = list(ex.map(lambda j: keep(*j), jobs))
     dump = lambda f, x: json.dump(x, open(f"{d}/{f}", "w"), ensure_ascii=False, separators=(",", ":"))
     dump("timings.json", {"tonic": tonic(chants), "lines": out})
     dump("voices.json", {"f": files, "clips": clips})
+    used = {x["f"] for x in out} | set(files)
+    for old in glob.glob(f"{d}/audio/*.m4a"):
+        if os.path.basename(old) not in used: os.remove(old)
     print(f"{len(out)} lines, {sum(x['d'] for x in out):.0f}s of chant, {len(clips)} word clips")
 
 

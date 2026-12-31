@@ -5,3 +5,5 @@ dist/
 *.log
 # made by tools/audio.sh
 books/*/audio/
+# the audio repository, filled by tools/audio-repo.sh
+sloka-book-audio/

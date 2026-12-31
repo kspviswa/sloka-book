@@ -7,7 +7,14 @@ const raws = import.meta.glob<RawBook>(['/books/*/book.json', '!/books/_*/**'], 
 const timings = import.meta.glob<Timings>('/books/*/timings.json', { eager: true, import: 'default' })
 const wordFiles = import.meta.glob<string>('/books/*/words.json', { eager: true, query: '?url', import: 'default' })
 const voiceFiles = import.meta.glob<string>('/books/*/voices.json', { eager: true, query: '?url', import: 'default' })
-const audio = import.meta.glob<string>('/books/*/audio/*.m4a', { eager: true, query: '?url', import: 'default' })
+
+// Sounds are streamed one small file at a time from VITE_AUDIO (see .env.production), laid out as <book id>/<file>.
+// Without that setting they come from books/<id>/audio, and a book whose audio has not been made is silent.
+declare const __LOCAL_AUDIO__: string[]
+const remote = import.meta.env.VITE_AUDIO?.replace(/\/+$/, '')
+const soundOf = (id: string) => remote ? (f: string) => `${remote}/${id}/${f}`
+  : __LOCAL_AUDIO__.includes(id) ? (f: string) => `${import.meta.env.BASE_URL}books/${id}/audio/${f}` : undefined
+
 const shared = import.meta.glob<string>('/art/**/*.{jpg,jpeg,png,webp,avif,svg}', { eager: true, query: '?url', import: 'default' })
 const own = import.meta.glob<string>('/books/*/art/**/*.{jpg,jpeg,png,webp,avif,svg}', { eager: true, query: '?url', import: 'default' })
 
@@ -64,9 +71,8 @@ export function build(raw: RawBook, t?: Timings, url: (f: string) => string | un
 
 const builtIn = Object.entries(raws).map(([p, raw]) => {
   const dir = p.replace(/book\.json$/, '')
-  // The audio is not kept in git. Without it the book still scrolls in time, silently, and offers no word voices.
-  const spoken = Object.keys(audio).some((f) => f.startsWith(`${dir}audio/words`))
-  return build(raw, timings[`${dir}timings.json`], (f) => audio[`${dir}audio/${f}`], false, wordFiles[`${dir}words.json`], spoken ? voiceFiles[`${dir}voices.json`] : undefined)
+  const sound = soundOf(dir.split('/')[2])
+  return build(raw, timings[`${dir}timings.json`], sound, false, wordFiles[`${dir}words.json`], sound ? voiceFiles[`${dir}voices.json`] : undefined)
 })
 
 // ---- books kept in this browser ----
