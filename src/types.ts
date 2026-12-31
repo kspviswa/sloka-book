@@ -13,7 +13,7 @@ export interface Word { w: string; g?: string }
 export interface Source { for: string; title: string; by?: string; url?: string; licence?: string; note?: string }
 
 /** `en` holds one translation per line. */
-export interface RawVerse { n?: string; /** only when it differs from the book’s */ metre?: string; art?: string; en?: string[]; lines: RawWord[][] }
+export interface RawVerse { n?: string; /** only when it differs from the book’s; a list gives one per line, null meaning the book’s own */ metre?: string | (string | null)[]; art?: string; en?: string[]; lines: RawWord[][] }
 export interface RawBook {
   id: string; order?: number; lang: Lang; title: string; name: string; about?: string; metre?: string
   art?: string; sources?: Source[]; vedic?: boolean

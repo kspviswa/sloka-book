@@ -56,7 +56,7 @@ export function build(raw: RawBook, t?: Timings, url: (f: string) => string | un
     }
   }
   return {
-    id: raw.id, order: raw.order ?? 1000, lang: raw.lang, title: raw.title, name: raw.name, about: raw.about, metre: raw.metre && [...new Set([raw.metre, ...raw.sections.flatMap((s) => s.verses.flatMap((v) => v.metre ?? []))])].join(', '),
+    id: raw.id, order: raw.order ?? 1000, lang: raw.lang, title: raw.title, name: raw.name, about: raw.about, metre: raw.metre && [...new Set([raw.metre, ...raw.sections.flatMap((s) => s.verses.flatMap((v) => v.metre ?? []))].filter((m) => m && m !== 'gadya'))].join(', '),
     sources: raw.sources ?? [], vedic: !!raw.vedic, art: raw.art ? [raw.art] : [], custom, lines, verses,
     tonic: t?.tonic, words, voices: voices ? { url: voices, file: url } : undefined,
   }

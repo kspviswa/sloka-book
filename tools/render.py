@@ -146,7 +146,8 @@ def main():
     os.makedirs(f"{d}/audio", exist_ok=True)
     cache = os.path.join(M, "cache", a.book); os.makedirs(cache, exist_ok=True)
     lines, defs = book_lines(book)
-    metres = [v.get("metre", book.get("metre")) for s in book["sections"] for v in s["verses"] for _ in v["lines"]]
+    of = lambda v: v["metre"] if isinstance(v.get("metre"), list) else [v.get("metre")] * len(v["lines"])
+    metres = [m or book.get("metre") for s in book["sections"] for v in s["verses"] for m in of(v)]
     if a.words: return say_all(texts_of(d, defs))
     only = {int(x) - 1 for x in a.only.split(",")} if a.only else None
     alpa, r, out, chants = Alpa(), None, [], []

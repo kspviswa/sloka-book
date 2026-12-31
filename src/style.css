@@ -155,6 +155,9 @@ input[type=range] { accent-color: var(--zari); }
 [aria-checked=true] .track { background: var(--zari); } [aria-checked=true] .track::after { left: 1.35rem; background: var(--ink); }
 .pitch { display: inline-flex; align-items: center; } .pitch button { min-width: 40px; justify-content: center; font-size: 1.3rem; } .pitch output { min-width: 1.6em; text-align: center; }
 
+/* prose such as a nyasa can hold a word longer than a phone is wide */
+.mword { max-width: 100%; } .mword *, .row { overflow-wrap: anywhere; }
+
 /* ---- dialogs ---- */
 dialog { color: var(--pale); background: var(--silk-2); border: 0; border-radius: 16px; padding: 0; width: min(34rem, calc(100vw - 1.5rem)); max-height: 90dvh; }
 dialog.wide { width: min(46rem, calc(100vw - 1.5rem)); } dialog::backdrop { background: rgb(18 4 9 / .78); }

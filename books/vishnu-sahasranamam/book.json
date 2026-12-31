@@ -4,7 +4,7 @@
  "lang": "sa",
  "title": "विष्णुसहस्रनामस्तोत्रम्",
  "name": "Vishnu Sahasranamam",
- "about": "The thousand names of Vishnu, which Bhishma teaches Yudhishthira from his bed of arrows in the Anushasana Parva of the Mahabharata. This book has the opening prayers, their dialogue, the meditation verses, the names, and the verses on the fruit of reciting them.",
+ "about": "The thousand names of Vishnu, which Bhishma teaches Yudhishthira from his bed of arrows in the Anushasana Parva of the Mahabharata. This book follows the way it is recited: opening prayers, Bhishma’s teaching, nyasa, meditation, the names, the fruit of reciting them, and the closing prayers.",
  "metre": "anuṣṭubh",
  "art": "vishnu",
  "sources": [
@@ -14,7 +14,7 @@
    "by": "Sanskrit Wikisource contributors",
    "url": "https://sa.wikisource.org/wiki/विष्णुसहस्रनामस्तोत्रम्",
    "licence": "Traditional text; this edition CC BY-SA 4.0",
-   "note": "Bhishma’s teaching, the names and the fruit were compared line by line with the Mahabharata, Anushasana Parva, chapter 254, also on Sanskrit Wikisource. The opening prayers, the last three verses of the teaching and the meditation verses are not in that chapter. The nyasa is left out."
+   "note": "Bhishma’s teaching, the names and the fruit were compared line by line with the Mahabharata, Anushasana Parva, chapter 254, also on Sanskrit Wikisource. The opening prayers, the last three verses of the teaching, the nyasa, the meditation and the closing prayers are not in that chapter."
   },
   {
    "for": "English translation",
@@ -27,7 +27,7 @@
   {
    "for": "Translation of other verses",
    "title": "Prepared for this app",
-   "note": "Covers verses that are not in Ganguli’s text: the opening prayers, verses 14 to 16 of Bhishma’s teaching, the meditation, and verse 108 of the names. Not yet reviewed by a Sanskrit scholar."
+   "note": "Covers what is not in Ganguli’s text: the opening prayers, verses 14 to 16 of Bhishma’s teaching, the nyasa, the meditation, verse 108 of the names, the closing prayers, and the short lines that name the speaker or repeat an ending. Not yet reviewed by a Sanskrit scholar."
   }
  ],
  "sections": [
@@ -280,7 +280,8 @@
         "w": "प्रभविष्णवे"
        }
       ]
-     ]
+     ],
+     "metre": "gadya"
     }
    ]
   },
@@ -290,11 +291,26 @@
    "verses": [
     {
      "n": "1",
+     "metre": [
+      "gadya",
+      null,
+      null
+     ],
      "en": [
+      "Vaishampayana said:",
       "Having heard all the duties in their entirety and all those sacred acts that cleanse human beings of their sins,",
       "Yudhishthira once more addressed the son of Santanu."
      ],
      "lines": [
+      [
+       {
+        "w": "श्रीवैशम्पायन"
+       },
+       {
+        "w": "उवाच",
+        "g": "said"
+       }
+      ],
       [
        {
         "w": "श्रुत्वा"
@@ -327,11 +343,26 @@
     },
     {
      "n": "2",
+     "metre": [
+      "gadya",
+      null,
+      null
+     ],
      "en": [
+      "Yudhishthira said:",
       "Who may be said to be the one god in the world? Who may be said to be the one object which is our sole refuge?",
       "Who is he by worshipping whom or hymning whose praises human beings would get what is beneficial?"
      ],
      "lines": [
+      [
+       {
+        "w": "युधिष्ठिर"
+       },
+       {
+        "w": "उवाच",
+        "g": "said"
+       }
+      ],
       [
        {
         "w": "किमेकं"
@@ -413,11 +444,26 @@
     },
     {
      "n": "4",
+     "metre": [
+      "gadya",
+      null,
+      null
+     ],
      "en": [
+      "Bhishma said:",
       "That Lord of the universe, that god of gods, who is Infinite and the foremost of all Beings,",
       "one should always, with alacrity and throwing away all languor, hymn by uttering His thousand names."
      ],
      "lines": [
+      [
+       {
+        "w": "भीष्म"
+       },
+       {
+        "w": "उवाच",
+        "g": "said"
+       }
+      ],
       [
        {
         "w": "जगत्प्रभुं"
@@ -921,6 +967,618 @@
        },
        {
         "w": "पुरुषोत्तमम्"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Nyasa",
+   "art": "vishnu",
+   "verses": [
+    {
+     "n": "1",
+     "metre": "gadya",
+     "en": [
+      "The holy Vedavyasa said:",
+      "Om. Of this great mantra, the hymn of the thousand divine names of Vishnu,",
+      "the seer is the holy Lord Vedavyasa,",
+      "the metre is anushtubh,",
+      "the deity is the great Vishnu, the supreme Self, Narayana with Lakshmi.",
+      "“Source of the moon, the shining one” is the seed.",
+      "“Devaki’s joy, the creator” is the power.",
+      "“The origin, the stirrer, the divine” is the supreme mantra.",
+      "“Bearer of the conch, the sword Nandaka and the discus” is the pin.",
+      "“Wielder of the bow Sharnga, bearer of the mace” is the weapon.",
+      "“Discus in hand, the unshakeable” is the eye.",
+      "“Praised by three Samans, singer of the Saman, the Saman itself” is the armour.",
+      "“Bliss, the supreme Brahman” is the source.",
+      "“The season, the fair to see, time” seals the directions.",
+      "“He whose form is the universe” is the meditation.",
+      "It is used in reciting the thousand names, to please the great Vishnu."
+     ],
+     "lines": [
+      [
+       {
+        "w": "श्रीवेदव्यास"
+       },
+       {
+        "w": "उवाच",
+        "g": "said"
+       }
+      ],
+      [
+       {
+        "w": "ॐ"
+       },
+       {
+        "w": "अस्य"
+       },
+       {
+        "w": "श्रीविष्णोर्दिव्यसहस्रनामस्तोत्रमहामन्त्रस्य"
+       }
+      ],
+      [
+       {
+        "w": "श्रीवेदव्यासो"
+       },
+       {
+        "w": "भगवानृषिः"
+       }
+      ],
+      [
+       {
+        "w": "अनुष्टुप्"
+       },
+       {
+        "w": "छन्दः"
+       }
+      ],
+      [
+       {
+        "w": "श्रीमहाविष्णुः"
+       },
+       {
+        "w": "परमात्मा"
+       },
+       {
+        "w": "श्रीमन्नारायणो"
+       },
+       {
+        "w": "देवता"
+       }
+      ],
+      [
+       {
+        "w": "अमृतांशूद्भवो"
+       },
+       {
+        "w": "भानुरिति"
+       },
+       {
+        "w": "बीजम्"
+       }
+      ],
+      [
+       {
+        "w": "देवकीनन्दनः"
+       },
+       {
+        "w": "स्रष्टेति"
+       },
+       {
+        "w": "शक्तिः"
+       }
+      ],
+      [
+       {
+        "w": "उद्भवः"
+       },
+       {
+        "w": "क्षोभणो"
+       },
+       {
+        "w": "देव"
+       },
+       {
+        "w": "इति",
+        "g": "thus"
+       },
+       {
+        "w": "परमो"
+       },
+       {
+        "w": "मन्त्रः"
+       }
+      ],
+      [
+       {
+        "w": "शङ्खभृन्नन्दकी"
+       },
+       {
+        "w": "चक्रीति"
+       },
+       {
+        "w": "कीलकम्",
+        "g": "the pin that locks the mantra"
+       }
+      ],
+      [
+       {
+        "w": "शार्ङ्गधन्वा"
+       },
+       {
+        "w": "गदाधर"
+       },
+       {
+        "w": "इत्यस्त्रम्"
+       }
+      ],
+      [
+       {
+        "w": "रथाङ्गपाणिरक्षोभ्य"
+       },
+       {
+        "w": "इति",
+        "g": "thus"
+       },
+       {
+        "w": "नेत्रम्"
+       }
+      ],
+      [
+       {
+        "w": "त्रिसामा"
+       },
+       {
+        "w": "सामगः"
+       },
+       {
+        "w": "सामेति"
+       },
+       {
+        "w": "कवचम्",
+        "g": "the armour"
+       }
+      ],
+      [
+       {
+        "w": "आनन्दं"
+       },
+       {
+        "w": "परब्रह्मेति"
+       },
+       {
+        "w": "योनिः"
+       }
+      ],
+      [
+       {
+        "w": "ऋतुः"
+       },
+       {
+        "w": "सुदर्शनः"
+       },
+       {
+        "w": "काल"
+       },
+       {
+        "w": "इति",
+        "g": "thus"
+       },
+       {
+        "w": "दिग्बन्धः",
+        "g": "sealing of the directions"
+       }
+      ],
+      [
+       {
+        "w": "श्रीविश्वरूप"
+       },
+       {
+        "w": "इति",
+        "g": "thus"
+       },
+       {
+        "w": "ध्यानम्"
+       }
+      ],
+      [
+       {
+        "w": "श्रीमहाविष्णुप्रीत्यर्थं"
+       },
+       {
+        "w": "सहस्रनामजपे"
+       },
+       {
+        "w": "विनियोगः",
+        "g": "purpose, use"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "2",
+     "metre": "gadya",
+     "en": [
+      "Om. On the head: salutations to the seer Vedavyasa.",
+      "On the mouth: salutations to the anushtubh metre.",
+      "On the heart: salutations to the deity, Krishna the supreme Self.",
+      "On the hidden part: salutations to the seed, “source of the moon, the shining one”.",
+      "On the feet: salutations to the power, “Devaki’s joy, the creator”.",
+      "On the whole body: salutations to the pin, “bearer of conch, sword and discus”.",
+      "With palms joined: this is used in my recitation, to please Krishna.",
+      "This is the placing of the seer and the rest."
+     ],
+     "lines": [
+      [
+       {
+        "w": "ॐ"
+       },
+       {
+        "w": "शिरसि"
+       },
+       {
+        "w": "वेदव्यासर्षये"
+       },
+       {
+        "w": "नमः"
+       }
+      ],
+      [
+       {
+        "w": "मुखे"
+       },
+       {
+        "w": "अनुष्टुप्छन्दसे"
+       },
+       {
+        "w": "नमः"
+       }
+      ],
+      [
+       {
+        "w": "हृदि"
+       },
+       {
+        "w": "श्रीकृष्णपरमात्मदेवतायै"
+       },
+       {
+        "w": "नमः"
+       }
+      ],
+      [
+       {
+        "w": "गुह्ये"
+       },
+       {
+        "w": "अमृतांशूद्भवो"
+       },
+       {
+        "w": "भानुरिति"
+       },
+       {
+        "w": "बीजाय"
+       },
+       {
+        "w": "नमः"
+       }
+      ],
+      [
+       {
+        "w": "पादयोर्देवकीनन्दनः"
+       },
+       {
+        "w": "स्रष्टेति"
+       },
+       {
+        "w": "शक्तये"
+       },
+       {
+        "w": "नमः"
+       }
+      ],
+      [
+       {
+        "w": "सर्वाङ्गे"
+       },
+       {
+        "w": "शङ्खभृन्नन्दकी"
+       },
+       {
+        "w": "चक्रीति"
+       },
+       {
+        "w": "कीलकाय"
+       },
+       {
+        "w": "नमः"
+       }
+      ],
+      [
+       {
+        "w": "करसंपूटे"
+       },
+       {
+        "w": "मम"
+       },
+       {
+        "w": "श्रीकृष्णप्रीत्यर्थे"
+       },
+       {
+        "w": "जपे"
+       },
+       {
+        "w": "विनियोगः",
+        "g": "purpose, use"
+       }
+      ],
+      [
+       {
+        "w": "इति",
+        "g": "thus"
+       },
+       {
+        "w": "ऋष्यादिन्यासः"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "3",
+     "metre": "gadya",
+     "en": [
+      "Om. “The universe, the all-pervading, the sacred call”: salutations with the thumbs.",
+      "“Source of the moon, the shining one”: salutations with the forefingers.",
+      "“Friend of the sacred, maker of the sacred, Brahman”: salutations with the middle fingers.",
+      "“Golden-limbed, the unshakeable”: salutations with the ring fingers.",
+      "“Eyes closed, eyes ever open, the garlanded”: salutations with the little fingers.",
+      "“Discus in hand, the unshakeable”: salutations with the palms and backs of the hands.",
+      "This is the placing on the hands."
+     ],
+     "lines": [
+      [
+       {
+        "w": "ॐ"
+       },
+       {
+        "w": "विश्वं"
+       },
+       {
+        "w": "विष्णुर्वषट्कार"
+       },
+       {
+        "w": "इत्यङ्गुष्ठाभ्यां"
+       },
+       {
+        "w": "नमः"
+       }
+      ],
+      [
+       {
+        "w": "अमृतांशूद्भवो"
+       },
+       {
+        "w": "भानुरिति"
+       },
+       {
+        "w": "तर्जनीभ्यां"
+       },
+       {
+        "w": "नमः"
+       }
+      ],
+      [
+       {
+        "w": "ब्रह्मण्यो"
+       },
+       {
+        "w": "ब्रह्मकृद्ब्रह्मेति"
+       },
+       {
+        "w": "मध्यमाभ्यां"
+       },
+       {
+        "w": "नमः"
+       }
+      ],
+      [
+       {
+        "w": "सुवर्णबिन्दुरक्षोभ्य"
+       },
+       {
+        "w": "इत्यनामिकाभ्यां"
+       },
+       {
+        "w": "नमः"
+       }
+      ],
+      [
+       {
+        "w": "निमिषोऽनिमिषः"
+       },
+       {
+        "w": "स्रग्वीति"
+       },
+       {
+        "w": "कनिष्ठिकाभ्यां"
+       },
+       {
+        "w": "नमः"
+       }
+      ],
+      [
+       {
+        "w": "रथाङ्गपाणिरक्षोभ्य"
+       },
+       {
+        "w": "इति",
+        "g": "thus"
+       },
+       {
+        "w": "करतलकरपृष्ठाभ्यां"
+       },
+       {
+        "w": "नमः"
+       }
+      ],
+      [
+       {
+        "w": "इति",
+        "g": "thus"
+       },
+       {
+        "w": "करन्यासः"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "4",
+     "metre": "gadya",
+     "en": [
+      "Om. “The universe, the all-pervading, the sacred call”: to the heart, namah.",
+      "“Source of the moon, the shining one”: to the head, svaha.",
+      "“Friend of the sacred, maker of the sacred, Brahman”: to the crown, vashat.",
+      "“Golden-limbed, the unshakeable”: to the armour, hum.",
+      "“Eyes closed, eyes ever open, the garlanded”: to the three eyes, vaushat.",
+      "“Discus in hand, the unshakeable”: to the weapon, phat.",
+      "This is the placing on the six limbs."
+     ],
+     "lines": [
+      [
+       {
+        "w": "ॐ"
+       },
+       {
+        "w": "विश्वं"
+       },
+       {
+        "w": "विष्णुर्वषट्कार"
+       },
+       {
+        "w": "इति",
+        "g": "thus"
+       },
+       {
+        "w": "हृदयाय"
+       },
+       {
+        "w": "नमः"
+       }
+      ],
+      [
+       {
+        "w": "अमृतांशूद्भवो"
+       },
+       {
+        "w": "भानुरिति"
+       },
+       {
+        "w": "शिरसे"
+       },
+       {
+        "w": "स्वाहा",
+        "g": "hail; may it be well offered"
+       }
+      ],
+      [
+       {
+        "w": "ब्रह्मण्यो"
+       },
+       {
+        "w": "ब्रह्मकृद्ब्रह्मेति"
+       },
+       {
+        "w": "शिखायै"
+       },
+       {
+        "w": "वषट्",
+        "g": "a call made with an offering"
+       }
+      ],
+      [
+       {
+        "w": "सुवर्णबिन्दुरक्षोभ्य"
+       },
+       {
+        "w": "इति",
+        "g": "thus"
+       },
+       {
+        "w": "कवचाय"
+       },
+       {
+        "w": "हुम्",
+        "g": "a sacred syllable of protection"
+       }
+      ],
+      [
+       {
+        "w": "निमिषोऽनिमिषः"
+       },
+       {
+        "w": "स्रग्वीति"
+       },
+       {
+        "w": "नेत्रत्रयाय"
+       },
+       {
+        "w": "वौषट्",
+        "g": "a call made with an offering"
+       }
+      ],
+      [
+       {
+        "w": "रथाङ्गपाणिरक्षोभ्य"
+       },
+       {
+        "w": "इत्यस्त्राय"
+       },
+       {
+        "w": "फट्",
+        "g": "a sacred syllable that drives away harm"
+       }
+      ],
+      [
+       {
+        "w": "इति",
+        "g": "thus"
+       },
+       {
+        "w": "षडङ्गन्यासः"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "5",
+     "metre": "gadya",
+     "en": [
+      "To please Krishna, I shall recite the thousand divine names of Vishnu.",
+      "This is the resolve."
+     ],
+     "lines": [
+      [
+       {
+        "w": "श्रीकृष्णप्रीत्यर्थे"
+       },
+       {
+        "w": "विष्णोर्दिव्यसहस्रनामजपमहं"
+       },
+       {
+        "w": "करिष्ये"
+       }
+      ],
+      [
+       {
+        "w": "इति",
+        "g": "thus"
+       },
+       {
+        "w": "सङ्कल्पः",
+        "g": "resolve"
        }
       ]
      ]
@@ -6029,9 +6687,15 @@
     },
     {
      "n": "107",
+     "metre": [
+      null,
+      null,
+      "gadya"
+     ],
      "en": [
       "He that bears the conch in His hands; He that bears the sword of knowledge and illusion; He that sets the cycle of the Yugas to revolve ceaselessly; He that invests Himself with consciousness and senses; He that is endued with the mace of the most solid understanding.",
-      "He that is armed with a car-wheel; He that is incapable of being agitated; He that is armed with all kinds of weapons."
+      "He that is armed with a car-wheel; He that is incapable of being agitated; He that is armed with all kinds of weapons.",
+      "“He who has every weapon”: Om, salutations."
      ],
      "lines": [
       [
@@ -6061,14 +6725,35 @@
         "w": "सर्वप्रहरणायुधः",
         "g": "He that is armed with all kinds of weapons"
        }
+      ],
+      [
+       {
+        "w": "सर्वप्रहरणायुध"
+       },
+       {
+        "w": "ॐ"
+       },
+       {
+        "w": "नम"
+       },
+       {
+        "w": "इति",
+        "g": "thus"
+       }
       ]
      ]
     },
     {
      "n": "108",
+     "metre": [
+      null,
+      null,
+      "gadya"
+     ],
      "en": [
       "Wearing the garland of forest flowers, bearing the mace, the bow, the conch, the discus and the sword,",
-      "may the glorious Narayana, Vishnu, Vasudeva, protect us."
+      "may the glorious Narayana, Vishnu, Vasudeva, protect us.",
+      "May the holy Vasudeva protect us: Om, salutations."
      ],
      "lines": [
       [
@@ -6104,6 +6789,21 @@
        {
         "w": "विष्णुर्वासुदेवोऽभिरक्षतु"
        }
+      ],
+      [
+       {
+        "w": "श्रीवासुदेवोऽभिरक्षतु"
+       },
+       {
+        "w": "ॐ"
+       },
+       {
+        "w": "नम"
+       },
+       {
+        "w": "इति",
+        "g": "thus"
+       }
       ]
      ]
     }
@@ -6115,11 +6815,26 @@
    "verses": [
     {
      "n": "1",
+     "metre": [
+      "gadya",
+      null,
+      null
+     ],
      "en": [
+      "Bhishma said:",
       "Of the high-souled Kesava, whose glory should always be sung,",
       "I have recited to thee, without any exception, the thousand excellent names."
      ],
      "lines": [
+      [
+       {
+        "w": "भीष्म"
+       },
+       {
+        "w": "उवाच",
+        "g": "said"
+       }
+      ],
       [
        {
         "w": "इतीदं"
@@ -6904,9 +7619,15 @@
     },
     {
      "n": "22",
+     "metre": [
+      null,
+      null,
+      "gadya"
+     ],
      "en": [
       "The Lord of the universe, that deity who is unborn, who is the origin or cause of the universe,",
-      "those persons that worship Him whose eyes are like the petals of the lotus have never to meet with any discomfiture."
+      "those persons that worship Him whose eyes are like the petals of the lotus have never to meet with any discomfiture.",
+      "They never meet with defeat: Om, salutations."
      ],
      "lines": [
       [
@@ -6944,6 +7665,694 @@
        },
        {
         "w": "पराभवम्"
+       }
+      ],
+      [
+       {
+        "w": "न"
+       },
+       {
+        "w": "ते"
+       },
+       {
+        "w": "यान्ति"
+       },
+       {
+        "w": "पराभवम्"
+       },
+       {
+        "w": "ॐ"
+       },
+       {
+        "w": "नम"
+       },
+       {
+        "w": "इति",
+        "g": "thus"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Closing prayers",
+   "art": "vishnu",
+   "verses": [
+    {
+     "n": "23",
+     "metre": [
+      "gadya",
+      null,
+      null
+     ],
+     "en": [
+      "Arjuna said:",
+      "O you with eyes long as lotus petals, with the lotus at your navel, best of the gods,",
+      "Janardana, be the protector of the devotees who love you."
+     ],
+     "lines": [
+      [
+       {
+        "w": "अर्जुन"
+       },
+       {
+        "w": "उवाच",
+        "g": "said"
+       }
+      ],
+      [
+       {
+        "w": "पद्मपत्रविशालाक्ष"
+       },
+       {
+        "w": "पद्मनाभ"
+       },
+       {
+        "w": "सुरोत्तम"
+       }
+      ],
+      [
+       {
+        "w": "भक्तानामनुरक्तानां"
+       },
+       {
+        "w": "त्राता"
+       },
+       {
+        "w": "भव"
+       },
+       {
+        "w": "जनार्दन"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "24",
+     "metre": [
+      "gadya",
+      null,
+      null,
+      "gadya"
+     ],
+     "en": [
+      "The Lord said:",
+      "Son of Pandu, if someone wishes to praise me with the thousand names,",
+      "I am praised even by a single verse; there is no doubt.",
+      "Praised indeed, there is no doubt: Om, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "w": "श्रीभगवानुवाच"
+       }
+      ],
+      [
+       {
+        "w": "यो"
+       },
+       {
+        "w": "मां"
+       },
+       {
+        "w": "नामसहस्रेण"
+       },
+       {
+        "w": "स्तोतुमिच्छति"
+       },
+       {
+        "w": "पाण्डव"
+       }
+      ],
+      [
+       {
+        "w": "सोऽहमेकेन"
+       },
+       {
+        "w": "श्लोकेन"
+       },
+       {
+        "w": "स्तुत"
+       },
+       {
+        "w": "एव"
+       },
+       {
+        "w": "न"
+       },
+       {
+        "w": "संशयः"
+       }
+      ],
+      [
+       {
+        "w": "स्तुत"
+       },
+       {
+        "w": "एव"
+       },
+       {
+        "w": "न"
+       },
+       {
+        "w": "संशय"
+       },
+       {
+        "w": "ॐ"
+       },
+       {
+        "w": "नम"
+       },
+       {
+        "w": "इति",
+        "g": "thus"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "25",
+     "metre": [
+      "gadya",
+      null,
+      null,
+      "gadya"
+     ],
+     "en": [
+      "Vyasa said:",
+      "Because Vasudeva dwells in them, the three worlds are a dwelling place.",
+      "You live in every being. Vasudeva, salutations to you.",
+      "Holy Vasudeva, salutations to you: Om, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "w": "व्यास"
+       },
+       {
+        "w": "उवाच",
+        "g": "said"
+       }
+      ],
+      [
+       {
+        "w": "वासनाद्वासुदेवस्य"
+       },
+       {
+        "w": "वासितं"
+       },
+       {
+        "w": "भुवनत्रयम्"
+       }
+      ],
+      [
+       {
+        "w": "सर्वभूतनिवासोऽसि"
+       },
+       {
+        "w": "वासुदेव"
+       },
+       {
+        "w": "नमोऽस्तु"
+       },
+       {
+        "w": "ते"
+       }
+      ],
+      [
+       {
+        "w": "श्रीवासुदेव"
+       },
+       {
+        "w": "नमोऽस्तु"
+       },
+       {
+        "w": "त"
+       },
+       {
+        "w": "ॐ"
+       },
+       {
+        "w": "नम"
+       },
+       {
+        "w": "इति",
+        "g": "thus"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "26",
+     "metre": [
+      "gadya",
+      null,
+      null
+     ],
+     "en": [
+      "Parvati said:",
+      "By what easy means are the thousand names of Vishnu",
+      "recited daily by the learned? Lord, I wish to hear."
+     ],
+     "lines": [
+      [
+       {
+        "w": "पार्वत्युवाच"
+       }
+      ],
+      [
+       {
+        "w": "केनोपायेन"
+       },
+       {
+        "w": "लघुना"
+       },
+       {
+        "w": "विष्णोर्नामसहस्रकम्"
+       }
+      ],
+      [
+       {
+        "w": "पठ्यते"
+       },
+       {
+        "w": "पण्डितैर्नित्यं"
+       },
+       {
+        "w": "श्रोतुमिच्छाम्यहं"
+       },
+       {
+        "w": "प्रभो"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "27",
+     "metre": [
+      "gadya",
+      null,
+      null,
+      "gadya"
+     ],
+     "en": [
+      "Shiva said:",
+      "Saying “Rama, Rama, Rama”, I delight in Rama, who delights the mind.",
+      "The name of Rama equals the thousand names, O fair-faced one.",
+      "The holy name of Rama, O fair-faced one: Om, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "w": "ईश्वर"
+       },
+       {
+        "w": "उवाच",
+        "g": "said"
+       }
+      ],
+      [
+       {
+        "w": "रामरामेति"
+       },
+       {
+        "w": "रामेति"
+       },
+       {
+        "w": "रमे"
+       },
+       {
+        "w": "रामे"
+       },
+       {
+        "w": "मनोरमे"
+       }
+      ],
+      [
+       {
+        "w": "सहस्रनामतत्तुल्यं"
+       },
+       {
+        "w": "रामनाम"
+       },
+       {
+        "w": "वरानने"
+       }
+      ],
+      [
+       {
+        "w": "श्रीरामनाम"
+       },
+       {
+        "w": "वरानन"
+       },
+       {
+        "w": "ॐ"
+       },
+       {
+        "w": "नम"
+       },
+       {
+        "w": "इति",
+        "g": "thus"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "28",
+     "metre": [
+      "gadya",
+      "vaṃśastha",
+      "vaṃśastha",
+      "vaṃśastha",
+      "vaṃśastha",
+      "gadya"
+     ],
+     "en": [
+      "Brahma said:",
+      "Salutations to the infinite one of a thousand forms,",
+      "of a thousand feet, eyes, heads, thighs and arms,",
+      "of a thousand names, to the eternal Person,",
+      "to him who upholds thousands of crores of ages, salutations.",
+      "Salutations to him who upholds thousands of crores of ages: Om, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "w": "ब्रह्मोवाच"
+       }
+      ],
+      [
+       {
+        "w": "नमोऽस्त्वनन्ताय"
+       },
+       {
+        "w": "सहस्रमूर्तये"
+       }
+      ],
+      [
+       {
+        "w": "सहस्रपादाक्षिशिरोरुबाहवे"
+       }
+      ],
+      [
+       {
+        "w": "सहस्रनाम्ने"
+       },
+       {
+        "w": "पुरुषाय"
+       },
+       {
+        "w": "शाश्वते"
+       }
+      ],
+      [
+       {
+        "w": "सहस्रकोटियुगधारिणे"
+       },
+       {
+        "w": "नमः"
+       }
+      ],
+      [
+       {
+        "w": "सहस्रकोटियुगधारिणे"
+       },
+       {
+        "w": "नम"
+       },
+       {
+        "w": "ॐ"
+       },
+       {
+        "w": "नम"
+       },
+       {
+        "w": "इति",
+        "g": "thus"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "29",
+     "metre": [
+      "gadya",
+      null,
+      null
+     ],
+     "en": [
+      "Sanjaya said:",
+      "Where Krishna is, the Lord of yoga, and where Arjuna is, the bearer of the bow,",
+      "there are fortune, victory, prosperity and lasting justice. This is my conviction."
+     ],
+     "lines": [
+      [
+       {
+        "w": "सञ्जय"
+       },
+       {
+        "w": "उवाच",
+        "g": "said"
+       }
+      ],
+      [
+       {
+        "w": "यत्र"
+       },
+       {
+        "w": "योगेश्वरः"
+       },
+       {
+        "w": "कृष्णो"
+       },
+       {
+        "w": "यत्र"
+       },
+       {
+        "w": "पार्थो"
+       },
+       {
+        "w": "धनुर्धरः"
+       }
+      ],
+      [
+       {
+        "w": "तत्र"
+       },
+       {
+        "w": "श्रीर्विजयो"
+       },
+       {
+        "w": "भूतिर्ध्रुवा"
+       },
+       {
+        "w": "नीतिर्मतिर्मम"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "30",
+     "metre": [
+      "gadya",
+      null,
+      null
+     ],
+     "en": [
+      "The Lord said:",
+      "Those people who worship me, thinking of nothing else,",
+      "ever devoted: I myself bring them what they need and keep what they have."
+     ],
+     "lines": [
+      [
+       {
+        "w": "श्रीभगवानुवाच"
+       }
+      ],
+      [
+       {
+        "w": "अनन्याश्चिन्तयन्तो"
+       },
+       {
+        "w": "मां"
+       },
+       {
+        "w": "ये"
+       },
+       {
+        "w": "जनाः"
+       },
+       {
+        "w": "पर्युपासते"
+       }
+      ],
+      [
+       {
+        "w": "तेषां"
+       },
+       {
+        "w": "नित्याभियुक्तानां"
+       },
+       {
+        "w": "योगक्षेमं"
+       },
+       {
+        "w": "वहाम्यहम्"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "31",
+     "en": [
+      "To protect the good and to destroy those who do evil,",
+      "to establish dharma, I come into being in age after age."
+     ],
+     "lines": [
+      [
+       {
+        "w": "परित्राणाय"
+       },
+       {
+        "w": "साधूनां"
+       },
+       {
+        "w": "विनाशाय"
+       },
+       {
+        "w": "च"
+       },
+       {
+        "w": "दुष्कृताम्"
+       }
+      ],
+      [
+       {
+        "w": "धर्मसंस्थापनार्थाय"
+       },
+       {
+        "w": "संभवामि"
+       },
+       {
+        "w": "युगे"
+       },
+       {
+        "w": "युगे"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "32",
+     "metre": "upajāti",
+     "en": [
+      "Those who suffer, who despair, who are worn down and afraid,",
+      "and those who live with terrible diseases,",
+      "by simply chanting the word “Narayana”",
+      "may they be freed from sorrow and be happy."
+     ],
+     "lines": [
+      [
+       {
+        "w": "आर्ता"
+       },
+       {
+        "w": "विषण्णाः"
+       },
+       {
+        "w": "शिथिलाश्च"
+       },
+       {
+        "w": "भीता"
+       }
+      ],
+      [
+       {
+        "w": "घोरेषु"
+       },
+       {
+        "w": "च"
+       },
+       {
+        "w": "व्याधिषु"
+       },
+       {
+        "w": "वर्तमानाः"
+       }
+      ],
+      [
+       {
+        "w": "संकीर्त्य"
+       },
+       {
+        "w": "नारायणशब्दमात्रं"
+       }
+      ],
+      [
+       {
+        "w": "विमुक्तदुःखाः"
+       },
+       {
+        "w": "सुखिनो"
+       },
+       {
+        "w": "भवन्तु"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "33",
+     "metre": "upajāti",
+     "en": [
+      "With body, speech, mind or senses,",
+      "with intellect or self, or by the bent of my nature,",
+      "whatever I do, all of it, to the supreme",
+      "Narayana I offer up."
+     ],
+     "lines": [
+      [
+       {
+        "w": "कायेन"
+       },
+       {
+        "w": "वाचा"
+       },
+       {
+        "w": "मनसेन्द्रियैर्वा"
+       }
+      ],
+      [
+       {
+        "w": "बुद्ध्यात्मना"
+       },
+       {
+        "w": "वा"
+       },
+       {
+        "w": "प्रकृतिस्वभावात्"
+       }
+      ],
+      [
+       {
+        "w": "करोमि"
+       },
+       {
+        "w": "यद्यत्सकलं"
+       },
+       {
+        "w": "परस्मै"
+       }
+      ],
+      [
+       {
+        "w": "नारायणायेति"
+       },
+       {
+        "w": "समर्पयामि"
        }
       ]
      ]

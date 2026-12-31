@@ -62,7 +62,8 @@ for r in csv.DictReader(open(f"{ROOT}/.models/sources/dcs-dictionary.csv"), deli
         m = tidy(r["meanings"]); m = [x for x in m if not NAME.match(x)] or m[:3]          # a name counts only if nothing else is meant
         if m := [x for x in m if (r["grammar"] or "")[:1].isdigit() or not x.startswith("to ")]: (verbs if (r["grammar"] or "")[:1].isdigit() else senses)[norm(transliterate(r["word"], Scheme.Iast, Scheme.Slp1))].append(m)
 senses, verbs = dict(senses), dict(verbs)
-senses.setdefault("om", [["the sacred syllable", "so be it"]])                              # the corpus dictionary has no entry for it
+# words the corpus dictionary has no entry for; the meanings are our own
+for w, m in {"om": ["the sacred syllable", "so be it"], "vizaRRa": ["dejected", "in despair"]}.items(): senses.setdefault(w, [m])
 
 # How often each word occurs in real texts: log10 frequencies Vidyut learned from the Digital Corpus of Sanskrit.
 _m = msgpack.unpackb(open(f"{DATA}/cheda/model.msgpack", "rb").read(), object_pairs_hook=tuple, strict_map_key=False, use_list=False)
@@ -337,6 +338,7 @@ class Book:
         o["cuts"] = self.do_cuts(w, True)
         if not o["cuts"] and not o["forms"] and len(w) > 8:
             o["cuts"] = [[self.add(deva(shown(a))), self.add(deva(shown(b))), join_note(j, a, b)] for _, a, b, j in loose(w)]
+        if not o["forms"] and not o["cuts"] and not o.get("short"): o["g"] = o.get("g") or meaning(f)
         self.likely(w, True, o)
         return o
 

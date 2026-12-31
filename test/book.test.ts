@@ -47,6 +47,7 @@ describe.each(readdirSync('books').filter((d) => existsSync(`books/${d}/book.jso
     if (id !== '_template') expect(file.id).toBe(id)
     expect(['sa', 'ta']).toContain(file.lang)
     expect(file.title && file.name && b.lines.length).toBeTruthy()
+    for (const v of file.sections.flatMap((x) => x.verses)) if (Array.isArray(v.metre)) expect([v.n, v.metre.length]).toEqual([v.n, v.lines.length])
     for (const v of file.sections.flatMap((x) => x.verses)) if (v.en) expect([v.n, v.en.length]).toEqual([v.n, v.lines.length])
   })
   it('says where its text and any translation came from', () => {
@@ -59,13 +60,14 @@ describe.each(readdirSync('books').filter((d) => existsSync(`books/${d}/book.jso
 
 describe('Vishnu Sahasranamam text', () => {
   const v = JSON.parse(readFileSync('books/vishnu-sahasranamam/book.json', 'utf8')) as RawBook, b = build(v)
-  it('opens with the prayers, then the teaching, meditation, names and fruit', () => {
-    expect(v.sections.map((s) => s.verses.length)).toEqual([7, 16, 7, 108, 22])
+  it('runs from शुक्लाम्बरधरं to कायेन वाचा', () => {
+    expect(v.sections.map((s) => s.verses.length)).toEqual([7, 16, 5, 7, 108, 22, 11])
     expect(b.lines[0].words[0].w).toBe('शुक्लाम्बरधरं')
+    expect(b.lines[b.verses.at(-1)!.first].words.map((w) => w.w).join(' ')).toMatch(/^कायेन वाचा/)
   })
   it('has 16 syllables a line, but for the two that tradition keeps at 17', () => {
-    const anu = v.sections.flatMap((s) => s.verses).flatMap((x) => x.lines.map(() => !x.metre))
-    const odd = b.lines.filter((l) => anu[l.i] && l.words[0].w !== 'ॐ' && (l.words.map((w) => slp(w.w)).join(' ').match(/[aAiIuUfFxXeEoO]/g) ?? []).length !== 16).map((l) => l.words[0].w)
+    const anu = v.sections.flatMap((s) => s.verses).flatMap((x) => x.lines.map((_, i) => !(Array.isArray(x.metre) ? x.metre[i] : x.metre)))
+    const odd = b.lines.filter((l) => anu[l.i] && (l.words.map((w) => slp(w.w)).join(' ').match(/[aAiIuUfFxXeEoO]/g) ?? []).length !== 16).map((l) => l.words[0].w)
     expect(odd).toEqual(['विनयो', 'अपराजितः'])
   })
 })
@@ -81,7 +83,8 @@ describe.each(ids)('word trails: %s', (id) => {
   const lex = read('words.json') as Lexicon, b = build(read('book.json') as RawBook), clips = (existsSync(`books/${id}/voices.json`) ? read('voices.json').clips : {})
   const words = [...new Set(b.lines.flatMap((l) => l.words).map((w) => w.w))]
   it('every line has a translation', () => { for (const l of b.lines) expect(l.en, String(l.i)).toBeTruthy() })
-  it('every word opens', () => expect(words.filter((w) => !opens(lex.words[keyOf(w)]))).toEqual([]))
+  // a syllable such as हुम् has a meaning but nothing inside it
+  it('every word opens, or is a single syllable with a meaning', () => expect(words.filter((w) => !opens(lex.words[keyOf(w)]) && !(lex.words[keyOf(w)]?.g && w.length <= 4))).toEqual([]))
   it('every piece on every trail exists', () => {
     const bad = Object.values(lex.words).flatMap((e) => [...(e.cuts ?? []).flatMap((c) => c.slice(0, 2) as string[]), ...[...(e.forms ?? []), ...(e.roots ?? [])].flatMap((f) => f.p), ...(e.short?.[0] ?? [])]).filter((k) => !lex.words[k])
     expect([...new Set(bad)]).toEqual([])

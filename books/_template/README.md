@@ -40,4 +40,4 @@ To remove a book, delete its folder.
 | `about`, `art` | no | short description, picture tag |
 | `vedic` | no | `true` for accented texts: no computer chant, and the tambura starts off |
 
-In a verse, `lines` holds the words of each line and `en` one translation per line. A word is `{ "w": "नमोऽस्तु", "g": "let there be salutation" }`; `g`, its meaning in this verse, is optional. `n` is the verse number. A verse in a different metre from the rest of the book has its own `metre`.
+In a verse, `lines` holds the words of each line and `en` one translation per line. A word is `{ "w": "नमोऽस्तु", "g": "let there be salutation" }`; `g`, its meaning in this verse, is optional. `n` is the verse number. A verse in a different metre from the rest of the book has its own `metre`: one name, or a list with one per line, where `null` means the book's own. Use `gadya` for prose, such as a nyasa or "भीष्म उवाच".
