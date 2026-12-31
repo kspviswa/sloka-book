@@ -3,6 +3,7 @@ import { exportBook, findArt, hiddenIds, importBook, library, parseText, removeB
 import type { Book, Lang } from './types'
 import { Reader } from './Reader'
 import { Dialog } from './Dialog'
+import { Emblem, silk } from './Emblem'
 
 const route = () => { const [id = '', mode = ''] = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent); return { id, workbench: mode === 'workbench' } }
 
@@ -32,27 +33,27 @@ function Shelf({ books, reload }: { books: Book[]; reload: () => void }) {
   }
   return (
     <main className="shelf">
-      <header><h1>Sloka Book</h1><button className="leafbtn" onClick={() => setAdding(true)}>Add a book</button></header>
+      <header><h1>Sloka Book</h1><p>Recite along, line by line. Open any word to its root.</p></header>
       {books.length === 0 && <p className="empty">Your shelf is empty. Add a book, or bring back the ones that came with the app.</p>}
-      <ul>
+      <ul className="books">
         {books.map((b) => {
-          const img = findArt(b.id, b.art)
+          const img = findArt(b.id, b.art), f = b.lang === 'ta' ? 'taml' : 'deva'
           return (
-            <li key={b.id} className="bundle">
-              <a href={`#/${encodeURIComponent(b.id)}`}>
-                {img && <img src={img} alt="" />}
-                <span className={`t ${b.lang === 'ta' ? 'taml' : 'deva'}`} lang={b.lang}>{b.title}</span>
+            <li key={b.id}>
+              <a className={`cover ${silk(b.id)}`} href={`#/${encodeURIComponent(b.id)}`}>
+                {img ? <img src={img} alt="" /> : <Emblem petals={b.verses.length} />}
+                <span className={`t ${f}`} lang={b.lang}>{b.title}</span>
                 {b.name !== b.title && <span className="n">{b.name}</span>}
-                <span className={`incipit ${b.lang === 'ta' ? 'taml' : 'deva'}`} lang={b.lang}>{b.lines[0]?.words.map((w) => w.w).join(' ')} …</span>
-                <span className="d">{b.verses.length} {b.verses.length === 1 ? 'verse' : 'verses'}{b.lines.some((l) => l.audio) ? ', chanted' : ', silent scroll'}</span>
               </a>
-              <div className="row">
+              <div className="under">
+                <span>{b.verses.length} {b.verses.length === 1 ? 'verse' : 'verses'}{b.lines.some((l) => l.audio) ? ', with chant' : ''}</span>
                 {b.custom && <button onClick={() => save(b)}>Save a copy</button>}
                 <button onClick={() => setRemoving(b)} aria-label={`Remove ${b.name}`}>Remove</button>
               </div>
             </li>
           )
         })}
+        <li><button className="cover add" onClick={() => setAdding(true)}><svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" /></svg>Add a book</button></li>
       </ul>
       {hidden > 0 && <button className="plain" onClick={() => { restoreBuiltIn(); reload() }}>Bring back removed books ({hidden})</button>}
       {adding && <AddBook onClose={() => setAdding(false)} onAdded={() => { setAdding(false); reload() }} />}
@@ -60,7 +61,7 @@ function Shelf({ books, reload }: { books: Book[]; reload: () => void }) {
         <Dialog title={`Remove ${removing.name}?`} onClose={() => setRemoving(undefined)}>
           <p>{removing.custom ? 'This book is stored only in this browser. Removing it deletes it for good, so save a copy first if you want to keep it.' : 'You can bring it back later from the bottom of the shelf.'}</p>
           <div className="actions">
-            <button className="leafbtn" onClick={() => { removeBook(removing); setRemoving(undefined); reload() }}>Remove</button>
+            <button className="gold-btn" onClick={() => { removeBook(removing); setRemoving(undefined); reload() }}>Remove</button>
             <button className="plain" onClick={() => setRemoving(undefined)}>Keep it</button>
           </div>
         </Dialog>
@@ -93,7 +94,7 @@ function AddBook({ onClose, onAdded }: { onClose: () => void; onAdded: () => voi
         <p className="hint">Start a new line for each line you recite. Leave a blank line, or use ॥, between verses. Books you add scroll silently for now.</p>
         {err && <p className="err" role="alert">{err}</p>}
         <div className="actions">
-          <button className="leafbtn" type="submit">Add book</button>
+          <button className="gold-btn" type="submit">Add book</button>
           <button className="plain" type="button" onClick={() => file.current?.click()}>Open a saved copy</button>
         </div>
         <input ref={file} type="file" accept=".json,application/json" hidden onChange={async (e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) { const s = await f.text(); attempt(() => saveBook(importBook(s))) } }} />

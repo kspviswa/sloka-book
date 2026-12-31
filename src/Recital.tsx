@@ -1,6 +1,8 @@
 import { memo, useEffect, useMemo, useRef, useState } from 'react'
 import { Dialog } from './Dialog'
-import { hasArt, ink, Speed, Transport, useKeys, VerseArt, type ModeProps } from './Reader'
+import { Emblem } from './Emblem'
+import { hasArt, ink, Progress, Speed, Transport, useKeys, VerseArt, type ModeProps } from './Reader'
+import { useSaved } from './settings'
 import { TamburaControl } from './TamburaControl'
 import { show } from './translit'
 import type { Book, Line, Script } from './types'
@@ -8,10 +10,12 @@ import type { Book, Line, Script } from './types'
 /** The whole text on one long scroll, moving in time with the chant. */
 export function Recital({ book, player, v, scripts, busy, openVerses, openAbout }: ModeProps) {
   const { rate, control } = Speed()
+  const [voice, setVoice] = useSaved('voice', true)
+  const chanted = book.lines.some((l) => l.audio)
   const [pace, setPace] = useState(false)
   const box = useRef<HTMLDivElement>(null)
   const heldUntil = useRef(0)
-  useEffect(() => { player.setRange(); player.setOptions({ rate, repeat: 1, turn: false }) }, [player, rate])
+  useEffect(() => { player.setRange(); player.setOptions({ rate, repeat: 1, turn: false, voice }) }, [player, rate, voice])
   useEffect(() => {
     if (!v.playing) return
     let lock: WakeLockSentinel | undefined, gone = false
@@ -19,20 +23,22 @@ export function Recital({ book, player, v, scripts, busy, openVerses, openAbout 
     return () => { gone = true; void lock?.release() }
   }, [v.playing])
 
-  // Glide so the current line rests in the upper part of the page, with the coming lines below it.
+  // Hold the current line still in the lit part of the page, then glide to the next as this one ends.
   useEffect(() => {
     const el = box.current!, still = matchMedia('(prefers-reduced-motion: reduce)').matches
     let raf = 0, pos = el.scrollTop, first = true
     const place = (i: number) => {
       const row = el.querySelector<HTMLElement>(`[data-line="${i}"]`)
-      return row ? row.getBoundingClientRect().top - el.getBoundingClientRect().top + el.scrollTop : 0
+      return row ? row.offsetTop + row.offsetHeight / 2 : 0
     }
     const frame = () => {
       raf = requestAnimationFrame(frame)
       if (performance.now() < heldUntil.current) { pos = el.scrollTop; return }
       const { line, t, pace } = player.view, l = player.lines[line], a = place(line)
       const b = line + 1 < player.lines.length ? place(line + 1) : a
-      const goal = a + (still || pace ? 0 : (b - a) * Math.min(1, t / l.dur)) - el.clientHeight * 0.24
+      const left = l.dur - t, k = still || pace ? 0 : Math.max(0, 1 - left / 0.5)
+      // The title page stays up until the recital begins.
+      const goal = line === 0 && t === 0 && !player.view.playing ? 0 : a + (b - a) * k * k * 0.5 - el.clientHeight * 0.4
       const target = Math.max(0, Math.min(el.scrollHeight - el.clientHeight, goal))
       pos = first || still ? target : pos + (target - pos) * 0.07
       first = false
@@ -58,10 +64,15 @@ export function Recital({ book, player, v, scripts, busy, openVerses, openAbout 
       <div className={`stage ${pictures ? '' : 'solo'}`}>
         {pictures && <div className="easel"><VerseArt book={book} verse={verse} /></div>}
         <div className="scroll" ref={box} tabIndex={0} aria-label="Text">
+          <div className="titlepage">
+            <Emblem petals={book.verses.length} />
+            <p className={`t ${book.lang === 'ta' ? 'taml' : 'deva'}`} lang={book.lang}>{book.title}</p>
+            {book.name !== book.title && <p className="n">{book.name}</p>}
+          </div>
           {book.verses.map((x) => (
             <section key={x.i} className={`verse ${x.i === verse.i ? 'here' : ''}`}>
               {(x.i === 0 || book.verses[x.i - 1].section !== x.section) && x.section && <h2>{x.section}</h2>}
-              <div className="leaf">
+              <div className="lines-of">
                 <span className="num">{x.n ?? x.i + 1}</span>
                 {player.lines.slice(x.first, book.verses[x.i + 1]?.first).map((l) => (
                   <Row key={l.i} line={l} book={book} scripts={scripts} seek={seek}
@@ -73,6 +84,7 @@ export function Recital({ book, player, v, scripts, busy, openVerses, openAbout 
         </div>
       </div>
       <footer>
+        <Progress at={(v.line + Math.min(1, v.t / player.lines[v.line].dur)) / player.lines.length} label={`Verse ${verse.n ?? verse.i + 1} of ${book.verses.length}`} />
         {v.error && <p className="err" role="alert">{v.error}</p>}
         {v.pace ? (
           <div className="transport">
@@ -82,12 +94,15 @@ export function Recital({ book, player, v, scripts, busy, openVerses, openAbout 
         ) : (
           <>
             <div className="bar">
-              <div className="tools left"><TamburaControl book={book} /></div>
+              <div className="tools left">
+                {chanted && <button role="switch" aria-checked={voice} onClick={() => setVoice(!voice)}><span className="track" aria-hidden="true" />Chant</button>}
+                <TamburaControl book={book} />
+              </div>
               <Transport playing={v.playing} toggle={player.toggle} back={back} next={next} unit="line" />
               <div className="tools right">
                 {control}
                 {player.silent && <button onClick={() => { player.pause(); setPace(true) }}>Set my pace</button>}
-                <button onClick={openVerses}>Verse {verse.n ?? verse.i + 1} of {book.verses.length}</button>
+                <button onClick={openVerses}>Verses</button>
                 <button onClick={openAbout}>About</button>
               </div>
             </div>
@@ -98,7 +113,7 @@ export function Recital({ book, player, v, scripts, busy, openVerses, openAbout 
         <Dialog title="Set my pace" onClose={() => setPace(false)}>
           <p>Recite the whole text once, tapping at the end of each line. The text will then scroll at your speed.</p>
           <div className="actions">
-            <button className="leafbtn" onClick={() => { setPace(false); player.startPace() }}>Start reciting</button>
+            <button className="gold-btn" onClick={() => { setPace(false); player.startPace() }}>Start reciting</button>
             {player.hasPace && <button className="plain" onClick={() => { player.clearPace(); setPace(false) }}>Use the standard pace</button>}
           </div>
         </Dialog>
@@ -111,7 +126,7 @@ export function Recital({ book, player, v, scripts, busy, openVerses, openAbout 
 const Row = memo(function Row({ line, book, scripts, t, now, seek }: { line: Line; book: Book; scripts: Script[]; t: number; now: boolean; seek: (i: number) => void }) {
   const text = useMemo(() => scripts.map((s) => line.words.map((w) => show(w.w, book.lang, s))), [line, book, scripts.join()])
   return (
-    <button className={`row ${now ? 'now' : ''}`} data-line={line.i} aria-current={now || undefined} onClick={() => seek(line.i)}>
+    <button className={`row ${now ? 'now' : t === Infinity ? 'past' : ''}`} data-line={line.i} aria-current={now || undefined} onClick={() => seek(line.i)}>
       {scripts.map((s, si) => (
         <span key={s} className={`${s} ${si ? 'sub' : ''}`} lang={s === 'deva' ? 'sa' : s === 'taml' ? 'ta' : `${book.lang}-Latn`}>
           {text[si].map((w, i) => <span key={i} {...ink(line.times[i], t)}>{w}{' '}</span>)}

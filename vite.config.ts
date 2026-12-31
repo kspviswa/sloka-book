@@ -10,14 +10,14 @@ export default defineConfig({
     registerType: 'autoUpdate',
     manifest: {
       name: 'Sloka Book', short_name: 'Sloka Book', display: 'standalone', start_url: './', scope: './',
-      background_color: '#12463e', theme_color: '#12463e',
+      background_color: '#2b0e17', theme_color: '#2b0e17',
       icons: [{ src: 'icon.svg', sizes: 'any', type: 'image/svg+xml' }],
     },
     workbox: {
       globPatterns: ['**/*.{js,css,html,svg,woff2}'],
       // Audio and pictures are kept the first time they are used.
       runtimeCaching: [{
-        urlPattern: /\.(m4a|jpe?g|png|webp|avif)$/, handler: 'CacheFirst',
+        urlPattern: /\.(m4a|json|jpe?g|png|webp|avif)$/, handler: 'CacheFirst',
         options: { cacheName: 'media', cacheableResponse: { statuses: [200] }, expiration: { maxEntries: 3000 } },
       }],
     },

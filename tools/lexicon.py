@@ -1,165 +1,365 @@
-"""Build the word dictionary behind the Workbench.
+"""Break every word of a Sanskrit book down, by rule, to its roots.
 
-    .models/venv/bin/python tools/lexicon.py
+    .models/venv/bin/python tools/lexicon.py <book id>      (or no id: every Sanskrit book)
 
-Vidyut (MIT) is an implementation of Pāṇini's grammar. A form often has dozens of possible readings,
-so lexicon/readings.sa.json says which one the verse intends. Each step is then derived from scratch
-with Vidyut; a step counts as confirmed only if the rules produce exactly that form. Meanings are
-checked against the Digital Corpus of Sanskrit dictionary (Oliver Hellwig, CC BY 4.0).
+Works on any Sanskrit text and knows nothing about particular ones. It does not decide what the poet meant:
+it lists every reading the rules allow and leaves the choice to the reader.
 
-Writes lexicon/sa.json. Per entry: g meaning, p pieces, r how they join,
-s Pāṇini's rules as [number, sūtra, form so far]. No s on a split means it is a traditional note.
+  cuts   Sandhi rules run backwards. A cut is kept if every piece is a word the grammar can form and the
+         dictionary knows. Order is by general preference only (fuller, commoner kinds of word first).
+  forms  Which stem, in which case or tense, gives this form (Vidyut's word database).
+  roots  Which root and ending give this stem, with Panini's rules step by step (Vidyut).
+Meanings: Digital Corpus of Sanskrit dictionary (Oliver Hellwig, CC BY 4.0) for words, Vidyut for roots.
+
+Writes books/<id>/words.json. Keys: "word", "=stem", "√root", "-ending", "prefix-".
 """
-import csv, json, os, re
+import csv, glob, json, os, re, sys
+from collections import defaultdict
+from functools import lru_cache
+from vidyut.kosha import Kosha
 from vidyut.lipi import transliterate, Scheme
-from vidyut.prakriya import (Data, Dhatu, Krt, Lakara, Linga, Pada, Pratipadika, Prayoga, Purusha, Sanadi,
-                             Taddhita, Vacana, Vibhakti, Vyakarana)
+from vidyut.prakriya import Dhatu, Vyakarana
 
+sys.setrecursionlimit(10000)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-M = os.path.join(ROOT, ".models")
+DATA = f"{ROOT}/.models/vidyut-data"
 slp = lambda s: transliterate(s, Scheme.Devanagari, Scheme.Slp1)
-name = lambda x: repr(x).split(".")[-1]
 deva = lambda s: transliterate(s, Scheme.Slp1, Scheme.Devanagari)
-iast = lambda s: transliterate(s, Scheme.Devanagari, Scheme.Iast)
-V = Vyakarana()
-sutras = {r["code"]: r["text"] for r in csv.DictReader(open(f"{M}/vidyut-data/prakriya/sutrapatha.tsv"), delimiter="\t")}
-roots = {}
-for e in Data(f"{M}/vidyut-data/prakriya").load_dhatu_entries():
-    for p in V.derive(e.dhatu):
-        roots.setdefault(p.text, []).append(e.dhatu)
-        if name(e.dhatu.gana) == "Curadi" and p.text.endswith("i"): roots.setdefault(p.text[:-1], []).append(e.dhatu)
-    roots.setdefault(getattr(e, "clean_text", ""), []).append(e.dhatu)
+name = lambda x: repr(x).split(".")[-1]
+kosha, grammar = Kosha(f"{DATA}/kosha"), Vyakarana()
+VOWELS = set("aAiIuUfFxXeEoO")
 
-PREFIX = {"आ": "AN", "प्र": "pra", "सम्": "sam", "अव": "ava", "अनु": "anu", "वि": "vi", "नि": "ni", "उद्": "ud"}
-# which of Pāṇini's endings to try first for each plain ending
-KRT = {"-त": ["kta"], "-इत": ["kta"], "-न": ["kta"], "-ति": ["ktin", "ktic"], "-इन्": ["Rini~"], "-अन": ["lyu~w", "lyu~"],
-       "-अ": ["ac", "ka", "GaY", "ap", "wa", "qa", "a", "aR", "Ga"], "-वर": ["varac"], "-त्र": ["zwran"], "-मन्": ["mani~n"], "-इ": ["ki"], "": ["kvi~p"]}
-TAD = {"-मत्": ["matu~p"], "-य": ["yat", "ya", "zyaY", "Rya", "yak"], "-अ": ["aR", "aY"], "-दा": ["dA"], "-क": ["kan", "ka"], "-त्य": ["tyap"], "-र": ["ra"], "-म": ["ma"]}
-krt = {str(k): k for k in Krt.choices()}
-tad = {str(k): k for k in Taddhita.choices()}
-CASE = {"Prathama": "subject form", "Sambodhana": "form for calling out to someone", "Dvitiya": "object form", "Trtiya": "“by” or “with” form",
-        "Caturthi": "“to” or “for” form", "Panchami": "“from” form", "Sasthi": "“of” form", "Saptami": "“in” or “at” form"}
-GENDER = {"Pum": "masculine", "Stri": "feminine", "Napumsaka": "neuter"}
+sutra = {r["code"]: r["text"] for r in csv.DictReader(open(f"{DATA}/prakriya/sutrapatha.tsv"), delimiter="\t")}
+sandhi = defaultdict(set)
+for r in csv.DictReader(open(f"{DATA}/sandhi/rules.csv")):
+    sandhi[r["result"].replace(" ", "")].add((r["first"], r["second"]))
+LONGEST = max(map(len, sandhi))
+# dictionary notes about letters and grammar, or left in German, are not meanings
+NOT_MEANING = re.compile(r"(?i)^(the |a )?(sound|letter|letters|root|verb|ending|suffix|affix|word|pronoun|particle|nasal|substitute|reduplication|labial|dental)\b|^=|^ifc|^N\. of"
+                         r"|affix|infix|suffix|endung|charakter|taddh|uṇādi|\bbīja\b|substitut|\bthe (sound|letter|root|ending|suffix|affix|word)\b"
+                         r"|\b(jdn|jemanden|jemand|etwas|ein|eine|einer|eines|der|das|und|von|mit|für|zu|zum|werden|wesen|bezeichnung|kurzes|mehrerer|dann|nun|darauf|bien)\b|[\uff00-\uffff]|[äöüß]")
 
 
-def steps(prakriya):
-    out, last = [], None
-    for s in prakriya.history:
-        bits = ["".join(c for c in getattr(x, "text", x) if c not in "~^\\") for x in s.result]
-        now = "".join(bits)
-        if now != last and s.code in sutras:
-            out.append([s.code, deva(sutras[s.code]), " + ".join(deva(b) for b in bits if b)])
-        last = now
+NAME = re.compile(r"(?i)(the )?name\b")
+
+
+def tidy(m):
+    out = []
+    for x in m.split(";"):
+        x = re.sub(r"\s*\([^)]*\)?", "", re.sub(r"\[[^\]]*\]?", "", x)).strip(" .")
+        if 1 < len(x) < 60 and not NOT_MEANING.search(x) and x not in out: out.append(x)
     return out
 
 
-def tryall(args, want):
-    for a in args:
-        try:
-            for p in V.derive(a):
-                if p.text == want or p.text.replace("M", "m") == want.replace("M", "m"):
-                    return a, p
-        except (TypeError, ValueError):
-            continue
-    return None, None
+senses, verbs = defaultdict(list), defaultdict(list)          # nouns and the rest; roots
+for r in csv.DictReader(open(f"{ROOT}/.models/sources/dcs-dictionary.csv"), delimiter="\t"):
+    if r["word"] and r["meanings"]:
+        m = tidy(r["meanings"]); m = [x for x in m if not NAME.match(x)] or m[:3]          # a name counts only if nothing else is meant
+        if m := [x for x in m if (r["grammar"] or "")[:1].isdigit() or not x.startswith("to ")]: (verbs if (r["grammar"] or "")[:1].isdigit() else senses)[transliterate(r["word"], Scheme.Iast, Scheme.Slp1)].append(m)
+senses, verbs = dict(senses), dict(verbs)
+
+# ---- closed sets from the grammar itself ----
+PRONOUN = {"yuzmad", "asmad", "tad", "etad", "yad", "kim", "idam", "adas", "sarva", "viSva", "Bavat"}      # 1.1.27
+SHORT = {"te": ("yuzmad", ["tuByam", "tava"], "8.1.22"), "me": ("asmad", ["mahyam", "mama"], "8.1.22"),   # 8.1.20-23
+         "tvA": ("yuzmad", ["tvAm"], "8.1.23"), "mA": ("asmad", ["mAm"], "8.1.23"),
+         "vAm": ("yuzmad", ["yuvAm", "yuvAByAm", "yuvayoH"], "8.1.20"), "nO": ("asmad", ["AvAm", "AvAByAm", "AvayoH"], "8.1.20"),
+         "vas": ("yuzmad", ["yuzmAn", "yuzmaByam", "yuzmAkam"], "8.1.21"), "nas": ("asmad", ["asmAn", "asmaByam", "asmAkam"], "8.1.21")}
+YOU = {"yuzmad": "you", "asmad": "I, we", "tad": "that; he, she, it", "etad": "this", "yad": "who, which", "kim": "who? what?", "idam": "this", "adas": "that one there", "Bavat": "you (respectful)"}
+PREFIX = {"pra": "forth, fully", "parA": "away, back", "apa": "away, off", "sam": "together, fully", "anu": "after, along", "ava": "down, off",
+          "nis": "out, without", "nir": "out, without", "dus": "bad, difficult", "dur": "bad, difficult", "vi": "apart, specially", "AN": "towards, onto",
+          "ni": "down, into", "aDi": "over, upon", "api": "also, onto", "ati": "beyond, over", "su": "good, well", "ud": "up, out", "aBi": "towards",
+          "prati": "back, towards", "pari": "around, fully", "upa": "near, towards"}                              # 1.4.58
+KRT = {"kta": "done, completed", "ktavatu": "having done", "ktin": "the act or result", "ktic": "the act or result", "lyuw": "the act, means or place of doing",
+       "lyu": "one who does", "Rini": "one who does by nature", "tfc": "one who does", "tfn": "one who does", "Rvul": "one who does", "ac": "one who does, or the act",
+       "ap": "the act", "GaY": "the act or result", "ka": "one who does", "wa": "one who does", "aR": "one who does", "Ga": "the act, or its place", "kvip": "one who does",
+       "zwran": "the means of doing", "Satf": "doing", "SAnac": "doing", "ktvA": "after doing", "lyap": "after doing", "tumun": "in order to do", "tavya": "to be done",
+       "tavyat": "to be done", "anIyar": "to be done", "yat": "to be done", "Ryat": "to be done", "kyap": "to be done", "varac": "one who does by nature", "u": "wanting to do", "ki": "the act or place"}
+REGULAR = {"kta", "ktavatu", "Satf", "SAnac", "ktvA", "tumun", "tavya", "tavyat", "anIyar", "lyuw", "Rvul", "tfc"}   # formed from any root
+CASE = {"Prathama": "subject", "Sambodhana": "calling out to", "Dvitiya": "object", "Trtiya": "by, with", "Caturthi": "to, for",
+        "Panchami": "from", "Sasthi": "of", "Saptami": "in, at"}
+GENDER = {"Pum": "masculine", "Stri": "feminine", "Napumsaka": "neuter"}
+NUMBER = {"Eka": "one", "Dvi": "two", "Bahu": "many"}
+TENSE = {"Lat": "does", "Lit": "did (long ago)", "Lut": "will do", "Lrt": "will do", "Let": "may do", "Lot": "let it be done", "Lan": "did",
+         "VidhiLin": "should or may do", "AshirLin": "may it be so", "Lun": "did", "Lrn": "would have done"}
+PERSON = {"Prathama": "he, she or it", "Madhyama": "you", "Uttama": "I or we"}
+SOUND = [(lambda a, b, r: a in "aA" and b in "aA" or a in "iI" and b in "iI" or a in "uU" and b in "uU" or a in "fF" and b in "fF", "6.1.101"),
+         (lambda a, b, r: a in "aA" and b in "eEoO", "6.1.88"), (lambda a, b, r: a in "aA" and b in "iIuUfF", "6.1.87"),
+         (lambda a, b, r: a in "iIuUfF" and b in VOWELS, "6.1.77"), (lambda a, b, r: a in "eo" and b == "a" and "'" in r, "6.1.109"),
+         (lambda a, b, r: a in "eEoO" and b in VOWELS, "6.1.78")]
+
+final = lambda w: w[:-1] + {"M": "m", "H": "s"}.get(w[-1], w[-1])
+plain = lambda s: re.sub(r"[\\^~]", "", s)
+shown = lambda w: w[:-1] + {"s": "H", "M": "m"}.get(w[-1], w[-1])                # how a finished word is written
 
 
-def stem_of(text, fem=False):
-    return Pratipadika.nyap(text) if fem else Pratipadika.basic(text)
+@lru_cache(None)
+def entries(w):
+    return tuple(kosha.get(final(w)) or (kosha.get(w[:-1] + "r") if w[-1] == "H" else []))
 
 
-def finals(want):
-    """The same word before a pause: Vidyut writes final visarga and voicing its own way."""
-    return {want, want[:-1] + "H" if want.endswith("s") else want, want[:-1] + "m" if want.endswith("M") else want, want[:-1] + "H" if want.endswith("r") else want}
+stems = {}
+def stem_of(p):
+    """The stem of a noun entry. For words made from a root the database names only the root, so derive it."""
+    if not hasattr(p, "krt"): return p.lemma
+    k = repr(p)
+    if k not in stems:
+        try: stems[k] = grammar.derive(p)[0].text
+        except Exception: stems[k] = p.lemma
+    return stems[k]
 
 
-def derive(form, e):
-    """Return (steps, sentence) if Pāṇini's rules give this form from these pieces."""
-    want, ps = slp(form), e.get("p", [])
-    rt = [p[1:] for p in ps if p.startswith("√")]
-    pre = [PREFIX.get(p[:-1]) for p in ps if p.endswith("-") and not p.startswith("-")]
-    end = [p for p in ps if p.startswith("-")]
-    plain = [p for p in ps if p[0] not in "√-" and not p.endswith("-")]
-    if None in pre: return None
-    if rt and form not in VERBS:                                        # root + ending
-        ds = [d.with_prefixes(pre) if pre else d for d in roots.get(slp(rt[0]), [])]
-        ds += [d.with_sanadi([Sanadi.Ric]) for d in ds]
-        order = KRT.get(end[0] if end else "", [])
-        _, p = tryall((Pratipadika.krdanta(d, krt[k]) for k in order for d in ds if k in krt), want)
-        return p and (steps(p), None)
-    if form in VERBS:                                                   # verbs
-        r, l, up = VERBS[form]
-        ds = [d.with_prefixes(up) if up else d for d in roots.get(slp(r), [])]
-        _, p = tryall((Pada.Tinanta(d, Prayoga.Kartari, l, Purusha.Prathama, Vacana.Eka) for d in ds), want)
-        return p and (steps(p), None)
-    if len(plain) == 1 and not end and not pre:                         # case form
-        base = slp(plain[0])
-        case = [Vibhakti.Sambodhana] if "call out" in e.get("r", "") else [Vibhakti.Saptami] if "place" in e.get("r", "") or "time when" in e.get("r", "") \
-            else [Vibhakti.Dvitiya, Vibhakti.Prathama] if "acted on" in e.get("r", "") else [Vibhakti.Prathama]
-        ends = [Linga.Stri] if base[-1] in "AI" else [Linga.Stri, Linga.Pum, Linga.Napumsaka] if case[0] == Vibhakti.Sambodhana else [Linga.Pum, Linga.Napumsaka, Linga.Stri]
-        for w in finals(want):
-            a, p = tryall((Pada.Subanta(stem_of(base, f), g, c, Vacana.Eka) for c in case for g in ends for f in ((True, False) if base[-1] in "AI" else (False,))), w)
-            if p: return steps(p), (name(a.linga), name(a.vibhakti))
-        return None
-    if len(plain) == 1 and len(end) == 1 and end[0] in ("-आ", "-ई"):    # feminine stem
-        _, p = tryall([Pada.Subanta(stem_of(slp(plain[0])), Linga.Stri, Vibhakti.Prathama, Vacana.Eka)], want)
-        return p and (steps(p), None)
-    if len(end) == 1 and end[0] in TAD and (len(plain) == 1 or pre):    # noun + ending
-        base = slp(plain[0]) if plain else slp([x for x in ps if x.endswith("-") and x[0] != "-"][0][:-1])
-        _, p = tryall((Pratipadika.taddhitanta(stem_of(base), tad[t]) for t in TAD[end[0]] if t in tad), want)
-        return p and (steps(p), None)
-    if len(plain) == 1 and pre and not end:                             # prefix + an already derived word
-        inner = R.get(plain[0], {})
-        if any(x.startswith("√") for x in inner.get("p", [])):
-            keep = [x for x in ps if x.endswith("-")]
-            return derive(form, {**inner, "p": keep + inner["p"]})
-    return None
+def krt_of(p): return plain(str(p.krt)) if hasattr(p, "krt") else None
 
 
-VERBS = {"अस्तु": ("अस्", Lakara.Lot, []), "भवेत्": ("भू", Lakara.VidhiLin, []), "पठेत्": ("पठ्", Lakara.VidhiLin, []),
-         "आप्नोति": ("आप्", Lakara.Lat, []), "प्राप्नोति": ("आप्", Lakara.Lat, ["pra"]), "अवाप्नोति": ("आप्", Lakara.Lat, ["ava"])}
-R = json.load(open(f"{ROOT}/lexicon/readings.sa.json"))
+def head(l):
+    """The spelling the dictionary lists: feminine stems in long a or i are often listed only under the masculine."""
+    if l in senses: return l
+    m = l[:-1] + "a" if l[-1:] in ("A", "I") else l[:-2] + "in" if l.endswith("inI") else l
+    return m if m in senses else l
 
 
-def dictionary():
-    d = {}
-    for r in csv.DictReader(open(f"{M}/sources/dcs-dictionary.csv"), delimiter="\t"):
-        if r["word"] and r["meanings"] and not (r["preverbs"] or "").strip():
-            d.setdefault(r["word"], []).append((r["grammar"] or "", r["meanings"]))
-    return d
+def usable(e):
+    """A reading the dictionary can explain, or one formed the same way from any root."""
+    if hasattr(e, "dhatu_entry"): return True
+    p = e.pratipadika_entry
+    return head(stem_of(p)) in senses or krt_of(p) in REGULAR or p.lemma in PRONOUN
 
 
-def meaning(k, g, dcs):
-    """Only the senses that agree with the meaning intended here: one spelling often covers unrelated words."""
-    if k.startswith("-") or k.endswith("-"): return None
-    root = k.startswith("√")
-    stem = lambda t: {w[:5] for w in re.findall(r"[a-zāīūṛṃśṣṇṭḍñṅ]{3,}", t.lower())} - SMALL
-    want, found = stem(g), []
-    for grammar, m in dcs.get(iast(k.strip("√")), []):
-        if root != grammar[:1].isdigit(): continue
-        for x in m.split(";"):
-            x = re.sub(r"\s*\([^)]*\)?", "", x).strip(" .")
-            if x and x.isascii() and len(x) < 60 and want & stem(x) and x not in found: found.append(x)
-    return "; ".join(found) or None
+@lru_cache(None)
+def cost(w, last):
+    """General preference for w as one piece, or None if it is not a word. No text-specific knowledge."""
+    if not any(c in VOWELS for c in w): return None
+    small = 4.0 if len(w) == 1 else 2.0 if len(w) <= 2 else .8 if len(w) == 3 else 0
+    best = 99
+    if final(w) in SHORT: best = 1.2
+    for e in entries(w):
+        if not usable(e): continue
+        if hasattr(e, "dhatu_entry"): c = 1.6 + small + (0 if name(e.vacana) == "Eka" else .5)
+        elif e.is_avyaya: c = (1.0 if len(w) > 1 else 5) if final(w) in senses or w in senses else 2 + small
+        else:
+            l = stem_of(e.pratipadika_entry)
+            c = (1.2 if l in PRONOUN else (1.3 if head(l) in senses else 2.6) + small) + {"Dvi": .7, "Bahu": .4}.get(name(e.vacana), 0)
+        best = min(best, c)
+    if stem(w):
+        c = (.8 if w in PRONOUN else 1.0) + (4.0 if len(w) == 1 else 1.5 if len(w) <= 2 else .3 if len(w) == 3 else 0)
+        if not last: best = min(best, c)
+        elif w in senses and best == 99 and w[-1] not in "aiufn": best = c + .6
+    if best == 99: return None
+    if w[0] == "a" and len(w) > 3 and (w[1:] in senses or w[2:] in senses or entries(w[1:])): best += .6       # "not-X" only if needed
+    return best
 
 
-SMALL = {"the", "one", "one'", "she", "who", "that", "with", "and", "for", "from", "make", "makes", "makin", "word", "you", "what", "has", "have", "havin", "being", "does", "goes"}
+def stem(w):
+    """The dictionary stem that w is at the front of a compound, if any."""
+    return "mahat" if w == "mahA" else w if w in senses else w + "n" if w + "n" in senses else None       # 6.3.46, 8.2.7
+
+
+def cuts_raw(s):
+    for i in range(1, len(s)):
+        yield s[:i], s[i:], "", ""
+        for n in range(1, LONGEST + 1):
+            for a, b in sandhi.get(s[i:i + n], ()): yield s[:i] + a, b + s[i + n:], (a, b), s[i:i + n]
+
+
+@lru_cache(None)
+def cuts(s, last=True):
+    """Every way to cut s in two so that both halves are words or can be cut into words: (cost, left, right, join)."""
+    best = {}
+    if s[-1] == "o" and last:
+        for c in cuts(s[:-1] + "as"): best[c[1], c[2]] = c
+    for a, b, j, r in cuts_raw(s):
+        if not b or len(b) >= len(s) or b[0] == "'": continue
+        ca = cost(a, False)
+        if ca is None: continue
+        cb = total(b, last)
+        if cb is None: continue
+        key, c = (final(a), final(b)), ca + cb + (0 if a + b == s else .35)                # the plainer join first
+        if key not in best or best[key][0] > c: best[key] = (c, a, b, (j, r))
+    return tuple(sorted(best.values(), key=lambda x: (x[0], x[1])))
+
+
+@lru_cache(None)
+def total(s, last=True):
+    own = cost(s, last) if last else cost(s, False)
+    c = cuts(s, last)
+    return min([x for x in (own, c[0][0] if c else None) if x is not None], default=None)
+
+
+def loose(s):
+    """For a long word with no complete reading: allow one irregular piece at the front, as short as the rest allows."""
+    best = []
+    for a, b, j, r in cuts_raw(s):
+        if len(a) < 4 or not b or len(b) >= len(s) or b[0] == "'" or not j: continue
+        cb = total(b)
+        if cb is not None and cb < 4.5: best.append((cb + .5 * len(a), a, b, (j, r)))
+    return sorted(best, key=lambda x: x[0])[:3]
+
+
+def join_note(j, a, b):
+    (pair, res) = j
+    if not pair or res == "".join(pair): return None
+    x, y = pair
+    n = next((n for f, n in SOUND if len(x) == 1 and len(y) >= 1 and f(x, y[0], res)), None)
+    return [deva(x), deva(y), deva(res), n] if n else [deva(x), deva(y), deva(res)]
+
+
+def meaning(w, verb=False):
+    """The senses listed under this spelling, fullest entry first. One spelling may cover unrelated words."""
+    hits = sorted((verbs if verb else senses).get(w, []), key=len, reverse=True)
+    return " / ".join("; ".join(h[:30]) for h in hits[:3]) or None
+
+
+used = {}
+def rules(entry, want):
+    """Panini's rules from the pieces to the finished form."""
+    try: ps = grammar.derive(entry)
+    except Exception: return None
+    p = next((p for p in ps if final(p.text) == final(want)), None)
+    if not p: return None
+    out, prev = [], None
+    for s in p.history:
+        bits = [plain(getattr(x, "text", x)) for x in s.result]
+        now = "".join(bits)
+        if now != prev and s.code in sutra:
+            used[s.code] = deva(sutra[s.code]); out.append([s.code, " + ".join(deva(b) for b in bits if b)])
+        prev = now
+    return out
+
+
+def root(entry):
+    d = entry.dhatu
+    try: t = grammar.derive(Dhatu.mula(d.aupadeshika, d.gana))[0].text
+    except Exception: t = entry.clean_text
+    return t[:-1] if name(d.gana) == "Curadi" and t.endswith("i") and len(t) > 2 else t
+
+
+class Book:
+    def __init__(self): self.out, self.queue = {}, []
+
+    def add(self, key):
+        if key not in self.out: self.out[key] = {}; self.queue.append(key)
+        return key
+
+    def root_pieces(self, d):
+        r = "√" + deva(root(d))
+        if r not in self.out:
+            self.out[r] = {"g": (d.artha_en or "").strip() or meaning(root(d), True)}
+        ps = []
+        for x in d.dhatu.prefixes:
+            k = deva("A" if x == "AN" else x) + "-"; self.out[k] = {"g": PREFIX.get(x, "prefix")}; ps.append(k)
+        return ps + [r]
+
+    def front(self, w):
+        """A stem that changes at the front of a compound, with the rule that changes it."""
+        k, code = "~" + deva(w), "6.3.46" if w == "mahA" else "8.2.7"
+        if k not in self.out:
+            used[code] = deva(sutra[code]); self.out[k] = {"short": [["=" + deva(stem(w))], code]}; self.add("=" + deva(stem(w)))
+        return k
+
+    def key(self, w, last):
+        if not last and stem(w) not in (None, w) and cost(w, False) == cost_stem(w): return self.front(w)
+        return self.add(("=" + deva(stem(w)) if not last and stem(w) and cost(w, False) == cost_stem(w) else deva(shown(w))))
+
+    def do_cuts(self, w, last):
+        out = []
+        for _, a, b, j in cuts(w, last):
+            left = self.key(a, False)
+            right = self.add(deva(shown(b)) if last else "=" + deva(b)) if last or b in senses else self.add("~" + deva(b))
+            out.append([left, right, join_note(j, a, b)])
+        return out
+
+    def word(self, w):
+        o = {}
+        forms = {}
+        f = final(w)
+        if f in SHORT:
+            base, fulls, code = SHORT[f]; used[code] = deva(sutra[code])
+            o["short"] = [[self.add(deva(shown(x))) for x in fulls], code]
+        for e in entries(w):
+            if not usable(e): continue
+            if hasattr(e, "dhatu_entry"):
+                label = f"{PERSON[name(e.purusha)]}, {NUMBER[name(e.vacana)]}: {TENSE.get(name(e.lakara), name(e.lakara))}"
+                ps = self.root_pieces(e.dhatu_entry)
+            elif e.is_avyaya or name(e.pratipadika_entry).startswith("x"):
+                l = stem_of(e.pratipadika_entry); label = "a word that never changes its form"; ps = [self.add("=" + deva(l))]
+            else:
+                l = stem_of(e.pratipadika_entry); label = (f"“{CASE[name(e.vibhakti)]}”, {NUMBER[name(e.vacana)]}", GENDER[name(e.linga)]); ps = [self.add("=" + deva(l))]
+            x = forms.setdefault(tuple(ps), {"p": ps, "as": {}, "e": e})
+            if isinstance(label, tuple):
+                g = x["as"].setdefault(label[0], []); g += [label[1]] if label[1] not in g else []
+            else: x["as"].setdefault(label, [])
+        def rank(x):
+            l = slp(x["p"][-1].strip("=√"))
+            return (x["p"][-1][0] == "=" and l not in senses and l not in PRONOUN, l not in PRONOUN and len(w) <= 3, len(x["p"]))
+        if (p := {"A": "AN"}.get(w, w)) in PREFIX: o["g"] = " / ".join(x for x in (PREFIX[p], meaning(w)) if x)
+        o["forms"] = [{"p": x["p"], "as": [k + (f" ({', '.join(v)})" if v else "") for k, v in x["as"].items()], "s": rules(x["e"], w)} for x in sorted(forms.values(), key=rank)]
+        o["cuts"] = self.do_cuts(w, True)
+        if not o["cuts"] and not o["forms"] and len(w) > 8:
+            o["cuts"] = [[self.add(deva(shown(a))), self.add(deva(shown(b))), join_note(j, a, b)] for _, a, b, j in loose(w)]
+        return o
+
+    def stem(self, w):
+        o, seen = {"g": YOU.get(w) or " / ".join(x for x in (PREFIX.get({"A": "AN"}.get(w, w)), meaning(head(w))) if x)}, {}
+        for probe in {w, w + "s", w + "m", w[:-1]}:                                        # some finished form of the stem
+            for e in entries(probe) if probe else ():
+                p = getattr(e, "pratipadika_entry", None)
+                if p is None or not hasattr(p, "krt") or stem_of(p) != w: continue
+                a = krt_of(p); ps = self.root_pieces(p.dhatu_entry) + ["-" + deva(a)]
+                self.out["-" + deva(a)] = {"g": KRT.get(a, "makes a word from the root")}
+                if tuple(ps) not in seen or not seen[tuple(ps)]["s"]: seen[tuple(ps)] = {"p": ps, "s": rules(p, w)}
+        o["roots"] = sorted((x for x in seen.values() if x["s"]), key=lambda x: (x["p"][-1][1:] not in map(deva, REGULAR), len(x["p"])))
+        r = o["roots"][0] if o["roots"] else None
+        if r and r["p"][-1][1:] in map(deva, REGULAR):
+            lit = f"{self.out[r['p'][-2]]['g'] or 'root meaning unknown'}: {self.out[r['p'][-1]]['g']}"
+            # "worshipped" is best read from its root; an agent or thing usually has a settled meaning of its own
+            both = [lit, o["g"]] if r["p"][-1][1:] in map(deva, ("kta", "ktavatu", "ktvA")) else [o["g"], lit]
+            o["g"] = " / ".join(x for x in both if x)
+        o["cuts"] = self.do_cuts(w, False)
+        return o
+
+    def run(self, words):
+        for w in words: self.add(deva(shown(slp(w))))
+        while self.queue:
+            k = self.queue.pop()
+            o = self.stem(slp(k[1:])) if k[0] in "=~" else self.word(slp(k))
+            self.out[k] = {a: b for a, b in o.items() if b}
+        memo = {}
+        for k in list(self.out): self.gloss(k, memo)
+        for k, g in memo.items():
+            if g and "g" not in self.out[k]: self.out[k]["g"] = g
+        return self.out
+
+    def gloss(self, k, memo, path=()):
+        """A word with no entry of its own is glossed from its first reading: its stem, or its two halves."""
+        if k in memo: return memo[k]
+        if k in path or k not in self.out: return None
+        e, path = self.out[k], path + (k,)
+        g = e.get("g")
+        if not g and e.get("short"): g = self.gloss(e["short"][0][0], memo, path)
+        if not g and e.get("forms"): g = self.gloss(e["forms"][0]["p"][-1], memo, path)
+        if not g and e.get("cuts"):
+            h = [self.gloss(x, memo, path) for x in e["cuts"][0][:2]]
+            g = " + ".join(re.split(r"; | / |, (?=to )|: ", x)[0] if x else "…" for x in h)
+        memo[k] = g
+        return g
+
+
+def cost_stem(w): return (.8 if w in PRONOUN else 1.0) + (4.0 if len(w) == 1 else 1.5 if len(w) <= 2 else .3 if len(w) == 3 else 0) + (.6 if w[0] == "a" and len(w) > 3 and (w[1:] in senses or w[2:] in senses or entries(w[1:])) else 0)
+
+
+def tokens(book):
+    return list(dict.fromkeys(re.sub(r"[।॥,.\d]", "", w["w"]) for s in book["sections"] for v in s["verses"] for l in v["lines"] for w in l if w.get("w")))
 
 
 if __name__ == "__main__":
-    dcs, out, yes, no, odd = dictionary(), {}, [], [], []
-    for k, e in R.items():
-        o = {x: e[x] for x in ("g", "p", "r") if x in e}
-        if k[0] != "-" and not k.endswith("-") and iast(k.strip("√")) in dcs and not meaning(k, e["g"], dcs): odd.append(k)
-        if "p" in e:
-            got = derive(k, e)
-            if got:
-                o["s"] = got[0]
-                if got[1]: o["r"] = f"The {CASE[got[1][1]]}, {GENDER[got[1][0]]} singular, of {e['p'][0]}." + (" " + e["r"].split(". ", 1)[1] if ". " in e.get("r", "") else "")
-                yes.append(k)
-            else: no.append(k)
-        out[k] = o
-    json.dump(out, open(f"{ROOT}/lexicon/sa.json", "w"), ensure_ascii=False, indent=1)
-    print(f"{len(yes)} of {len(yes)+len(no)} splits confirmed by Pāṇini's rules")
-    print("traditional notes:", " ".join(no))
-    print("meanings to check, no matching dictionary sense:", " ".join(odd))
+    ids = sys.argv[1:] or [os.path.basename(os.path.dirname(p)) for p in glob.glob(f"{ROOT}/books/*/book.json")]
+    for i in ids:
+        book = json.load(open(f"{ROOT}/books/{i}/book.json"))
+        if book["lang"] != "sa": continue
+        used.clear(); ws = tokens(book); B = Book(); out = B.run(ws)
+        none = [w for w in ws if not any(out[deva(shown(slp(w)))].get(x) for x in ("forms", "cuts", "short"))]
+        path = f"{ROOT}/books/{i}/words.json"
+        json.dump({"words": out, "sutras": used}, open(path, "w"), ensure_ascii=False, separators=(",", ":"))
+        n = sorted(len(out[deva(shown(slp(w)))].get("cuts", [])) for w in ws)
+        print(f"{i}: {len(ws)} words, {len(out)} pieces, {os.path.getsize(path)/1e6:.1f} MB; cuts per word: middle {n[len(n)//2]}, most {n[-1]}")
+        if none: print("  no reading by rule:", " ".join(none))

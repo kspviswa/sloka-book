@@ -6,12 +6,8 @@ export interface RawWord {
   ref?: string
   w?: string
   /** meaning */ g?: string
-  /** how it is joined */ k?: 'sandhi' | 'samasa'
-  /** parts: [text, meaning] */ p?: [string, string][]
-  /** intermediate joins between the first part and the full word */ b?: string[]
-  /** what happens at the join */ r?: string
 }
-export interface Word { w: string; g?: string; k?: 'sandhi' | 'samasa'; p?: [string, string][]; b?: string[]; r?: string }
+export interface Word { w: string; g?: string }
 
 /** `en` holds one translation per line. */
 export interface RawVerse { n?: string; art?: string; en?: string[]; lines: RawWord[][] }
@@ -25,7 +21,7 @@ export interface RawBook {
 export interface Timings {
   tonic?: number
   lines: { f: string; d: number; w: [number, number][] }[]
-  say?: { f: string; clips: Record<string, [number, number]> }
+  /** clip: file number, start, end */ say?: { f: string[]; clips: Record<string, [number, number, number]> }
 }
 
 export interface Line {
@@ -40,5 +36,6 @@ export interface Book {
   source?: string; voice?: string; art: string[]; custom: boolean; vedic: boolean
   lines: Line[]; verses: Verse[]
   tonic?: number
-  say?: { url: string; clips: Record<string, [number, number]> }
+  say?: { urls: string[]; clips: Record<string, [number, number, number]> }
+  /** where tools/lexicon.py’s breakdown of every word lives */ words?: string
 }

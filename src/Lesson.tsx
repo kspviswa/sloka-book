@@ -14,8 +14,7 @@ function shuffled(n: number): number[] {
 }
 
 /** Take a word apart, say each piece, put it back together. */
-export function Lesson({ book, word, scripts, onClose }: { book: Book; word: Word; scripts: Script[]; onClose: () => void }) {
-  const parts = word.p ?? []
+export function Lesson({ book, word, parts, scripts, onClose }: { book: Book; word: Word; parts: [string, string][]; scripts: Script[]; onClose: () => void }) {
   const [step, setStep] = useState<Step>('hear')
   const [lit, setLit] = useState(-1)
   const [err, setErr] = useState('')
@@ -24,7 +23,7 @@ export function Lesson({ book, word, scripts, onClose }: { book: Book; word: Wor
   const order = useMemo(() => shuffled(parts.length), [parts.length])
   const run = useRef(0)
   const voice = canSay(book, word.w)
-  const stages = parts.length ? [parts[0][0], ...(word.b ?? []), word.w] : [word.w]
+  const stages = parts.length ? [parts[0][0], word.w] : [word.w]
 
   useEffect(() => () => { run.current++; hush() }, [])
   const speak = async (items: [string, number][], gap = 0) => {
@@ -65,7 +64,7 @@ export function Lesson({ book, word, scripts, onClose }: { book: Book; word: Wor
           <button className="whole" onClick={() => void speak([[word.w, 0]])} disabled={!voice} aria-label={`Hear ${show(word.w, book.lang, 'iast')}`}><Text t={word.w} all /></button>
         )}
         {step === 'hear' && !parts.length && <p>{word.g ? 'This word stands on its own, with nothing to split.' : 'There are no notes for this word yet.'}</p>}
-        {step === 'done' && <p role="status">You put it back together. {word.r}</p>}
+        {step === 'done' && <p role="status">You put it back together.</p>}
 
         {step === 'split' && (
           <ul className="parts">{parts.map(([t, g], i) => (
@@ -76,7 +75,6 @@ export function Lesson({ book, word, scripts, onClose }: { book: Book; word: Wor
           <ol className="stages">{stages.map((t, i) => (
             <li key={i}><button className={lit === i ? 'lit' : ''} onClick={() => void speak([[t, i]])} disabled={!voice}><Text t={t} /></button></li>
           ))}</ol>
-          {word.r && <p className="rule">{word.k === 'samasa' ? 'Samasa' : 'Sandhi'}: {word.r}</p>}
         </>}
         {step === 'order' && <>
           <p>Tap the pieces in order to rebuild “{word.g}”.</p>
@@ -92,10 +90,10 @@ export function Lesson({ book, word, scripts, onClose }: { book: Book; word: Wor
         {!voice && <p className="hint">This word has no audio.</p>}
         <div className="actions">
           {step === 'hear' && voice && <button className="plain" onClick={() => void speak([[word.w, 0]])}>Hear it</button>}
-          {step === 'hear' && parts.length > 0 && <button className="leafbtn" onClick={() => go('split')}>Break it apart</button>}
-          {step === 'split' && <><button className="leafbtn" onClick={() => go('build')}>Build it back up</button>{voice && <button className="plain" onClick={() => go('split')}>Play again</button>}</>}
-          {step === 'build' && <><button className="leafbtn" onClick={() => { setChosen([]); go('order') }}>Try it myself</button>{voice && <button className="plain" onClick={() => go('build')}>Play again</button>}</>}
-          {(step === 'done' || (step === 'hear' && !parts.length)) && <button className="leafbtn" onClick={onClose}>Back to the verse</button>}
+          {step === 'hear' && parts.length > 0 && <button className="gold-btn" onClick={() => go('split')}>Break it apart</button>}
+          {step === 'split' && <><button className="gold-btn" onClick={() => go('build')}>Build it back up</button>{voice && <button className="plain" onClick={() => go('split')}>Play again</button>}</>}
+          {step === 'build' && <><button className="gold-btn" onClick={() => { setChosen([]); go('order') }}>Try it myself</button>{voice && <button className="plain" onClick={() => go('build')}>Play again</button>}</>}
+          {(step === 'done' || (step === 'hear' && !parts.length)) && <button className="gold-btn" onClick={onClose}>Back to the verse</button>}
         </div>
       </div>
     </Dialog>

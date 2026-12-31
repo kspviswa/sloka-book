@@ -1,6 +1,7 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Emblem } from './Emblem'
 import { Lesson } from './Lesson'
-import { ink, Speed, Transport, useKeys, VerseArt, type ModeProps } from './Reader'
+import { ink, Progress, Speed, Transport, useKeys, VerseArt, type ModeProps } from './Reader'
 import { useSaved } from './settings'
 import { hush } from './sound'
 import { show } from './translit'
@@ -14,13 +15,13 @@ export function Workbench({ book, player, v, scripts, busy, openVerses, openAbou
   const { rate, control } = Speed()
   const [repeat, setRepeat] = useSaved('repeat', 1), [turn, setTurn] = useSaved('turn', false)
   const [picked, setPicked] = useState<Picked>()
-  const [practise, setPractise] = useState(false)
+  const [practise, setPractise] = useState<{ word: Word; parts: [string, string][] }>()
   const list = useRef<HTMLDivElement>(null)
   const verse = player.lines[v.line].verse
   const lastOf = (i: number) => (book.verses[i + 1]?.first ?? book.lines.length) - 1
   const started = v.playing || v.t > 0
 
-  useEffect(() => { player.setOptions({ rate, repeat, turn }) }, [player, rate, repeat, turn])
+  useEffect(() => { player.setOptions({ rate, repeat, turn, voice: true }) }, [player, rate, repeat, turn])
   // Arriving mid-chant from Recital: begin at the top of the sloka.
   useEffect(() => { player.seek(verse.first) }, [])
   const mounted = useRef(false)
@@ -78,13 +79,14 @@ export function Workbench({ book, player, v, scripts, busy, openVerses, openAbou
           ))}
         </div>
         {picked ? (
-          <WordPanel key={picked.n} book={book} word={picked.word} scripts={scripts} onClose={close} onPractise={() => setPractise(true)}
+          <WordPanel key={picked.n} book={book} word={picked.word} scripts={scripts} onClose={close} onPractise={(word, parts) => setPractise({ word, parts })}
             onWord={(w) => { const l = book.lines.find((l) => l.words.includes(w))!; player.seek(l.i); pick(w, `${l.i}.${l.words.indexOf(w)}`) }} />
         ) : (
-          <aside className="panel empty"><p>Tap any word to hear it and see what it means. Then break it down, piece by piece, until you reach its root.</p></aside>
+          <aside className="panel empty"><Emblem petals={book.verses.length} /><p>Tap any word to hear it, see what it means, and open it down to its root.</p></aside>
         )}
       </div>
       <footer>
+        <Progress at={(verse.i + 1) / book.verses.length} label={`Verse ${verse.n ?? verse.i + 1} of ${book.verses.length}`} />
         {v.error && <p className="err" role="alert">{v.error}</p>}
         <div className="bar">
           <div className="tools left">
@@ -94,12 +96,12 @@ export function Workbench({ book, player, v, scripts, busy, openVerses, openAbou
           <Transport playing={v.playing} toggle={toggle} back={back} next={next} unit="verse" />
           <div className="tools right">
             {control}
-            <button onClick={openVerses}>Verse {verse.n ?? verse.i + 1} of {book.verses.length}</button>
+            <button onClick={openVerses}>Verses</button>
             <button onClick={openAbout}>About</button>
           </div>
         </div>
       </footer>
-      {practise && picked && <Lesson key={picked.word.w} book={book} word={picked.word} scripts={scripts} onClose={() => { hush(); setPractise(false) }} />}
+      {practise && <Lesson book={book} {...practise} scripts={scripts} onClose={() => { hush(); setPractise(undefined) }} />}
     </>
   )
 }

@@ -2,7 +2,7 @@
 
 A static web app for following, reciting and understanding slokas.
 
-- **Recital** scrolls the whole text in time with the chant, or at your own pace for silent books. It has the tambura.
+- **Recital** scrolls the whole text in time with the chant, or at your own pace for silent books. The chant and the tambura switch on and off separately, so you can recite on your own over the drone.
 - **Workbench** shows every line with its meaning. Tap a word to hear it, then break it down piece by piece to its root.
 
 ```bash
@@ -23,9 +23,10 @@ Each folder in `books/` is one book. Add or delete a folder and rebuild; nothing
 
 | File | Written by | Holds |
 |---|---|---|
-| `book.json` | you | text, meanings, word splits, picture tags |
+| `book.json` | you | text, translations, picture tags |
 | `timings.json` | `tools/render.py` | word timings and the tambura pitch |
-| `audio/` | `tools/render.py` | one clip per line, plus all single words |
+| `words.json` | `tools/lexicon.py` | every way each word breaks down |
+| `audio/` | `tools/render.py` | one clip per line, plus every word and piece |
 | `art/` | you, optional | pictures only this book uses |
 
 A book without audio scrolls silently at a pace worked out from its syllables. That is how Tamil books work.
@@ -33,24 +34,22 @@ A book without audio scrolls silently at a pace worked out from its syllables. T
 In `book.json`, `lang` is `sa` or `ta`. Set `"vedic": true` for accented texts, which keeps the tambura off at first and stops the chant voice from rendering them. A word is written like this:
 
 ```json
-{ "w": "नमोऽस्तु", "g": "let there be salutation", "k": "sandhi",
-  "p": [["नमः", "salutation"], ["अस्तु", "let there be"]],
-  "b": [], "r": "what happens at the join" }
+{ "w": "नमोऽस्तु", "g": "let there be salutation" }
 ```
 
-`w` word, `g` meaning, `k` `sandhi` or `samasa`, `p` parts, `b` the joins in between (needed for three or more parts), `r` rule. Use `{ "ref": "नमोऽस्तु" }` to repeat a word already defined.
+`w` is the word and `g` its meaning in this verse, which is optional. Use `{ "ref": "नमोऽस्तु" }` to repeat a word already defined.
 
 `en` on a verse is a list with one translation per line.
 
 ## Word breakdowns
 
-The Workbench opens each word down to its root using `lexicon/sa.json`, which all Sanskrit books share. It is generated, so don't edit it. For a new word, add its pieces and meaning to `lexicon/readings.sa.json`, then run:
+The Workbench opens each word down to its roots. Nothing about any particular text is written into the code: `tools/lexicon.py` works on whatever Sanskrit is in the book.
 
 ```bash
-.models/venv/bin/python tools/lexicon.py
+.models/venv/bin/python tools/lexicon.py <book id>
 ```
 
-The tool derives every split with Pāṇini's rules and lists the ones it could not confirm, along with meanings the dictionary does not support. Run `tools/render.py` afterwards to give new pieces a voice.
+It writes `books/<book id>/words.json`. Sandhi rules are run backwards to find every way a word can be cut, and a cut is kept only if each piece is a word the grammar can form and the dictionary knows. The app shows all of them, because grammar says what is possible, not what the poet meant. Run `tools/render.py <book id>` afterwards to give every piece a voice.
 
 ## Pictures
 
@@ -81,4 +80,4 @@ Unchanged lines are reused.
 - Chant: [Vāgdhenu](https://github.com/prathoshap/vagdhenu) by Prof. Prathosh A P, IISc (Apache-2.0). For non-Vedic Sanskrit only.
 - Single words: [Alpa](https://huggingface.co/77ethers/alpa) (Apache-2.0).
 - Word breakdowns and Pāṇini's rules: [Vidyut](https://github.com/ambuda-org/vidyut) by Ambuda (MIT), with rule texts and root list from ashtadhyayi.com.
-- Meanings cross-checked against the [Digital Corpus of Sanskrit](https://github.com/OliverHellwig/sanskrit) dictionary by Oliver Hellwig (CC BY 4.0). No text from it is included.
+- Word meanings: [Digital Corpus of Sanskrit](https://github.com/OliverHellwig/sanskrit) by Oliver Hellwig (CC BY 4.0), shortened.

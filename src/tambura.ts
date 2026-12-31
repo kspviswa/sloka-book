@@ -12,8 +12,8 @@ export function pluck(freq: number, rate: number): Float32Array<ArrayBuffer> {
   for (let h = 1; h <= PARTIALS; h++) {
     const f = freq * h * Math.sqrt(1 + 0.00004 * h * h)
     if (f > rate / 2.3 || f > 7000) break
-    const amp = (h === 1 ? 0.55 : 1) / Math.pow(h, 0.72)
-    const bloom = 0.012 + 0.05 * h, decay = 3.6 / (1 + 0.045 * h)
+    const amp = (h === 1 ? 0.9 : h <= 3 ? 1.2 : 1) / Math.pow(h, 0.66)
+    const bloom = 0.012 + 0.05 * h, decay = 4.8 / (1 + 0.045 * h)
     const w = (2 * Math.PI * f) / rate, k = 2 * Math.cos(w), phase = (h * 2.399) % (2 * Math.PI)
     let a = Math.sin(phase - w), b = Math.sin(phase - 2 * w)
     const rise = Math.exp(-1 / (rate * bloom)), fall = Math.exp(-1 / (rate * decay))
@@ -34,6 +34,7 @@ export function pluck(freq: number, rate: number): Float32Array<ArrayBuffer> {
 /** Pa, Sa, Sa, low Sa, over and over. */
 export class Tambura {
   private out?: GainNode
+  private body?: AudioNode
   private bufs: AudioBuffer[] = []
   private hz = 0
   private timer = 0
@@ -60,11 +61,21 @@ export class Tambura {
     this.out = ctx.createGain()
     this.out.gain.setValueAtTime(0, ctx.currentTime)
     this.out.gain.linearRampToValueAtTime(this.level(), ctx.currentTime + 1)
-    this.out.connect(ctx.destination)
+    this.out.connect(this.resonator(ctx))
     this.at = ctx.currentTime + 0.05
     this.step = 0
     this.fill()
     this.timer = window.setInterval(() => this.fill(), 500)
+  }
+  /** The gourd and the bridge: more weight below, more buzz above, held together so it stays full without peaking. */
+  private resonator(ctx: AudioContext): AudioNode {
+    if (this.body) return this.body
+    const low = ctx.createBiquadFilter(), buzz = ctx.createBiquadFilter(), hold = ctx.createDynamicsCompressor()
+    low.type = 'lowshelf'; low.frequency.value = 240; low.gain.value = 5
+    buzz.type = 'peaking'; buzz.frequency.value = 1300; buzz.Q.value = 0.7; buzz.gain.value = 4
+    hold.threshold.value = -20; hold.ratio.value = 3; hold.attack.value = 0.02; hold.release.value = 0.4
+    low.connect(buzz).connect(hold).connect(ctx.destination)
+    return this.body = low
   }
   /** Schedule a few seconds ahead so background-tab throttling leaves no holes. */
   private fill() {
@@ -79,7 +90,7 @@ export class Tambura {
       this.at += i === 3 ? GAP * 1.35 : GAP
     }
   }
-  private level() { return 0.3 * this.volume ** 1.5 }
+  private level() { return 0.42 * this.volume ** 1.5 }
   setVolume(v: number) {
     this.volume = v
     if (this.out) this.out.gain.setTargetAtTime(this.level(), context().currentTime, 0.05)

@@ -6,8 +6,8 @@ export const context = () => (ctx ??= new AudioContext())
 const sprites = new Map<string, Promise<AudioBuffer>>()
 let current: AudioBufferSourceNode | undefined
 
-/** Roots are written √पूज् and prefixes प्र-; both are spoken plainly. Endings such as -आ are not spoken. */
-const clipOf = (book: Book, text: string) => (text.startsWith('-') ? undefined : book.say?.clips[text.replace(/[√-]/g, '')])
+/** Roots are written √पूज्, stems =पूजित and prefixes प्र-; all are spoken plainly. Endings such as -क्त are not spoken. */
+const clipOf = (book: Book, text: string) => (text.startsWith('-') ? undefined : book.say?.clips[text.replace(/[√=~-]/g, '')])
 export const canSay = (book: Book, text: string) => !!clipOf(book, text)
 export function hush() { try { current?.stop() } catch { /* already finished */ } current = undefined }
 
@@ -17,11 +17,12 @@ export async function say(book: Book, text: string): Promise<void> {
   if (!clip) return
   const c = context()
   void c.resume()
-  let p = sprites.get(book.say!.url)
+  const url = book.say!.urls[clip[0]]
+  let p = sprites.get(url)
   if (!p) {
-    p = fetch(book.say!.url).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.arrayBuffer() }).then((b) => c.decodeAudioData(b))
-    p.catch(() => sprites.delete(book.say!.url))
-    sprites.set(book.say!.url, p)
+    p = fetch(url).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.arrayBuffer() }).then((b) => c.decodeAudioData(b))
+    p.catch(() => sprites.delete(url))
+    sprites.set(url, p)
   }
   const buf = await p
   hush()
@@ -29,5 +30,5 @@ export async function say(book: Book, text: string): Promise<void> {
   s.buffer = buf
   s.connect(c.destination)
   current = s
-  return new Promise((done) => { s.onended = () => done(); s.start(0, clip[0], clip[1] - clip[0] + 0.08) })
+  return new Promise((done) => { s.onended = () => done(); s.start(0, clip[1], clip[2] - clip[1] + 0.08) })
 }

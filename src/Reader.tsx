@@ -27,7 +27,7 @@ export function Reader({ book, workbench }: { book: Book; workbench: boolean }) 
   return (
     <main className={`reader ${workbench ? 'bench' : 'recital'}`}>
       <header>
-        <a className="back" href="#/">All books</a>
+        <a className="round" href="#/" aria-label="All books"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></a>
         <h1>{book.name}</h1>
         <nav className="modes" aria-label="Mode">
           <a href={base} aria-current={workbench ? undefined : 'page'}>Recital</a>
@@ -35,8 +35,8 @@ export function Reader({ book, workbench }: { book: Book; workbench: boolean }) 
         </nav>
         <div className="scripts" role="group" aria-label="Scripts shown">
           {all.map((s) => (
-            <button key={s} aria-pressed={scripts.includes(s)} className={s}
-              onClick={() => { const n = scripts.includes(s) ? scripts.filter((x) => x !== s) : [...scripts, s]; if (n.length) setPicked(n) }}>{SCRIPT_NAMES[s]}</button>
+            <button key={s} aria-pressed={scripts.includes(s)} className={s} aria-label={SCRIPT_NAMES[s]} title={SCRIPT_NAMES[s]}
+              onClick={() => { const n = scripts.includes(s) ? scripts.filter((x) => x !== s) : [...scripts, s]; if (n.length) setPicked(n) }}>{{ deva: 'अ', iast: 'ā', taml: 'அ' }[s]}</button>
           ))}
         </div>
       </header>
@@ -56,10 +56,10 @@ export function Reader({ book, workbench }: { book: Book; workbench: boolean }) 
         <Dialog title={book.name} onClose={() => setPanel(undefined)}>
           {book.about && <p>{book.about}</p>}
           {book.metre && <p>Metre: {book.metre}.</p>}
-          {player.silent && <p>This book scrolls without a voice. The pace is worked out from long and short syllables.</p>}
+          {!book.lines.some((l) => l.audio) && <p>This book scrolls without a voice. The pace is worked out from long and short syllables.</p>}
           {book.voice && <p>{book.voice} The chant is computer-generated.</p>}
           {book.source && <p>{book.source}</p>}
-          {book.lang === 'sa' && <p>Word breakdowns are checked with Vidyut, Ambuda’s implementation of Pāṇini’s grammar.</p>}
+          {book.words && <p>Words are split by rule, with Vidyut by Ambuda, which implements Pāṇini’s grammar. Every split the rules allow is shown, and not all of them suit the verse. Word meanings are from the Digital Corpus of Sanskrit by Oliver Hellwig (CC BY 4.0), shortened.</p>}
         </Dialog>
       )}
     </main>
@@ -72,6 +72,11 @@ export function VerseArt({ book, verse }: { book: Book; verse: Verse }) {
   return img ? <figure className="art"><img key={img} src={img} alt={`Picture for ${verse.section || book.name}`} /></figure> : null
 }
 export const hasArt = (book: Book) => book.verses.some((x) => findArt(book.id, x.art))
+
+/** How far through the text, as a thread of gold along the top of the controls. */
+export function Progress({ at, label }: { at: number; label: string }) {
+  return <div className="progress"><span style={{ transform: `scaleX(${Math.min(1, at)})` }} /><p>{label}</p></div>
+}
 
 export function Speed() {
   const [rate, setRate] = useSaved('rate', 1)

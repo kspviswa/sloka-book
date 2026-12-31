@@ -1,7 +1,7 @@
 import type { Book, Line } from './types'
 import { estimate } from './metre'
 
-export interface Options { rate: number; repeat: number; turn: boolean }
+export interface Options { rate: number; repeat: number; turn: boolean; /** false: recorded lines scroll in time, unheard */ voice: boolean }
 export interface View {
   line: number
   /** seconds into the line, at normal speed */ t: number
@@ -15,7 +15,7 @@ const paceKey = (id: string) => `sloka.pace.${id}`
 /** One clock for both kinds of book: recorded lines follow the audio, silent lines follow the timer. */
 export class Player {
   view: View = { line: 0, t: 0, playing: false, phase: 'chant', pace: false }
-  opt: Options = { rate: 1, repeat: 1, turn: false }
+  opt: Options = { rate: 1, repeat: 1, turn: false, voice: true }
   lines: Line[]
   private subs = new Set<() => void>()
   private el = new Audio()
@@ -41,9 +41,10 @@ export class Player {
   private withPace(): Line[] {
     let saved: number[] = []
     try { saved = JSON.parse(localStorage.getItem(paceKey(this.book.id)) ?? '[]') } catch { /* use the default pace */ }
-    return this.book.lines.map((l) => (l.audio || !(saved[l.i] > 0) ? l : { ...l, ...estimate(l.words.map((w) => w.w), this.book.lang, saved[l.i]) }))
+    return this.book.lines.map((l) => ((l.audio && this.opt.voice) || !(saved[l.i] > 0) ? l : { ...l, ...estimate(l.words.map((w) => w.w), this.book.lang, saved[l.i]) }))
   }
-  get silent() { return !this.book.lines.some((l) => l.audio) }
+  /** Nothing is chanted, so the reader’s own pace can apply. */
+  get silent() { return !this.opt.voice || !this.book.lines.some((l) => l.audio) }
   get hasPace() { return localStorage.getItem(paceKey(this.book.id)) !== null }
   clearPace() { localStorage.removeItem(paceKey(this.book.id)); this.lines = this.withPace(); this.set({ t: 0 }) }
 
@@ -60,7 +61,20 @@ export class Player {
     return p
   }
 
-  setOptions(o: Partial<Options>) { this.opt = { ...this.opt, ...o }; this.el.playbackRate = this.opt.rate; this.set({}) }
+  setOptions(o: Partial<Options>) {
+    const voice = this.opt.voice
+    this.opt = { ...this.opt, ...o }
+    this.el.playbackRate = this.opt.rate
+    if (this.opt.voice !== voice) {
+      // Carry on from the same place in the line, whichever clock takes over.
+      const at = this.view.t / this.lines[this.view.line].dur
+      this.lines = this.withPace()
+      this.view = { ...this.view, t: at * this.lines[this.view.line].dur }
+      this.last = performance.now()
+      if (!this.opt.voice) { this.token++; this.el.pause() } else if (this.view.playing && this.view.phase === 'chant') void this.sound()
+    }
+    this.set({})
+  }
 
   setRange(range?: [number, number]) {
     this.range = range
@@ -82,7 +96,7 @@ export class Player {
   toggle = () => (this.view.playing ? this.pause() : void this.play())
 
   private async sound() {
-    const i = this.view.line, my = ++this.token, p = this.url(i)
+    const i = this.view.line, my = ++this.token, p = this.opt.voice ? this.url(i) : undefined
     if (!p) { this.el.pause(); return }
     try {
       const url = await p
@@ -104,7 +118,7 @@ export class Player {
     this.last = now
     const { line, t, phase } = this.view, l = this.lines[line]
     if (phase === 'turn') { if (t + dt >= l.dur) this.next(); else this.set({ t: t + dt }) }
-    else if (l.audio) { if (this.loaded === line && !this.el.paused) this.set({ t: this.el.currentTime }) }
+    else if (l.audio && this.opt.voice) { if (this.loaded === line && !this.el.paused) this.set({ t: this.el.currentTime }) }
     else if (t + dt >= l.dur) this.lineDone()
     else this.set({ t: t + dt })
   }

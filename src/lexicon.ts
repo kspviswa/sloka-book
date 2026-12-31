@@ -1,42 +1,58 @@
-import type { Book, Lang, Word } from './types'
-import sa from '../lexicon/sa.json'
+import type { Book, Word } from './types'
 
-/** One of Pāṇini’s rules at work: number, sūtra, the form so far. */
-export type Rule = [string, string, string]
-interface Entry { g: string; p?: string[]; r?: string; s?: Rule[] }
-const LEXICA: Partial<Record<Lang, Record<string, Entry>>> = { sa: sa as unknown as Record<string, Entry> }
+/** One of Pāṇini’s rules at work: its number, and the form so far. */
+export type Rule = [string, string]
+/** What happens where two pieces meet: sound + sound → result, and the rule number when there is a single one. */
+export type Join = [string, string, string, string?] | null
+export interface Way { p: string[]; as?: string[]; s?: Rule[] | null }
+export interface Entry {
+  /** meanings: `;` between senses, ` / ` between unrelated words spelled alike */ g?: string
+  /** stands in for these fuller forms, by this rule */ short?: [string[], string]
+  /** stems or roots this form can come from */ forms?: Way[]
+  /** roots and endings this stem can be made from */ roots?: Way[]
+  /** every way to cut it in two */ cuts?: [string, string, Join][]
+}
+export interface Lexicon { words: Record<string, Entry>; sutras: Record<string, string> }
+export type Kind = 'root' | 'ending' | 'prefix' | 'word'
 
-/**
- * word: made of smaller pieces. root: a verbal root, the end of the trail.
- * ending / prefix: grammar pieces. base: a plain word that tradition does not split with agreement.
- */
-export type Kind = 'word' | 'root' | 'ending' | 'prefix' | 'base' | 'unknown'
-export interface Piece { t: string; g?: string }
-export interface Analysis extends Piece { kind: Kind; pieces: Piece[]; r?: string; join?: 'sandhi' | 'samasa'; rules?: Rule[] }
-
-const defs = new WeakMap<Book, Map<string, Word>>()
-function words(book: Book) {
-  let m = defs.get(book)
-  if (!m) defs.set(book, m = new Map(book.lines.flatMap((l) => l.words).map((w) => [w.w, w])))
-  return m
+const files = new Map<string, Promise<Lexicon>>()
+/** The breakdowns are made ahead of time by tools/lexicon.py, one file per book, and fetched on first use. */
+export function lexicon(book: Book): Promise<Lexicon> | undefined {
+  if (!book.words) return
+  let p = files.get(book.words)
+  if (!p) {
+    p = fetch(book.words).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<Lexicon> })
+    p.catch(() => files.delete(book.words!))
+    files.set(book.words, p)
+  }
+  return p
 }
 
-/** What a word or piece means and is made of. The book’s own notes come first, then the shared dictionary. */
-export function analyse(book: Book, t: string, g?: string): Analysis {
-  const w = words(book).get(t), lex = LEXICA[book.lang] ?? {}, e = lex[t]
-  if (w?.p) return { t, g: g ?? w.g, kind: 'word', pieces: w.p.map(([t, g]) => ({ t, g })), r: w.r, join: w.k }
-  const kind: Kind = t.startsWith('√') ? 'root' : t.startsWith('-') ? 'ending' : t.endsWith('-') ? 'prefix' : e?.p ? 'word' : e ? 'base' : 'unknown'
-  return { t, g: g ?? w?.g ?? e?.g, kind, r: e?.r, rules: e?.s, pieces: (e?.p ?? []).map((t) => ({ t, g: lex[t]?.g })) }
+/** Keys: `word`, `=stem`, `~unfinished stem`, `√root`, `-ending`, `prefix-`. */
+export const kindOf = (key: string): Kind => (key[0] === '√' ? 'root' : key[0] === '-' ? 'ending' : key.endsWith('-') ? 'prefix' : 'word')
+export const plain = (key: string) => key.replace(/^[=~]/, '')
+export const keyOf = (word: string) => word.replace(/[।॥,.\d]/g, '').replace(/ं$/, 'म्')
+export const opens = (e?: Entry) => !!e && !!(e.short || e.forms?.length || e.roots?.length || e.cuts?.length)
+
+/** The first senses of an entry, for a small card. */
+export const brief = (g?: string) => g?.split(' / ').map((x) => x.split('; ').slice(0, 2).join('; ')).slice(0, 2).join(' / ')
+
+/** The pieces of one cut, each half cut again by its own first way while it is not yet a word of its own. */
+export function flat(lex: Lexicon, key: string, depth = 0): string[] {
+  const e = lex.words[key]
+  if (depth > 8 || !e?.cuts?.length || e.forms?.length || e.roots?.length || e.short || key[0] === '=') return [key]
+  return e.cuts[0].slice(0, 2).flatMap((k) => flat(lex, k as string, depth + 1))
 }
 
-/** Every piece a word contains, at any depth. */
-export function reach(book: Book, t: string, seen = new Set<string>()): Set<string> {
-  if (seen.has(t)) return seen
-  seen.add(t)
-  for (const p of analyse(book, t).pieces) reach(book, p.t, seen)
+/** Roots a word can reach by its first-listed readings. */
+export function rootsOf(lex: Lexicon, key: string, seen = new Set<string>()): Set<string> {
+  if (seen.has(key)) return seen
+  seen.add(key)
+  const e = lex.words[key]
+  if (!e || kindOf(key) !== 'word') return seen
+  const next = [...(e.short?.[0] ?? []), ...(e.forms?.[0]?.p ?? []), ...(e.roots?.[0]?.p ?? []), ...(e.forms || e.roots ? [] : (e.cuts?.[0]?.slice(0, 2) as string[] ?? []))]
+  next.forEach((k) => rootsOf(lex, k, seen))
   return seen
 }
-
-/** Other words in the book grown from the same root. */
-export const relatives = (book: Book, root: string, except: string): Word[] =>
-  [...words(book).values()].filter((w) => w.w !== except && reach(book, w.w).has(root))
+export const relatives = (book: Book, lex: Lexicon, root: string, except: string): Word[] =>
+  [...new Map(book.lines.flatMap((l) => l.words).map((w) => [w.w, w])).values()].filter((w) => w.w !== except && rootsOf(lex, keyOf(w.w)).has(root))

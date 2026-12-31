@@ -6,7 +6,7 @@ Reads  books/<id>/book.json
 Writes books/<id>/audio/*.m4a and books/<id>/timings.json
 Lines whose text has not changed are kept, so an interrupted run can simply be repeated.
 """
-import argparse, hashlib, json, os, subprocess, sys, time
+import argparse, glob, hashlib, json, os, subprocess, sys, time
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -14,6 +14,7 @@ M = os.path.join(ROOT, ".models")
 sys.path[:0] = [os.path.join(M, "vagdhenu/src"), os.path.join(M, "alpa")]
 SR = 24000
 SEED = 60
+PER_FILE = 80
 
 
 def book_lines(book):
@@ -32,10 +33,10 @@ def book_lines(book):
     return lines, defs
 
 
-def save(path, y):
+def save(path, y, rate="64k"):
     y = np.asarray(y, np.float32)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
-                    "-c:a", "aac", "-b:a", "64k", "-movflags", "+faststart", path], input=y.tobytes(), check=True)
+                    "-c:a", "aac", "-b:a", rate, "-movflags", "+faststart", path], input=y.tobytes(), check=True)
 
 
 def level(y, rms=0.09):
@@ -135,25 +136,28 @@ def main():
         out.append({"f": f, "d": round(len(y) / SR, 3), "w": word_times(alpa, words, y)})
     if only is not None:
         print(json.dumps(out, ensure_ascii=False)); return
-    # every word, every join, and every piece down to the root (endings such as -आ are not spoken)
-    lex = json.load(open(os.path.join(ROOT, "lexicon", "sa.json")))
-    texts, queue = [], [t for w in defs.values() for t in [w["w"], *w.get("b", []), *[p[0] for p in w.get("p", [])]]]
-    done = set()
-    while queue:
-        k = queue.pop(0)
-        if k in done: continue
-        done.add(k)
-        queue += lex.get(k, {}).get("p", [])
-        t = k.strip("√-")
-        if not k.startswith("-") and t not in texts: texts.append(t)
-    clips, buf, at = {}, [], 0
-    for t in texts:
-        y = level(alpa(t, 0.8)[0], 0.08)
-        clips[t] = [round(at / SR, 3), round((at + len(y)) / SR, 3)]
-        buf += [y, np.zeros(SR // 5, np.float32)]; at += len(y) + SR // 5
-    save(f"{d}/audio/words.m4a", np.concatenate(buf))
-    json.dump({"tonic": tonic(chants), "lines": out, "say": {"f": "words.m4a", "clips": clips}},
-              open(f"{d}/timings.json", "w"), ensure_ascii=False, indent=0)
+    # every word and every piece the rules can cut it into (endings such as -kta are not spoken).
+    # Split over several small files so that a page only fetches the ones it needs.
+    lex = json.load(open(f"{d}/words.json"))["words"]
+    texts = list(dict.fromkeys([w["w"] for w in defs.values()] + [k.strip("√=~-") for k in lex if k[0] != "-"]))
+    texts = [t for t in texts if t]
+    for old in glob.glob(f"{d}/audio/words*.m4a"): os.remove(old)
+    spoken = os.path.join(M, "cache", "words"); os.makedirs(spoken, exist_ok=True)       # shared by every book
+    clips, files = {}, []
+    for n in range(0, len(texts), PER_FILE):
+        buf, at = [], 0
+        for t in texts[n:n + PER_FILE]:
+            npy = f"{spoken}/{hashlib.sha1(t.encode()).hexdigest()[:16]}.npy"
+            try:
+                if not os.path.exists(npy): np.save(npy, np.asarray(alpa(t, 0.8)[0], np.float32))
+                y = level(np.load(npy), 0.08)
+            except Exception as e: print("no voice for", t, e); continue
+            clips[t] = [len(files), round(at / SR, 3), round((at + len(y)) / SR, 3)]
+            buf += [y, np.zeros(SR // 5, np.float32)]; at += len(y) + SR // 5
+        files.append(f"words-{len(files)+1:02d}.m4a")
+        save(f"{d}/audio/{files[-1]}", np.concatenate(buf), "40k")
+    json.dump({"tonic": tonic(chants), "lines": out, "say": {"f": files, "clips": clips}},
+              open(f"{d}/timings.json", "w"), ensure_ascii=False, separators=(",", ":"))
     print(f"{len(out)} lines, {sum(x['d'] for x in out):.0f}s of chant, {len(clips)} word clips")
 
 
