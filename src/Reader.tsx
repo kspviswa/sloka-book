@@ -59,7 +59,7 @@ export function Reader({ book, workbench }: { book: Book; workbench: boolean }) 
         <Dialog title={book.name} onClose={() => setPanel(undefined)}>
           {book.about && <p>{book.about}</p>}
           {book.metre && <p>{book.metre.includes(',') ? 'Metres' : 'Metre'}: {book.metre}.</p>}
-          {!book.lines.some((l) => l.audio) && <p>This book scrolls without a voice. {book.tonic ? 'The pace is taken from its chant.' : 'The pace is worked out from long and short syllables.'}</p>}
+          {!book.lines.some((l) => l.audio) && <p>{book.voices ? 'The lines scroll without a voice. Single words are spoken by Alpa, a computer voice, without svara.' : 'This book scrolls without a voice.'} {book.tonic ? 'The pace is taken from its chant.' : 'The pace is worked out from long and short syllables.'}</p>}
           {book.vedic && <p>Svara marks: a line under a syllable is anudātta, sung low. A stroke above is svarita, falling from high. A syllable with no mark keeps the level tone. When you split a word, its pieces are shown without marks, because the svara belongs to the joined text. Learn the chanting from a teacher; the marks are only a reminder.</p>}
           {book.sources.length > 0 && <Sources list={book.sources} />}
           {book.lines.some((l) => l.audio) && <p>The chant is a computer voice, Vāgdhenu by Prof. Prathosh A P. Single words are spoken by Alpa.</p>}

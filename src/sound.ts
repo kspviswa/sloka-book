@@ -1,3 +1,4 @@
+import { unaccented } from './translit'
 import type { Book, Voices } from './types'
 
 let ctx: AudioContext | undefined
@@ -22,7 +23,7 @@ export function loadVoices(book: Book): Promise<void> {
 }
 
 /** Roots are written √पूज्, stems =पूजित and prefixes प्र-; all are spoken plainly. Endings such as -क्त are not spoken. */
-const clipOf = (book: Book, text: string) => (text.startsWith('-') ? undefined : book.say?.clips[text.replace(/[√=~-]/g, '')])
+const clipOf = (book: Book, text: string) => (text.startsWith('-') ? undefined : book.say?.clips[unaccented(text).replace(/[√=~-]/g, '')])
 export const canSay = (book: Book, text: string) => !!clipOf(book, text)
 export function hush() { try { current?.stop() } catch { /* already finished */ } current = undefined }
 

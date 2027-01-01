@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Make the audio from scratch: download what is needed, then sing and speak every book.
 #
-#   tools/audio.sh                        every book the chant voice can sing
+#   tools/audio.sh                        every Sanskrit book
 #   tools/audio.sh mahalakshmi-ashtakam   only the books named
 #
 # Can be stopped with Ctrl-C and run again; finished lines and words are kept.
@@ -12,12 +12,12 @@ for id in "$@"; do
 done
 tools/setup.sh
 if [ $# -eq 0 ]; then
-  # Tamil and Vedic books have no chant voice; they scroll silently.
+  # Tamil books have no voice. Vedic books have single words only, and their lines scroll silently.
   set -- $(.models/venv/bin/python - <<'P'
 import glob, json
 for f in sorted(glob.glob("books/[!_]*/book.json")):
     b = json.load(open(f, encoding="utf-8"))
-    if b["lang"] == "sa" and not b.get("vedic"): print(b["id"])
+    if b["lang"] == "sa": print(b["id"])
 P
 )
 fi

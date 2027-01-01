@@ -95,15 +95,15 @@ describe('Sri Rudram text', () => {
 // These hold for any Sanskrit book in /books, whatever its text.
 const ids = readdirSync('books').filter((d) => existsSync(`books/${d}/words.json`))
 const vedic = (id: string) => !!(JSON.parse(readFileSync(`books/${id}/book.json`, 'utf8')) as RawBook).vedic
-it('every Sanskrit book has its breakdowns, and voices and timings unless it is Vedic', () => {
-  const missing = readdirSync('books').filter((d) => d[0] !== '_' && existsSync(`books/${d}/book.json`) && JSON.parse(readFileSync(`books/${d}/book.json`, 'utf8')).lang === 'sa').flatMap((d) => (vedic(d) ? ['words'] : ['words', 'voices', 'timings']).map((f) => `books/${d}/${f}.json`)).filter((f) => !existsSync(f))
+it('every Sanskrit book has its breakdowns and spoken words, and a chant unless it is Vedic', () => {
+  const missing = readdirSync('books').filter((d) => d[0] !== '_' && existsSync(`books/${d}/book.json`) && JSON.parse(readFileSync(`books/${d}/book.json`, 'utf8')).lang === 'sa').flatMap((d) => (vedic(d) ? ['words', 'voices'] : ['words', 'voices', 'timings']).map((f) => `books/${d}/${f}.json`)).filter((f) => !existsSync(f))
   expect(missing).toEqual([])
-  expect(ids.filter((d) => vedic(d) && (existsSync(`books/${d}/voices.json`) || existsSync(`books/${d}/timings.json`)))).toEqual([])   // a computer must not chant the Veda
+  expect(ids.filter((d) => vedic(d) && existsSync(`books/${d}/timings.json`))).toEqual([])   // a computer must not chant the Veda
 })
 // Audio is not in git, so this only runs where it has been made.
 it.each(ids.filter((id) => existsSync(`books/${id}/audio`)))('the audio folder of %s holds exactly the sounds the app asks for', (id) => {
   const read = (f: string) => JSON.parse(readFileSync(`books/${id}/${f}`, 'utf8'))
-  expect(readdirSync(`books/${id}/audio`).sort()).toEqual([...read('timings.json').lines.map((l: { f: string }) => l.f), ...read('voices.json').f].sort())
+  expect(readdirSync(`books/${id}/audio`).sort()).toEqual([...(vedic(id) ? [] : read('timings.json').lines).map((l: { f: string }) => l.f), ...read('voices.json').f].sort())
 })
 describe.each(ids)('word trails: %s', (id) => {
   const read = (f: string) => JSON.parse(readFileSync(`books/${id}/${f}`, 'utf8'))
@@ -121,7 +121,7 @@ describe.each(ids)('word trails: %s', (id) => {
     const bad = Object.values(lex.words).flatMap((e) => [...(e.cuts ?? []).flatMap((c) => c.slice(0, 2) as string[]), ...[...(e.forms ?? []), ...(e.roots ?? [])].flatMap((f) => f.p), ...(e.short?.[0] ?? [])]).filter((k) => !lex.words[k])
     expect([...new Set(bad)]).toEqual([])
   })
-  it.skipIf(vedic(id))('every piece except endings has a voice', () => expect(Object.keys(lex.words).filter((k) => k[0] !== '-' && !clips[k.replace(/[√=~-]/g, '')])).toEqual([]))
+  it('every word, and every piece except endings, has a voice', () => expect([...words.map(unaccented), ...Object.keys(lex.words)].filter((k) => k[0] !== '-' && !clips[k.replace(/[√=~-]/g, '')])).toEqual([]))
   it('the two halves of a cut join back into the word', { timeout: 60_000 }, () => {
     const bad: string[] = []
     for (const [k, e] of Object.entries(lex.words)) for (const [x, y, j] of e.cuts ?? []) {

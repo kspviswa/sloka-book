@@ -14,7 +14,7 @@ Thank you for helping. New books are the most welcome contribution, and most of 
 4. **Proofread it against the edition**, line by line. Text copied from the web or read by a scanner nearly always has mistakes.
 5. **Write Sanskrit in Devanagari and Tamil in Tamil script.** The app makes the other scripts itself.
 6. **Break lines where a reciter would pause**, and give the right `metre`, because the chant follows it. Use `gadya` for prose.
-7. **Mark accented Vedic texts with `"vedic": true`** and keep their accents. The computer voice does not know them, so it is never used for them.
+7. **Mark accented Vedic texts with `"vedic": true`** and keep their accents. The chant voice does not know them, so it never sings them. Single words are still spoken in the Workbench, without svara.
 
 ### The translation
 

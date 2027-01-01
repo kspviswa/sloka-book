@@ -19,9 +19,10 @@ cp tools/audio-repo.md "$R/README.md"
 python3 - "$R" <<'P'
 import glob, json, os, sys
 bad = []
-for t in glob.glob("books/[!_]*/timings.json"):
+for t in glob.glob("books/[!_]*/voices.json"):
     d = os.path.dirname(t); id = os.path.basename(d)
-    want = [l["f"] for l in json.load(open(t))["lines"]] + json.load(open(f"{d}/voices.json"))["f"]
+    lines = json.load(open(f"{d}/timings.json"))["lines"] if os.path.exists(f"{d}/timings.json") else []      # a Vedic book has none
+    want = [l["f"] for l in lines] + json.load(open(t))["f"]
     bad += [f"{id}/{f}" for f in want if not os.path.exists(f"{sys.argv[1]}/{id}/{f}")]
 if bad: sys.exit(f"{len(bad)} sounds are missing, such as {bad[0]}. Run tools/audio.sh first.")
 P

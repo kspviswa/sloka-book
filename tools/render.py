@@ -6,9 +6,10 @@ Reads  books/<id>/book.json and words.json
 Writes books/<id>/audio/*.m4a, timings.json (the chant) and voices.json (single words)
 --chant only sings the lines, about 16 s each, so that a long book can be started early.
 --words only speaks the words. It uses the processor, not the graphics chip, so it can run beside --chant.
+A Vedic book gets single words only: no computer chants its lines.
 Lines whose text has not changed are kept, so an interrupted run can simply be repeated.
 """
-import argparse, glob, hashlib, json, multiprocessing, os, subprocess, sys, time
+import argparse, glob, hashlib, json, multiprocessing, os, re, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 
@@ -20,6 +21,8 @@ SEED = 60
 PER_FILE = 20                                     # words in one file: small, so that a tap fetches little
 SPOKEN = os.path.join(M, "cache", "words")        # single words, shared by every book
 spoken = lambda t: f"{SPOKEN}/{hashlib.sha1(t.encode()).hexdigest()[:16]}.npy"
+bare = lambda t: re.sub("[\u0951\u0952\u1cd0-\u1cff]", "", t)     # a word said alone has no svara
+aloud = lambda t: t.replace("ꣳ", "ग्म्")             # as the Taittirīya school says it
 
 
 def book_lines(book):
@@ -81,7 +84,7 @@ def speak(texts):
     """One worker: say each word once and keep it. Returns the ones that could not be said."""
     alpa, bad = Alpa(), []
     for t in texts:
-        try: np.save(spoken(t), (np.clip(alpa(t, 0.8)[0], -1, 1) * 32767).astype(np.int16))
+        try: np.save(spoken(t), (np.clip(alpa(aloud(t), 0.8)[0], -1, 1) * 32767).astype(np.int16))
         except Exception as e: bad.append(f"{t} ({e})")
     return bad
 
@@ -129,7 +132,7 @@ def tonic(chants):
 
 def texts_of(d, defs):
     lex = json.load(open(f"{d}/words.json"))["words"]
-    return [t for t in dict.fromkeys([w["w"] for w in defs.values()] + [k.strip("√=~-") for k in lex if k[0] != "-"]) if t]
+    return [t for t in dict.fromkeys([bare(w["w"]) for w in defs.values()] + [k.strip("√=~-") for k in lex if k[0] != "-"]) if t]
 
 
 def say_all(texts):
@@ -151,7 +154,9 @@ def main():
     a = ap.parse_args()
     d = os.path.join(ROOT, "books", a.book)
     book = json.load(open(f"{d}/book.json"))
-    assert book["lang"] == "sa" and not book.get("vedic"), "The chant voice is for non-Vedic Sanskrit only."
+    vedic = book.get("vedic")
+    assert book["lang"] == "sa", "The voices are for Sanskrit only."
+    assert not (vedic and a.chant), "The chant voice is never used for a Vedic book."
     os.makedirs(f"{d}/audio", exist_ok=True)
     cache = os.path.join(M, "cache", a.book); os.makedirs(cache, exist_ok=True)
     lines, defs = book_lines(book)
@@ -159,8 +164,8 @@ def main():
     metres = [m or book.get("metre") for s in book["sections"] for v in s["verses"] for m in of(v)]
     if a.words: return say_all(texts_of(d, defs))
     only = {int(x) - 1 for x in a.only.split(",")} if a.only else None
-    alpa, r, out, chants = Alpa(), None, [], []
-    for i, words in enumerate(lines):
+    alpa, r, out, chants = None if vedic else Alpa(), None, [], []
+    for i, words in enumerate([] if vedic else lines):
         if only is not None and i not in only: continue
         text = " ".join(words)
         key = hashlib.sha1(f"{SEED}|{metres[i]}|{text}".encode()).hexdigest()[:12]
@@ -197,7 +202,7 @@ def main():
         jobs.append((f"{d}/audio", f"words-{len(jobs)+1:03d}", np.concatenate(buf), "32k"))
     with ThreadPoolExecutor(6) as ex: files = list(ex.map(lambda j: keep(*j), jobs))
     dump = lambda f, x: json.dump(x, open(f"{d}/{f}", "w"), ensure_ascii=False, separators=(",", ":"))
-    dump("timings.json", {"tonic": tonic(chants), "lines": out})
+    if not vedic: dump("timings.json", {"tonic": tonic(chants), "lines": out})
     dump("voices.json", {"f": files, "clips": clips})
     used = {x["f"] for x in out} | set(files)
     for old in glob.glob(f"{d}/audio/*.m4a"):

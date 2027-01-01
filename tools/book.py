@@ -53,8 +53,7 @@ def make(a):
     py = f"{ROOT}/.models/venv/bin/python"
     if not os.path.exists(py): sys.exit("Run tools/setup.sh first.")
     subprocess.run([py, "-W", "ignore", f"{ROOT}/tools/lexicon.py", a.id], check=True)
-    if book.get("vedic"): return print("The chant voice does not know Vedic accents, so no audio was made.")
-    if not book.get("metre"): sys.exit("Fill in the metre first; the chant follows it.")
+    if not book.get("vedic") and not book.get("metre"): sys.exit("Fill in the metre first; the chant follows it.")
     subprocess.run([py, "-W", "ignore", f"{ROOT}/tools/render.py", a.id], check=True)
 
 
