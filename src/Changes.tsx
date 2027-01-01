@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Dialog } from './Dialog'
-import { nothing, overlapping, saidOf, sameSounds, sungOf, units, voiceless, written, type Said } from './mine'
+import { nothing, overlapping, saidOf, sameSounds, sungOf, written, type Said } from './mine'
 import type { Player } from './player'
 import { show, toDeva } from './translit'
 import type { Book, Script } from './types'
@@ -46,61 +46,6 @@ export function EditLine({ book, player, scripts, line, onClose }: Props & { lin
   )
 }
 
-/** Cut long words into small ones, to read them more easily. */
-export function SplitWords({ book, player, scripts, line, onClose }: Props & { line: number }) {
-  // Pieces of one long word are shown as that word, already cut.
-  const groups = useMemo(() => {
-    const out: { units: string[]; cuts: number[] }[] = []
-    let last: unknown
-    for (const w of player.lines[line].words) {
-      const g = w.of && w.of === last ? out[out.length - 1] : undefined
-      if (g) { g.cuts.push(g.units.length); g.units.push(...units(w.w)) } else out.push({ units: units(w.w), cuts: [] })
-      last = w.of
-    }
-    return out
-  }, [])
-  const [cuts, setCuts] = useState(() => groups.map((g) => g.cuts))
-  const pieces = (g: number, at: number[]) => [0, ...at].map((a, i) => groups[g].units.slice(a, at[i] ?? undefined).join(''))
-  const toggle = (g: number, u: number) => setCuts(cuts.map((c, i) => {
-    if (i !== g) return c
-    if (c.includes(u)) return c.filter((x) => x !== u)
-    // a lone consonant cannot be sung, so a cut beside it moves instead
-    const next = [...c, u].sort((a, b) => a - b), k = next.indexOf(u), p = pieces(g, next)
-    return next.filter((_, j) => !(j === k - 1 && voiceless(p[k])) && !(j === k + 1 && voiceless(p[k + 1])))
-  }))
-  const s = scripts[0], tamil = book.lang === 'ta'
-  // What the reader writes for a piece, found by the sounds it stands for.
-  const [names, setNames] = useState<Record<string, string>>(() => Object.fromEntries(player.lines[line].words.filter((w) => w.as).map((w) => [w.w, show(w.as!, book.lang, s === 'iast' ? 'iast' : 'deva')])))
-  const nameOf = (p: string) => { const n = names[p]?.trim(); return n ? (tamil ? n : toDeva(n)) : p }
-  const split = groups.flatMap((_, g) => pieces(g, cuts[g]).map((p) => ({ p, cut: cuts[g].length > 0 })))
-  const said = split.map(({ p }): Said => { const n = nameOf(p); return n === p ? p : [p, n] }), words = split.map(({ p }) => nameOf(p))
-  const odd = words.filter((w) => /\s/.test(w) || !readable(w, tamil)), parts = [...new Set(split.filter((x) => x.cut).map((x) => x.p))]
-  /** विष्णोर् stands alone as विष्णोः; the same tap takes the visarga away again. */
-  const visarga = (p: string) => { const n = nameOf(p), w = n.endsWith('ः') ? p : n.replace(/[रसशष]्$/, '') + 'ः'; setNames({ ...names, [p]: show(w, book.lang, s === 'iast' ? 'iast' : 'deva') }) }
-  return (
-    <Dialog title={`Split words in line ${line + 1}`} onClose={onClose}>
-      <p className="hint">Tap the letter where a new word should begin. Tap it again to join.</p>
-      <div className={`cutter ${s}`}>{groups.map((g, gi) => (
-        <div key={gi} className="cutword">{g.units.map((u, i) => i === 0 ? <span key={i}>{show(u, book.lang, s)}</span>
-          : <button key={i} type="button" aria-pressed={cuts[gi].includes(i)} aria-label={`New word at ${show(u, book.lang, s)}`} onClick={() => toggle(gi, i)}>{show(u, book.lang, s)}</button>)}</div>
-      ))}</div>
-      {parts.length > 0 && <div className="parts-as">
-        <p className="hint">Write each piece as it stands alone. {book.lines[line].audio ? 'The chant goes on singing them joined.' : ''}</p>
-        {parts.map((p) => <div key={p}>
-          <input className={s === 'taml' && !tamil ? 'deva' : s} value={names[p] ?? show(p, book.lang, s === 'iast' ? 'iast' : 'deva')} onChange={(e) => setNames({ ...names, [p]: e.target.value })} aria-label={`Written form of ${show(p, book.lang, s)}`} autoCapitalize="off" autoCorrect="off" autoComplete="off" spellCheck={false} />
-          {!tamil && <button type="button" className="deva" aria-pressed={nameOf(p).endsWith('ः')} aria-label="Visarga" onClick={() => visarga(p)}>ः</button>}
-        </div>)}
-      </div>}
-      {odd.length > 0 && <p className="err" role="alert">Each piece must be one word in {tamil ? 'Tamil' : 'Devanagari or English letters'}: {odd.join(', ')}</p>}
-      <div className="preview" aria-live="polite">{scripts.map((x, i) => <p key={x} className={`${x} ${i ? 'sub' : ''}`}>{words.map((w) => show(w, book.lang, x)).join(' ')}</p>)}</div>
-      <div className="actions">
-        <button className="gold-btn" disabled={odd.length > 0} onClick={() => { player.setWords(line, said); onClose() }}>Save split</button>
-        {player.mine.words[line] && <button className="plain" onClick={() => { player.setWords(line); onClose() }}>Put the original back</button>}
-      </div>
-    </Dialog>
-  )
-}
-
 /** Say how often a line, or a run of lines, is sung before moving on. */
 export function RepeatLines({ book, player, scripts, line, onClose }: Props & { line: number }) {
   const old = player.mine.loops.find((l) => line >= l.from && line <= l.to)
@@ -137,7 +82,7 @@ export function MyChanges({ player, scripts, onClose }: Props) {
   )
   return (
     <Dialog title="My changes" onClose={onClose}>
-      <p>Swipe a line sideways, or press the three dots beside it, to hide it, repeat it, split its long words or edit them. Changes are saved in this browser, for this book only.</p>
+      <p>Swipe a line sideways, or press the three dots beside it, to hide, repeat or edit it. While its options are open, tap a long word to split it. Changes are saved in this browser, for this book only.</p>
       {edits.length > 0 && <section className="mine"><h3>Edited lines</h3><ul>{edits.map((i) => <Item key={i} i={i} undo="Undo" onUndo={() => player.setWords(i)} />)}</ul></section>}
       {loops.length > 0 && <section className="mine"><h3>Repeats</h3><ul>{loops.map((l) => <Item key={l.from} i={l.from} note={`${linesOf(l.from, l.to)}, ${l.times} times`} undo="Stop" onUndo={() => player.change({ loops: loops.filter((x) => x !== l) })} />)}</ul></section>}
       {hidden.length > 0 && <section className="mine"><h3>Hidden lines</h3><ul>{[...hidden].sort((a, b) => a - b).map((i) => <Item key={i} i={i} undo="Show" onUndo={() => player.change({ hidden: hidden.filter((x) => x !== i) })} />)}</ul></section>}

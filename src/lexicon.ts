@@ -56,7 +56,7 @@ export function members(lex: Lexicon, key: string): string[] {
   return cut ? cut.slice(0, 2).flatMap((k) => flat(lex, k as string)) : []
 }
 /** The entry for a piece the reader has written, whether it stands there as a word, a stem or an unfinished stem. */
-export const entryFor = (lex: Lexicon, w: string) => ['', '=', '~'].map((x) => x + keyOf(w)).find((k) => lex.words[k]) ?? keyOf(w)
+export const entryFor = (lex: Lexicon, w: string) => ['', '=', '~'].map((x) => x + keyOf(w)).concat('=' + keyOf(w).replace(/ः$/, 'स्')).find((k) => lex.words[k]) ?? keyOf(w)
 
 /** Roots a word can reach by its first-listed readings. */
 export function rootsOf(lex: Lexicon, key: string, seen = new Set<string>()): Set<string> {

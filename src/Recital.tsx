@@ -1,9 +1,10 @@
-import { memo, useEffect, useMemo, useRef, useState } from 'react'
-import { EditLine, MyChanges, RepeatLines, SplitWords } from './Changes'
+import { Fragment, memo, useEffect, useMemo, useRef, useState } from 'react'
+import { EditLine, MyChanges, RepeatLines } from './Changes'
 import { Emblem } from './Emblem'
 import { Easel, pictures } from './Picture'
 import { ink, placeOf, Progress, Speed, Transport, useKeys, type ModeProps } from './Reader'
-import { written } from './mine'
+import { written, type Said } from './mine'
+import { samasa, tapWord, type Members } from './samasa'
 import { useSaved } from './settings'
 import { TamburaControl } from './TamburaControl'
 import { show } from './translit'
@@ -17,7 +18,7 @@ export function Recital({ book, player, v, scripts, busy, openVerses, openAbout 
   const [tapping, setTapping] = useSaved('tap', false), [art, setArt] = useSaved('pictures', true)
   const silent = !chanted || !voice, tap = silent && tapping
   const [open, setOpen] = useState<number>()                       // the line whose options are showing
-  const [panel, setPanel] = useState<{ what: 'edit' | 'repeat' | 'split'; line: number } | { what: 'mine' }>()
+  const [panel, setPanel] = useState<{ what: 'edit' | 'repeat'; line: number } | { what: 'mine' }>()
   const box = useRef<HTMLDivElement>(null)
   const heldUntil = useRef(0)
   useEffect(() => { player.setRange(); player.setOptions({ rate, repeat: 1, turn: false, voice, tap, mine: true }) }, [player, rate, voice, tap])
@@ -64,16 +65,17 @@ export function Recital({ book, player, v, scripts, busy, openVerses, openAbout 
   const next = then !== undefined ? () => seek(then) : undefined
   const marking = tap && v.playing
   useKeys(!busy && !panel, marking ? beat : player.toggle, back, next)
-  const act = (what: 'hide' | 'repeat' | 'edit' | 'split', line: number) => {
+  const act = (what: 'hide' | 'repeat' | 'edit', line: number) => {
     setOpen(undefined)
     const { hidden } = player.mine
     if (what === 'hide') player.change({ hidden: hidden.includes(line) ? hidden.filter((i) => i !== line) : [...hidden, line] })
     else { player.pause(); setPanel({ what, line }) }
   }
+  const put = (line: number, words: Said[]) => { player.pause(); player.setWords(line, words) }
   // While tapping a pace, the whole text is the button.
   const onTap = (e: React.MouseEvent) => {
     if (performance.now() - swiped < 400) { e.stopPropagation(); return }
-    if (marking && !(e.target as HTMLElement).closest('.tray, .more')) { e.stopPropagation(); beat() }
+    if (marking && !(e.target as HTMLElement).closest('.tray, .more, .open')) { e.stopPropagation(); beat() }
   }
   const loop = player.loopAt(v.line)
   const verse = player.lines[v.line].verse
@@ -97,7 +99,7 @@ export function Recital({ book, player, v, scripts, busy, openVerses, openAbout 
                 {player.lines.slice(x.first, book.verses[x.i + 1]?.first).map((l) => (
                   <Row key={l.i} line={l} book={book} scripts={scripts} seek={seek}
                     t={l.i < v.line ? Infinity : l.i > v.line ? -1 : v.t} now={l.i === v.line}
-                    hidden={player.hides(l.i)} looped={!!player.loopAt(l.i)} times={player.mine.loops.find((x) => x.from === l.i)?.times} open={open === l.i} more={setOpen} act={act} />
+                    hidden={player.hides(l.i)} looped={!!player.loopAt(l.i)} times={player.mine.loops.find((x) => x.from === l.i)?.times} open={open === l.i} more={setOpen} act={act} put={put} />
                 ))}
               </div>
             </section>
@@ -124,7 +126,6 @@ export function Recital({ book, player, v, scripts, busy, openVerses, openAbout 
         </div>
       </footer>
       {panel?.what === 'edit' && <EditLine {...{ book, player, scripts }} line={panel.line} onClose={() => setPanel(undefined)} />}
-      {panel?.what === 'split' && <SplitWords {...{ book, player, scripts }} line={panel.line} onClose={() => setPanel(undefined)} />}
       {panel?.what === 'repeat' && <RepeatLines {...{ book, player, scripts }} line={panel.line} onClose={() => setPanel(undefined)} />}
       {panel?.what === 'mine' && <MyChanges {...{ book, player, scripts }} onClose={() => setPanel(undefined)} />}
     </>
@@ -132,11 +133,15 @@ export function Recital({ book, player, v, scripts, busy, openVerses, openAbout 
 }
 
 /** Only the lines that change re-render while the text plays. */
-const Row = memo(function Row({ line, book, scripts, t, now, seek, hidden, times, looped, open, more, act }: {
+const Row = memo(function Row({ line, book, scripts, t, now, seek, hidden, times, looped, open, more, act, put }: {
   line: Line; book: Book; scripts: Script[]; t: number; now: boolean; seek: (i: number) => void
-  hidden: boolean; /** on the first line of a repeat */ times?: number; looped: boolean; open: boolean; more: (i?: number) => void; act: (what: 'hide' | 'repeat' | 'edit' | 'split', i: number) => void
+  hidden: boolean; /** on the first line of a repeat */ times?: number; looped: boolean; open: boolean; more: (i?: number) => void; act: (what: 'hide' | 'repeat' | 'edit', i: number) => void; put: (i: number, words: Said[]) => void
 }) {
   const text = useMemo(() => scripts.map((s) => line.words.map((w) => show(written(w), book.lang, s))), [line, book, scripts.join()])
+  // With its options open, a tap on a long word opens it into its samasa members, and a tap on a piece joins them again.
+  const [known, setKnown] = useState<Members>()
+  useEffect(() => { if (open) samasa(book)?.then(setKnown, () => {}) }, [open, book])
+  const taps = useMemo(() => (open && known ? line.words.map((_, i) => tapWord(line.words, i, known)) : []), [open, known, line])
   const from = useRef<{ x: number; y: number; dx: number }>(undefined)
   const move = (e: React.PointerEvent<HTMLElement>) => {
     const f = from.current
@@ -152,23 +157,27 @@ const Row = memo(function Row({ line, book, scripts, t, now, seek, hidden, times
     e.currentTarget.style.translate = ''
     if (e.type === 'pointerup' && Math.abs(dx) > 40) { swiped = performance.now(); more(open ? undefined : line.i) }
   }
+  const swipe = { onPointerDown: (e: React.PointerEvent) => { if (e.isPrimary) from.current = { x: e.clientX, y: e.clientY, dx: 0 } }, onPointerMove: move, onPointerUp: drop, onPointerCancel: drop, onPointerLeave: drop }
+  const body = <>
+    {scripts.map((s, si) => (
+      <span key={s} className={`${s} ${si ? 'sub' : ''}`} lang={s === 'deva' ? 'sa' : s === 'taml' ? 'ta' : `${book.lang}-Latn`}>
+        {text[si].map((w, i) => <Fragment key={i}>{taps[i]
+          ? <button {...ink(line.times[i], t)} data-cut aria-label={`${line.words[i].of ? 'Join' : 'Split'} ${w}`} onClick={() => put(line.i, taps[i]!)}>{w}</button>
+          : <span {...ink(line.times[i], t)}>{w}</span>}{' '}</Fragment>)}
+      </span>
+    ))}
+    {hidden && <span className="tagged">Hidden</span>}
+  </>
   return (
     <div className={`rowbox ${hidden ? 'hid' : ''} ${looped ? 'looped' : ''} ${now ? 'cur' : ''}`} data-line={line.i}>
       {times && <p className="times">Sung {times} times</p>}
-      <button className={`row ${now ? 'now' : t === Infinity ? 'past' : ''}`} aria-current={now || undefined} onClick={() => seek(line.i)}
-        onPointerDown={(e) => { if (e.isPrimary) from.current = { x: e.clientX, y: e.clientY, dx: 0 } }} onPointerMove={move} onPointerUp={drop} onPointerCancel={drop} onPointerLeave={drop}>
-        {scripts.map((s, si) => (
-          <span key={s} className={`${s} ${si ? 'sub' : ''}`} lang={s === 'deva' ? 'sa' : s === 'taml' ? 'ta' : `${book.lang}-Latn`}>
-            {text[si].map((w, i) => <span key={i} {...ink(line.times[i], t)}>{w}{' '}</span>)}
-          </span>
-        ))}
-        {hidden && <span className="tagged">Hidden</span>}
-      </button>
+      {open ? <div className={`row open ${now ? 'now' : ''}`} {...swipe}>{body}</div>
+        : <button className={`row ${now ? 'now' : t === Infinity ? 'past' : ''}`} aria-current={now || undefined} onClick={() => seek(line.i)} {...swipe}>{body}</button>}
       <button className="more" aria-label={`Options for line ${line.i + 1}`} aria-expanded={open} onClick={() => more(open ? undefined : line.i)}><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M5 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4z" /></svg></button>
       {open && <div className="tray">
+        {taps.some(Boolean) && <p className="hint">{[line.words.some((w, i) => taps[i] && !w.of) && 'Tap an underlined word to split it.', line.words.some((w) => w.of) && 'Tap a piece to join it again.'].filter(Boolean).join(' ')}</p>}
         <button onClick={() => act('hide', line.i)}>{hidden ? 'Show' : 'Hide'}</button>
         <button onClick={() => act('repeat', line.i)}>Repeat</button>
-        <button onClick={() => act('split', line.i)}>Split</button>
         <button onClick={() => act('edit', line.i)}>Edit</button>
       </div>}
     </div>

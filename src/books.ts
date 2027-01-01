@@ -6,6 +6,7 @@ import { estimate } from './metre'
 const raws = import.meta.glob<RawBook>(['/books/*/book.json', '!/books/_*/**'], { eager: true, import: 'default' })
 const timings = import.meta.glob<Timings>('/books/*/timings.json', { eager: true, import: 'default' })
 const wordFiles = import.meta.glob<string>('/books/*/words.json', { eager: true, query: '?url', import: 'default' })
+const samasaFiles = import.meta.glob<string>('/books/*/samasa.txt', { eager: true, query: '?url', import: 'default' })
 const voiceFiles = import.meta.glob<string>('/books/*/voices.json', { eager: true, query: '?url', import: 'default' })
 
 // Sounds are streamed one small file at a time from VITE_AUDIO (see .env.production), laid out as <book id>/<file>.
@@ -44,7 +45,7 @@ export function artByLine(book: Pick<Book, 'id' | 'lines'>, has: Map<string, str
   return book.lines.map((l) => runs.find((r) => l.i + 1 >= r.from && l.i + 1 <= r.to)?.url ?? findArt(book.id, l.verse.art, has))
 }
 
-export function build(raw: RawBook, t?: Timings, url: (f: string) => string | undefined = () => undefined, words?: string, voices?: string): Book {
+export function build(raw: RawBook, t?: Timings, url: (f: string) => string | undefined = () => undefined, words?: string, voices?: string, samasa?: string): Book {
   const defs = new Map<string, Word>()
   const resolve = (r: RawWord): Word => {
     if (r.ref) {
@@ -76,14 +77,14 @@ export function build(raw: RawBook, t?: Timings, url: (f: string) => string | un
   return {
     id: raw.id, order: raw.order ?? 1000, lang: raw.lang, title: raw.title, name: raw.name, about: raw.about, metre: raw.metre && [...new Set([raw.metre, ...raw.sections.flatMap((s) => s.verses.flatMap((v) => v.metre ?? []))].filter((m) => m && m !== 'gadya'))].join(', '),
     sources: raw.sources ?? [], vedic: !!raw.vedic, art: raw.art ? [raw.art] : [], artCredit: raw.artCredit, lines, verses,
-    tonic: t?.tonic, words, voices: voices ? { url: voices, file: url } : undefined,
+    tonic: t?.tonic, words, samasa, voices: voices ? { url: voices, file: url } : undefined,
   }
 }
 
 const builtIn = Object.entries(raws).map(([p, raw]) => {
   const dir = p.replace(/book\.json$/, '')
   const sound = soundOf(dir.split('/')[2])
-  return build(raw, timings[`${dir}timings.json`], sound, wordFiles[`${dir}words.json`], sound ? voiceFiles[`${dir}voices.json`] : undefined)
+  return build(raw, timings[`${dir}timings.json`], sound, wordFiles[`${dir}words.json`], sound ? voiceFiles[`${dir}voices.json`] : undefined, samasaFiles[`${dir}samasa.txt`])
 })
 
 export const library = (): Book[] => [...builtIn].sort((a, b) => a.order - b.order || a.name.localeCompare(b.name))

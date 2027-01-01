@@ -43,4 +43,5 @@ export interface Book {
   /** single words, once fetched */ say?: Voices
   voices?: { url: string; file: (f: string) => string | undefined }
   /** where tools/lexicon.py’s breakdown of every word lives */ words?: string
+  /** where the member words of its long words live */ samasa?: string
 }

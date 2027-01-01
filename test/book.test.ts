@@ -8,11 +8,12 @@ import { show, toDeva } from '../src/translit'
 import { estimate, wordMatras } from '../src/metre'
 import { pluck } from '../src/tambura'
 import { entryFor, keyOf, members, opens, plain, type Lexicon } from '../src/lexicon'
-import { units } from '../src/mine'
+import { sungOf, units } from '../src/mine'
+import { cutInto, readMembers, tapWord } from '../src/samasa'
 import { Player } from '../src/player'
 import timings from '../books/mahalakshmi-ashtakam/timings.json'
 import raw from '../books/mahalakshmi-ashtakam/book.json'
-import type { RawBook, Timings } from '../src/types'
+import type { RawBook, Timings, Word } from '../src/types'
 
 const book = build(raw as unknown as RawBook)
 const known = new Map<string, string>()
@@ -133,6 +134,15 @@ describe.each(['mahalakshmi-ashtakam', 'vishnu-sahasranamam'])('the member words
     })
     expect(bad.map(([w, m]) => `${w} = ${m.join(' + ')}`)).toEqual([])
   })
+  it('can each be split by a tap, with the same sounds for the chant', () => {
+    const known = readMembers(readFileSync(`books/${id}/samasa.txt`, 'utf8')), raw = JSON.parse(readFileSync(`books/${id}/book.json`, 'utf8')) as RawBook
+    const bad: string[] = []
+    for (const w of new Set(build(raw).lines.flatMap((l) => l.words.map((x) => x.w)))) {
+      const m = known.get(keyOf(w)), cut = m && cutInto(w, m)
+      if (m && (!cut || cut.length !== m.length || cut.map(sungOf).join('') !== w || cut.map((c) => (typeof c === 'string' ? c : c[1])).join() !== m.join())) bad.push(w)
+    }
+    expect(bad).toEqual([])
+  })
   it('have reached the breakdowns', () => {
     expect(lex.read).toBe(true)
     expect(rows.filter(([w, ms]) => members(lex, entryFor(lex, w)).length !== ms.length).map(([w]) => w)).toEqual([])
@@ -237,6 +247,15 @@ describe('the reader’s own way of reciting', () => {
     expect(units('श्रीविष्णोर्दिव्यसहस्रनाम')).toEqual(['श्री', 'वि', 'ष्', 'णो', 'र्', 'दि', 'व्', 'य', 'स', 'ह', 'स्', 'र', 'ना', 'म'])
     expect(units('विष्णुम्')).toEqual(['वि', 'ष्', 'णुम्'])
     for (const w of new Set(book.lines.flatMap((l) => l.words.map((x) => x.w)))) expect(units(w).join('')).toBe(w)
+  })
+  it('opens a tapped word into its samasa members, and joins it again', () => {
+    const known = readMembers('योगजे = योग + जे\n'), words: Word[] = [{ w: 'देवि' }, { w: 'योगजे' }, { w: 'योगजे' }]
+    expect(tapWord(words, 0, known)).toBeUndefined()
+    expect(tapWord(words, 1, known)).toEqual(['देवि', 'योग', 'जे', 'योगजे'])
+    const of = words[1], split: Word[] = [words[0], { w: 'योग', of }, { w: 'जे', of }, { w: 'योग', of }, { w: 'जे', of }]
+    expect(tapWord(split, 4, known)).toEqual(['देवि', 'योग', 'जे', 'योगजे'])
+    expect(tapWord(split, 1, known)).toEqual(['देवि', 'योगजे', 'योग', 'जे'])
+    expect(cutInto('सर्वविघ्नोपशान्तये', ['सर्व', 'विघ्न', 'उपशान्तये'])).toEqual(['सर्व', ['विघ्नो', 'विघ्न'], ['पशान्तये', 'उपशान्तये']])
   })
   it('keeps a change on its own line when the book gains a line above it', () => {
     make().change({ hidden: [5] })

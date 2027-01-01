@@ -55,10 +55,10 @@ export function WordPanel({ book, word, own, scripts, onClose, onWord, onPractis
   }
   const join = (j: Join) => j ? <p className="join">{text(j[0])} + {text(j[1])} becomes {text(j[2])}{j[3] ? ` (rule ${j[3]})` : ''}</p> : <p className="join">Joined with no change of sound</p>
 
-  const mine = top && lex && own?.length ? own.map((w) => entryFor(lex, w)) : undefined
+  const mine = top && lex && own?.length && !(e?.m?.length === own.length && e.m.every((k, i) => entryFor(lex, own[i]) === entryFor(lex, plain(k)))) ? own.map((w) => entryFor(lex, w)) : undefined
   const found = lex ? members(lex, here) : [], joined = mine ?? (e?.m || found.length > 2 ? found : undefined)
   const practise = (ks: string[]) => <button className="plain small" onClick={() => { hush(); onPractise(word, ks.map((k) => [plain(k), brief(lex!.words[k]?.g ?? lex!.also?.[k]) ?? ''])) }}>Practise this split</button>
-  const membersPart = () => joined && <Group title={mine ? 'Its words, as you split it' : e?.m ? `${joined.length} words joined` : `Possibly ${joined.length} words joined`} note={mine ? 'Tap a word to open it further.' : e?.m ? (e.by?.startsWith('Digital Corpus') ? 'This split is from the Digital Corpus of Sanskrit by Oliver Hellwig.' : 'This split was prepared for this app. A Sanskrit scholar has not checked it yet.') : 'A computer’s guess from the sandhi rules, not yet checked. If it is wrong, swipe the line in Recital to split it yourself.'}>
+  const membersPart = () => joined && <Group title={mine ? 'Its words, as you split it' : e?.m ? `${joined.length} words joined` : `Possibly ${joined.length} words joined`} note={mine ? 'Tap a word to open it further.' : e?.m ? (e.by?.startsWith('Digital Corpus') ? 'This split is from the Digital Corpus of Sanskrit by Oliver Hellwig.' : 'This split was prepared for this app. A Sanskrit scholar has not checked it yet.') : 'A computer’s guess from the sandhi rules, not yet checked. If it is wrong, you can edit the line in Recital.'}>
     <li className={mine || e?.m ? 'likely' : undefined}><div className="pieces many">{joined.map(piece)}</div>{top && (mine || e?.m) && practise(joined)}</li>
   </Group>
   const ruled = lex?.read && (joined || e?.forms?.length || e?.roots?.length || e?.short)          // people have read it, so other cuts are only a curiosity

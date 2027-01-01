@@ -27,7 +27,7 @@ export default defineConfig(({ mode }) => ({
       globPatterns: ['**/*.{js,css,html,svg,woff2}'],
       // Audio and pictures are kept the first time they are used, also when they come from the audio address.
       runtimeCaching: [{
-        urlPattern: ({ url }) => /\.(m4a|json|jpe?g|png|webp|avif)$/.test(url.pathname), handler: 'CacheFirst',
+        urlPattern: ({ url }) => /\.(m4a|json|txt|jpe?g|png|webp|avif)$/.test(url.pathname), handler: 'CacheFirst',
         options: { cacheName: 'media', cacheableResponse: { statuses: [200] }, expiration: { maxEntries: 5000 } },
       }],
     },
