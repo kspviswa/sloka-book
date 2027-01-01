@@ -51,7 +51,8 @@ Each folder in `books/` is one book. Add or delete a folder and rebuild; nothing
 | File | Written by | Holds |
 |---|---|---|
 | `book.json` | you, or `tools/book.py new` | text, translations, sources, picture tags |
-| `words.json` | `tools/lexicon.py` | every way each word breaks down |
+| `samasa.txt` | people | the member words of each long word, and whose reading it is |
+| `words.json` | `tools/lexicon.py`, then `tools/members.py` | every way each word breaks down, with those members first |
 | `timings.json` | `tools/render.py` | when each word is sung, and the tambura pitch |
 | `voices.json` | `tools/render.py` | where each spoken word is in the audio files |
 | `audio/` | `tools/render.py` | one clip per line, plus every word and piece; not in git |

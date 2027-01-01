@@ -122,6 +122,24 @@ it('opens a compound into its member words in one step', () => {
   expect(entryFor(lex, 'दिव्य')).toMatch(/दिव्य$/); expect(lex.words[entryFor(lex, 'विष्णोः')]).toBeTruthy()
 })
 
+describe.each(['mahalakshmi-ashtakam', 'vishnu-sahasranamam'])('the member words written down for %s', (id) => {
+  const lex = JSON.parse(readFileSync(`books/${id}/words.json`, 'utf8')) as Lexicon
+  const rows = readFileSync(`books/${id}/samasa.txt`, 'utf8').split('\n').filter((x) => x.includes(' = ')).map((x) => x.split(' = ')).map(([w, m]) => [w, m.split(' + ')] as [string, string[]])
+  it('spell the long word, in order', () => {
+    const roman = (w: string) => show(w, 'sa', 'iast').replace(/[’'\s]/g, '').replace(/m̐|[ṃṅñṇnm]/g, 'n')
+    const bad = rows.filter(([w, ms]) => {
+      let rest = roman(w)          // joining changes only the ends of a member, never its middle
+      return !ms.every((m) => { const r = roman(m).replace(/^[sś](?=..)/, '').replace(/as$/, 'aḥ').replace(/au$/, 'a'), core = r.replace(/^[aāiīuūṛe](?=..)/, '').replace(/(aḥ|.)$/, '').replace(/^(.)[aāiīuū]$/, '$1'), at = rest.indexOf(core); if (at < 0) return false; rest = rest.slice(at + core.length); return true })
+    })
+    expect(bad.map(([w, m]) => `${w} = ${m.join(' + ')}`)).toEqual([])
+  })
+  it('have reached the breakdowns', () => {
+    expect(lex.read).toBe(true)
+    expect(rows.filter(([w, ms]) => members(lex, entryFor(lex, w)).length !== ms.length).map(([w]) => w)).toEqual([])
+    expect(Object.values(lex.words).filter((e) => e.m && !e.by)).toEqual([])
+  })
+})
+
 describe('the split a scholar would choose is among those offered', () => {
   const lex = JSON.parse(readFileSync('books/mahalakshmi-ashtakam/words.json', 'utf8')) as Lexicon
   const answers = JSON.parse(readFileSync('test/answers/splits.json', 'utf8')) as Record<string, string[]>

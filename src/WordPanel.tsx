@@ -49,22 +49,27 @@ export function WordPanel({ book, word, own, scripts, onClose, onWord, onPractis
     const body = <>
       <span className={scripts[0]}>{text(k)}</span>
       {scripts[1] && <span className={`${scripts[1]} sub`}>{text(k, scripts[1])}</span>}
-      <span className="g">{brief(x?.g) ?? 'Not in the dictionary'}</span>
+      <span className="g">{brief(x?.g ?? lex!.also?.[k]) ?? 'Not in the dictionary'}</span>
     </>
     return x && (kd === 'word' || kd === 'root') ? <button key={i} className={`piece ${kd}`} disabled={loop} onClick={() => go([...trail, k])}>{body}</button> : <span key={i} className={`piece ${kd}`}>{body}</span>
   }
   const join = (j: Join) => j ? <p className="join">{text(j[0])} + {text(j[1])} becomes {text(j[2])}{j[3] ? ` (rule ${j[3]})` : ''}</p> : <p className="join">Joined with no change of sound</p>
 
   const mine = top && lex && own?.length ? own.map((w) => entryFor(lex, w)) : undefined
-  const found = lex ? members(lex, here) : [], joined = mine ?? (found.length > 2 ? found : undefined)
-  const membersPart = () => joined && <Group title={mine ? 'Its words, as you split it' : `Possibly ${joined.length} words joined`} note={mine ? 'Tap a word to open it further.' : 'A computer’s guess from the sandhi rules, not yet checked. If it is wrong, swipe the line in Recital to split it yourself.'}>
-    <li className={mine && 'likely'}><div className="pieces many">{joined.map(piece)}</div></li>
+  const found = lex ? members(lex, here) : [], joined = mine ?? (e?.m || found.length > 2 ? found : undefined)
+  const practise = (ks: string[]) => <button className="plain small" onClick={() => { hush(); onPractise(word, ks.map((k) => [plain(k), brief(lex!.words[k]?.g ?? lex!.also?.[k]) ?? ''])) }}>Practise this split</button>
+  const membersPart = () => joined && <Group title={mine ? 'Its words, as you split it' : e?.m ? `${joined.length} words joined` : `Possibly ${joined.length} words joined`} note={mine ? 'Tap a word to open it further.' : e?.m ? (e.by?.startsWith('Digital Corpus') ? 'This split is from the Digital Corpus of Sanskrit by Oliver Hellwig.' : 'This split was prepared for this app. A Sanskrit scholar has not checked it yet.') : 'A computer’s guess from the sandhi rules, not yet checked. If it is wrong, swipe the line in Recital to split it yourself.'}>
+    <li className={mine || e?.m ? 'likely' : undefined}><div className="pieces many">{joined.map(piece)}</div>{top && (mine || e?.m) && practise(joined)}</li>
   </Group>
-  const cutsPart = () => <>
+  const ruled = lex?.read && (joined || e?.forms?.length || e?.roots?.length || e?.short)          // people have read it, so other cuts are only a curiosity
+  const cutsPart = () => ruled ? !!e?.cuts?.length && <details className="fold others"><summary>Other cuts the sandhi rules allow</summary>
+    <p className="hint">The rules look only at sound, so most of these do not fit the meaning.</p>
+    <ul>{e.cuts.map(([a, b, j], i) => <li key={i}><div className="pieces plus">{[a, b].map(piece)}</div>{join(j)}</li>)}</ul>
+  </details> : <>
           {!!e!.cuts?.length && <Group title={joined ? 'Cut in two, with the rule that joins them' : e!.cuts.length === 1 ? 'It splits one way' : `It can split ${e!.cuts.length} ways`} note={e!.cuts.length > 1 ? 'The sandhi rules allow all of these, but only one is right here. Nobody has checked which.' : undefined}>
             {e!.cuts.map(([a, b, j], i) => <li key={i}>
               <div className="pieces plus">{[a, b].map(piece)}</div>{join(j)}
-              {top && <button className="plain small" onClick={() => { hush(); onPractise(word, [...flat(lex!, a), ...flat(lex!, b)].map((k) => [plain(k), brief(lex!.words[k]?.g) ?? ''])) }}>Practise this split</button>}
+              {top && practise([...flat(lex!, a), ...flat(lex!, b)])}
             </li>)}
           </Group>}
   </>
@@ -107,7 +112,7 @@ export function WordPanel({ book, word, own, scripts, onClose, onWord, onPractis
           {e?.short && <Group title="It stands in for">
             <li><div className="pieces or">{e!.short[0].map(piece)}</div><p className="join">Rule {e!.short[1]}, <span className={scripts[0]}>{text(lex.sutras[e!.short[1]] ?? '')}</span></p></li>
           </Group>}
-          {e && (e.likely === 'cut' || joined ? <>{cutsPart()}{sourcePart()}</> : <>{sourcePart()}{cutsPart()}</>)}
+          {e && (!ruled && (e.likely === 'cut' || joined) ? <>{cutsPart()}{sourcePart()}</> : <>{sourcePart()}{cutsPart()}</>)}
         </>)}
       {kin.length > 0 && <div className="kin">
         <h3>From the same root in this text</h3>

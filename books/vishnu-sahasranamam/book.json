@@ -29,6 +29,14 @@
    "for": "Translation of other verses",
    "title": "Prepared for this app",
    "note": "Covers what is not in Ganguli’s text: the opening prayers, verses 14 to 16 of Bhishma’s teaching, the nyasa, the meditation, verse 108 of the names, the closing prayers, and the short lines that name the speaker or repeat an ending. Not yet reviewed by a Sanskrit scholar."
+  },
+  {
+   "for": "Word splits",
+   "title": "Digital Corpus of Sanskrit, Mahabharata 13.135",
+   "by": "Oliver Hellwig",
+   "url": "https://github.com/OliverHellwig/sanskrit",
+   "licence": "CC BY 4.0",
+   "note": "Covers the long words whose split matches the corpus. The corpus stops about a third of the way through the names. All other splits were prepared for this app and have not been reviewed by a Sanskrit scholar. Each word says which it is."
   }
  ],
  "sections": [

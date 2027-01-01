@@ -72,7 +72,7 @@
    {
     "name": "Digital Corpus of Sanskrit",
     "by": "Oliver Hellwig",
-    "gave": "The English word meanings, shortened here, and the texts Vidyut counted words in.",
+    "gave": "The English word meanings, shortened here; the texts Vidyut counted words in; and its word-by-word reading of the Mahabharata, used here to check how long words in the Vishnu Sahasranamam divide.",
     "licence": "CC BY 4.0",
     "url": "https://github.com/OliverHellwig/sanskrit"
    },

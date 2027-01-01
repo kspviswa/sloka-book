@@ -14,6 +14,7 @@ Meanings: Digital Corpus of Sanskrit dictionary (Oliver Hellwig, CC BY 4.0) for 
 Writes books/<id>/words.json. Keys: "word", "=stem", "√root", "-ending", "prefix-".
 """
 import csv, glob, json, os, re, sys
+import members
 import msgpack
 from collections import defaultdict
 from functools import lru_cache
@@ -409,3 +410,4 @@ if __name__ == "__main__":
         n = sorted(len(out[deva(shown(slp(w)))].get("cuts", [])) for w in ws)
         print(f"{i}: {len(ws)} words, {len(out)} pieces, {os.path.getsize(path)/1e6:.1f} MB; cuts per word: middle {n[len(n)//2]}, most {n[-1]}")
         if none: print("  no reading by rule:", " ".join(none))
+        if os.path.exists(f"{ROOT}/books/{i}/samasa.txt"): members.run(i)

@@ -148,7 +148,8 @@ a { color: var(--zari); text-underline-offset: .2em; }
 .round.on svg { animation: beat .5s infinite alternate; } @keyframes beat { to { transform: scale(1.2); } }
 .sense { font-size: 1.25rem; line-height: 1.4; margin-top: .5rem; } .sense.quiet { color: var(--soft); }
 .ways { margin-top: 1.5rem; } .ways h3, .kin h3 { font-size: 1.2rem; color: var(--zari); } .ways .hint { margin-top: .15rem; }
-.ways > ul { list-style: none; margin: .7rem 0 0; padding: 0; display: grid; gap: 1.1rem; animation: unfold .25s ease-out; } @keyframes unfold { from { opacity: 0; transform: translateY(-.5rem); } }
+.others { margin-top: 1.5rem; }
+.ways > ul, .others > ul { list-style: none; margin: .7rem 0 0; padding: 0; display: grid; gap: 1.1rem; animation: unfold .25s ease-out; } @keyframes unfold { from { opacity: 0; transform: translateY(-.5rem); } }
 .pieces { display: flex; align-items: stretch; gap: .5rem; } .pieces > * { flex: 1 1 0; min-width: 0; }
 .pieces.many { flex-wrap: wrap; } .pieces.many > * { flex: 1 1 8rem; }
 .piece { display: grid; align-content: start; text-align: left; background: var(--silk-3); border-radius: 10px; padding: .55rem .85rem .7rem; font-size: 1.45rem; line-height: 1.4; overflow-wrap: anywhere; transition: background .15s; } button.piece:not(:disabled):hover { background: var(--silk-4); }

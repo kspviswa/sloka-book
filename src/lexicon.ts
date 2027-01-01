@@ -11,9 +11,11 @@ export interface Entry {
   /** stems or roots this form can come from */ forms?: Way[]
   /** roots and endings this stem can be made from */ roots?: Way[]
   /** every way to cut it in two */ cuts?: [string, string, Join][]
+  /** its member words, as read by people (books/<id>/samasa.txt) */ m?: string[]
+  /** whose reading that is */ by?: string
   /** which reading to suggest: the first cut, or one whole word */ likely?: 'cut' | 'one'
 }
-export interface Lexicon { words: Record<string, Entry>; sutras: Record<string, string> }
+export interface Lexicon { words: Record<string, Entry>; sutras: Record<string, string>; /** people have read this book’s long words, so one without members is a single word */ read?: boolean; /** meanings of members that have no entry */ also?: Record<string, string> }
 export type Kind = 'root' | 'ending' | 'prefix' | 'word'
 
 const files = new Map<string, Promise<Lexicon>>()
@@ -47,8 +49,9 @@ export function flat(lex: Lexicon, key: string, depth = 0): string[] {
   return e.cuts[0].slice(0, 2).flatMap((k) => flat(lex, k as string, depth + 1))
 }
 
-/** The member words of a long word, when it is most likely several joined: the samasta-pada opened out in one step. */
+/** The member words of a long word, the samasta-pada opened out in one step: as people read it, or else the rules’ best guess. */
 export function members(lex: Lexicon, key: string): string[] {
+  if (lex.read || lex.words[key]?.m) return lex.words[key]?.m ?? []
   const e = lex.words[key], cut = e?.likely === 'cut' || (!e?.forms?.length && !e?.roots?.length && !e?.short) ? e?.cuts?.[0] : undefined
   return cut ? cut.slice(0, 2).flatMap((k) => flat(lex, k as string)) : []
 }

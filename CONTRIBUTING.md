@@ -36,7 +36,7 @@ Optional. Add only pictures you made or may share, name the artist in the pull r
 - **Do not add audio files.** Git ignores them here, and they live in [a repository of their own](https://github.com/kspviswa/sloka-book-audio). Never add a commercial recording, and never imitate a real person's voice.
 - **If you have a Mac with Apple silicon**, run `tools/setup.sh`, then `python3 tools/book.py make <book id>`. Commit the `words.json` it makes, and `timings.json` and `voices.json` if there are any. Say in the pull request that you have the audio.
 - **If you do not**, send only `book.json` and say so. The maintainer will make the rest. Until then, one check will fail for a Sanskrit book: "every Sanskrit book has its breakdowns, voices and timings".
-- **Do not edit `words.json`, `timings.json` or `voices.json` by hand.** If a word splits wrongly, open an issue with the word and its verse.
+- **Do not edit `words.json`, `timings.json` or `voices.json` by hand.** If a long word splits wrongly, correct its line in the book's `samasa.txt` and run `python3 tools/members.py <book id>`, or open an issue with the word and its verse.
 
 ### Before you open a pull request
 
