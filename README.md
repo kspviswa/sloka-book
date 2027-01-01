@@ -91,7 +91,7 @@ python3 tools/book.py lines mahalakshmi-ashtakam
 
 In Recital the picture follows the line being sung: beside the text on a wide screen, above it on a phone or an upright tablet. The Workbench shows no pictures. About 1200 × 1500 pixels suits every screen. A book with no pictures gives the text the full width.
 
-**The Upakatha sketches are not for reuse.** The pictures in `books/mahalakshmi-ashtakam/art` and `books/vishnu-sahasranamam/art` are © Viswa Kumar, ByteBanyan Arts, all rights reserved. If you copy this project, delete them; the books work without pictures.
+**The Upakatha sketches are not for reuse.** The pictures in `books/mahalakshmi-ashtakam/art` and `books/vishnu-sahasranamam/art` are © Viswa Kumar, ByteBanyan Arts, all rights reserved. If you copy this project, delete them, and `public/og.jpg`, which contains one; the books work without pictures.
 
 ## Making the audio
 
@@ -122,3 +122,10 @@ The voices, code and dictionary are fixed to the versions this app was made with
 ## Credits
 
 The app's Credits page (`#/credits`) thanks everyone whose work it uses. It is built from [credits.json](credits.json), plus the `sources` in each `book.json`. When you add a tool, voice, font or data set, add it to `credits.json`.
+
+## Licence
+
+The code is free to use, change and share under the [MIT licence](LICENSE). That licence does not cover:
+
+- **The Upakatha sketches**, in every `books/<id>/art` folder, and the sharing image `public/og.jpg`, which contains one. They are © Viswa Kumar, ByteBanyan Arts, all rights reserved.
+- **The books' texts, translations and word data**, which keep the licences of their sources. Each `book.json` names them under `sources`, and [credits.json](credits.json) lists the dictionary, fonts and voices. For example, the Sanskrit text of Vishnu Sahasranamam is CC BY-SA 4.0, and the dictionary meanings are CC BY 4.0.
