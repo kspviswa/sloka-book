@@ -1,0 +1,9405 @@
+{
+ "id": "sri-rudram",
+ "order": 30,
+ "lang": "sa",
+ "title": "श्रीरुद्रम्",
+ "name": "Sri Rudram",
+ "about": "Namakam and Chamakam from the Taittirīya Saṁhitā of the Krishna Yajurveda (4.5 and 4.7), with svara marks. It opens with ॐ नमो भगवते रुद्राय and has closing mantras from Taittirīya texts after Namakam, and a peace prayer after Chamakam. The nyāsa and dhyāna verses are not included, nor the two Ṛgveda verses some recite at the end of Namakam. The long svarita (dīrgha svarita) is not marked apart from the short one. The sign ꣳ is the Taittirīya way of saying ṃ, close to “gm”. The numbers in each anuvāka are only for finding your place.",
+ "art": "shiva",
+ "vedic": true,
+ "sources": [
+  {
+   "for": "Sanskrit text with svara",
+   "title": "तैत्तिरीयसंहिता ४.५, ४.७, १.८.६, ३.३.२, ५.५.९",
+   "by": "Traditional. Accented text shared by Muralidhara in the vishvAsa Veda collection",
+   "licence": "Public domain",
+   "url": "https://github.com/vishvAsa/vedAH_yajuH",
+   "note": "Slips of typing were corrected. Every letter of Namakam and Chamakam was compared by computer with Sanskrit Wikisource, and the svara marks with a second accented copy in the same collection. No Vedic scholar has checked it yet."
+  },
+  {
+   "for": "Closing mantras text",
+   "title": "महानारायणोपनिषत् (तैत्तिरीयारण्यकम् १०)",
+   "by": "Traditional, from the same collection",
+   "licence": "Public domain",
+   "url": "https://github.com/vishvAsa/vedAH_yajuH",
+   "note": "ये ते सहस्रम्, मृत्यवे स्वाहा, प्राणानां ग्रन्थिरसि and नमो रुद्राय विष्णवे."
+  },
+  {
+   "for": "Comparison text",
+   "title": "तैत्तिरीयसंहिता, without svara",
+   "by": "Sanskrit Wikisource",
+   "licence": "CC BY-SA 4.0",
+   "url": "https://sa.wikisource.org/wiki/तैत्तिरीयसंहिता(विस्वरः)"
+  },
+  {
+   "for": "English translation",
+   "title": "Prepared for this app",
+   "note": "Made with a computer’s help and not yet reviewed by a Sanskrit scholar. Many names of Rudra have more than one traditional meaning; one is given here."
+  }
+ ],
+ "sections": [
+  {
+   "title": "Opening",
+   "verses": [
+    {
+     "n": "1",
+     "en": [
+      "Om, salutations to the blessed lord Rudra."
+     ],
+     "lines": [
+      [
+       {
+        "w": "ॐ",
+        "g": "the sacred syllable"
+       },
+       {
+        "w": "नमो",
+        "g": "salutation"
+       },
+       {
+        "w": "भगवते",
+        "g": "to the blessed lord"
+       },
+       {
+        "w": "रुद्राय",
+        "g": "to Rudra, who drives away sorrow"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Namakam, anuvāka 1",
+   "verses": [
+    {
+     "n": "1",
+     "en": [
+      "Salutations to your anger, Rudra, and salutations to your arrow.",
+      "Salutations to your bow, and salutations to your two arms."
+     ],
+     "lines": [
+      [
+       {
+        "w": "नम॑स्ते",
+        "g": "salutation to you"
+       },
+       {
+        "w": "रुद्र",
+        "g": "O Rudra"
+       },
+       {
+        "w": "म॒न्यव॑",
+        "g": "to the anger"
+       },
+       {
+        "w": "उ॒तो",
+        "g": "and also"
+       },
+       {
+        "w": "त॒",
+        "g": "your"
+       },
+       {
+        "w": "इष॑वे॒",
+        "g": "to the arrow"
+       },
+       {
+        "w": "नमः॑",
+        "g": "salutation"
+       }
+      ],
+      [
+       {
+        "ref": "नम॑स्ते"
+       },
+       {
+        "w": "अस्तु॒",
+        "g": "let there be"
+       },
+       {
+        "w": "धन्व॑ने",
+        "g": "to the bow"
+       },
+       {
+        "w": "बा॒हुभ्या॑मु॒त",
+        "g": "to the two arms, and"
+       },
+       {
+        "w": "ते॒",
+        "g": "your, to you"
+       },
+       {
+        "ref": "नमः॑"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "2",
+     "en": [
+      "That arrow of yours which has become most gentle, that bow of yours which has become gentle,",
+      "and that quiver of yours which is gentle: with these, Rudra, make us happy."
+     ],
+     "lines": [
+      [
+       {
+        "w": "या",
+        "g": "which"
+       },
+       {
+        "ref": "त॒"
+       },
+       {
+        "w": "इषुः॑",
+        "g": "arrow"
+       },
+       {
+        "w": "शि॒वत॑मा",
+        "g": "most gentle"
+       },
+       {
+        "w": "शि॒वं",
+        "g": "gentle, kind"
+       },
+       {
+        "w": "ब॒भूव॑",
+        "g": "has become"
+       },
+       {
+        "ref": "ते॒"
+       },
+       {
+        "w": "धनुः॑",
+        "g": "bow"
+       }
+      ],
+      [
+       {
+        "w": "शि॒वा",
+        "g": "gentle, kind"
+       },
+       {
+        "w": "श॑र॒व्या॑",
+        "g": "quiver, or volley of arrows"
+       },
+       {
+        "ref": "या"
+       },
+       {
+        "w": "तव॒",
+        "g": "your"
+       },
+       {
+        "w": "तया॑",
+        "g": "with that"
+       },
+       {
+        "w": "नो",
+        "g": "us, our"
+       },
+       {
+        "ref": "रुद्र"
+       },
+       {
+        "w": "मृडय",
+        "g": "make happy"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "3",
+     "en": [
+      "Rudra, that form of yours which is gentle, not fierce, and which shows no evil,",
+      "with that most peaceful form look upon us, you who bless from the mountain."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "या"
+       },
+       {
+        "w": "ते॑",
+        "g": "your, to you"
+       },
+       {
+        "ref": "रुद्र"
+       },
+       {
+        "ref": "शि॒वा"
+       },
+       {
+        "w": "त॒नूरघो॒रापा॑पकाशिनी",
+        "g": "form, not fierce, showing no evil"
+       }
+      ],
+      [
+       {
+        "ref": "तया॑"
+       },
+       {
+        "w": "नस्त॒नुवा॒",
+        "g": "with the form, us"
+       },
+       {
+        "w": "शन्त॑मया॒",
+        "g": "with the most peaceful"
+       },
+       {
+        "w": "गिरि॑शन्ता॒भि",
+        "g": "towards, O you who bless from the mountain"
+       },
+       {
+        "w": "चा॑कशीहि",
+        "g": "look upon"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "4",
+     "en": [
+      "The arrow you hold in your hand to shoot, you who bless from the mountain,",
+      "make it gentle, protector on the mountain. Do not harm our people or the moving world."
+     ],
+     "lines": [
+      [
+       {
+        "w": "यामिषुं॑",
+        "g": "the arrow which"
+       },
+       {
+        "w": "गिरिशन्त॒",
+        "g": "O you who bless from the mountain"
+       },
+       {
+        "w": "हस्ते॒",
+        "g": "in the hand"
+       },
+       {
+        "w": "बिभ॒र्ष्यस्त॑वे",
+        "g": "you hold, to shoot"
+       }
+      ],
+      [
+       {
+        "w": "शि॒वां",
+        "g": "gentle"
+       },
+       {
+        "w": "गि॑रित्र॒",
+        "g": "O protector on the mountain"
+       },
+       {
+        "w": "तां",
+        "g": "her, that one"
+       },
+       {
+        "w": "कु॑रु॒",
+        "g": "make"
+       },
+       {
+        "w": "मा",
+        "g": "do not"
+       },
+       {
+        "w": "हि॑ꣳसीः॒",
+        "g": "harm"
+       },
+       {
+        "w": "पुरु॑षं॒",
+        "g": "person, people"
+       },
+       {
+        "w": "जग॑त्",
+        "g": "the moving world"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "5",
+     "en": [
+      "With kind words we call to you, mountain dweller,",
+      "so that this whole world of ours may be free of disease and glad at heart."
+     ],
+     "lines": [
+      [
+       {
+        "w": "शि॒वेन॒",
+        "g": "with kind"
+       },
+       {
+        "w": "वच॑सा",
+        "g": "with words"
+       },
+       {
+        "w": "त्वा॒",
+        "g": "you"
+       },
+       {
+        "w": "गिरि॒शाच्छा॑",
+        "g": "towards, O mountain dweller"
+       },
+       {
+        "w": "वदामसि",
+        "g": "we speak"
+       }
+      ],
+      [
+       {
+        "w": "यथा॑",
+        "g": "so that"
+       },
+       {
+        "w": "नः॒",
+        "g": "our, us"
+       },
+       {
+        "w": "सर्व॒मिज्जग॑दय॒क्ष्मꣳ",
+        "g": "the whole world, free of disease"
+       },
+       {
+        "w": "सु॒मना॒",
+        "g": "glad at heart"
+       },
+       {
+        "w": "अस॑त्",
+        "g": "may be"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "6",
+     "en": [
+      "He has spoken up for us, the advocate, the first, the divine physician,",
+      "crushing all serpents and all the sorceresses."
+     ],
+     "lines": [
+      [
+       {
+        "w": "अध्य॑वोचदधिव॒क्ता",
+        "g": "the advocate has spoken up"
+       },
+       {
+        "w": "प्र॑थ॒मो",
+        "g": "the first"
+       },
+       {
+        "w": "दैव्यो॑",
+        "g": "divine"
+       },
+       {
+        "w": "भि॒षक्",
+        "g": "physician"
+       }
+      ],
+      [
+       {
+        "w": "अही॑ꣳश्च॒",
+        "g": "and serpents"
+       },
+       {
+        "w": "सर्वा॑ञ्ज॒म्भय॒न्त्सर्वा॑श्च",
+        "g": "crushing all, and all"
+       },
+       {
+        "w": "यातुधा॒न्यः॑",
+        "g": "sorceresses"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "7",
+     "en": [
+      "He who is coppery, pink and tawny, the most auspicious one,",
+      "and these Rudras who stand around him in the directions by the thousand: we ask that their anger turn away."
+     ],
+     "lines": [
+      [
+       {
+        "w": "अ॒सौ",
+        "g": "he there"
+       },
+       {
+        "w": "यस्ता॒म्रो",
+        "g": "who is coppery"
+       },
+       {
+        "w": "अ॑रु॒ण",
+        "g": "pink as dawn"
+       },
+       {
+        "w": "उ॒त",
+        "g": "and"
+       },
+       {
+        "w": "ब॒भ्रुः",
+        "g": "tawny"
+       },
+       {
+        "w": "सु॑म॒ङ्गलः॑",
+        "g": "most auspicious"
+       }
+      ],
+      [
+       {
+        "w": "ये",
+        "g": "those who"
+       },
+       {
+        "w": "चे॒माꣳ",
+        "g": "and around him"
+       },
+       {
+        "w": "रु॒द्रा",
+        "g": "the Rudras"
+       },
+       {
+        "w": "अ॒भितो॑",
+        "g": "around"
+       },
+       {
+        "w": "दि॒क्षु",
+        "g": "in the directions"
+       },
+       {
+        "w": "श्रि॒ताः",
+        "g": "standing, resting"
+       },
+       {
+        "w": "स॑हस्र॒शोऽवै॑षा॒ꣳ",
+        "g": "by the thousand; away, of these"
+       },
+       {
+        "w": "हेड॑",
+        "g": "anger"
+       },
+       {
+        "w": "ईमहे",
+        "g": "we ask"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "8",
+     "en": [
+      "He who glides down there, blue-necked and deep red:",
+      "the cowherds have seen him, the women carrying water have seen him,",
+      "and all beings have seen him. May he, once seen, make us happy."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "अ॒सौ"
+       },
+       {
+        "w": "यो॑ऽव॒सर्प॑ति॒",
+        "g": "who glides down"
+       },
+       {
+        "w": "नील॑ग्रीवो॒",
+        "g": "blue-necked"
+       },
+       {
+        "w": "विलो॑हितः",
+        "g": "deep red"
+       }
+      ],
+      [
+       {
+        "w": "उ॒तैनं॑",
+        "g": "and him"
+       },
+       {
+        "w": "गो॒पा",
+        "g": "the cowherds"
+       },
+       {
+        "w": "अ॑दृश॒न्नदृ॑शन्नुदहा॒र्यः॑",
+        "g": "have seen; have seen, the women carrying water"
+       }
+      ],
+      [
+       {
+        "w": "उ॒तैनं॒",
+        "g": "and him"
+       },
+       {
+        "w": "विश्वा॑",
+        "g": "all"
+       },
+       {
+        "w": "भू॒तानि॒",
+        "g": "beings"
+       },
+       {
+        "w": "स",
+        "g": "he, that one"
+       },
+       {
+        "w": "दृ॒ष्टो",
+        "g": "once seen"
+       },
+       {
+        "w": "मृ॑डयाति",
+        "g": "may he make happy"
+       },
+       {
+        "w": "नः",
+        "g": "our, us"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "9",
+     "en": [
+      "Let there be salutation to the blue-necked, thousand-eyed, generous one.",
+      "And to those who are his attendants, I have offered salutation."
+     ],
+     "lines": [
+      [
+       {
+        "w": "नमो॑",
+        "g": "salutation"
+       },
+       {
+        "ref": "अस्तु॒"
+       },
+       {
+        "w": "नील॑ग्रीवाय",
+        "g": "to the blue-necked one"
+       },
+       {
+        "w": "सहस्रा॒क्षाय॑",
+        "g": "to the thousand-eyed one"
+       },
+       {
+        "w": "मी॒ढुषे॑",
+        "g": "to the generous one"
+       }
+      ],
+      [
+       {
+        "w": "अथो॒",
+        "g": "and then"
+       },
+       {
+        "ref": "ये"
+       },
+       {
+        "w": "अ॑स्य॒",
+        "g": "his"
+       },
+       {
+        "w": "सत्वा॑नो॒ऽहं",
+        "g": "attendants; I"
+       },
+       {
+        "w": "तेभ्यो॑ऽकरं॒",
+        "g": "to them I have made"
+       },
+       {
+        "ref": "नमः॑"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "10",
+     "en": [
+      "Loosen the bowstring from both ends of your bow,",
+      "and put away, lord, the arrows in your hand."
+     ],
+     "lines": [
+      [
+       {
+        "w": "प्र",
+        "g": "forth, fully"
+       },
+       {
+        "w": "मु॑ञ्च॒",
+        "g": "loosen"
+       },
+       {
+        "w": "धन्व॑न॒स्त्वमु॒भयो॒रार्त्नि॑यो॒र्ज्याम्",
+        "g": "you, the string from both ends of the bow"
+       }
+      ],
+      [
+       {
+        "w": "याश्च॑",
+        "g": "and those which"
+       },
+       {
+        "ref": "ते॒"
+       },
+       {
+        "w": "हस्त॒",
+        "g": "in the hand"
+       },
+       {
+        "w": "इष॑वः॒",
+        "g": "arrows"
+       },
+       {
+        "w": "परा॒",
+        "g": "away"
+       },
+       {
+        "w": "ता",
+        "g": "those"
+       },
+       {
+        "w": "भ॑गवो",
+        "g": "O blessed lord"
+       },
+       {
+        "w": "वप",
+        "g": "throw, put away"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "11",
+     "en": [
+      "Unstringing your bow, thousand-eyed one with a hundred quivers,",
+      "and blunting the tips of your arrows, be gentle and kind to us."
+     ],
+     "lines": [
+      [
+       {
+        "w": "अ॒व॒तत्य॒",
+        "g": "having unstrung"
+       },
+       {
+        "w": "धनु॒स्त्वꣳ",
+        "g": "the bow, you"
+       },
+       {
+        "w": "सह॑स्राक्ष॒",
+        "g": "O thousand-eyed one"
+       },
+       {
+        "w": "शते॑षुधे",
+        "g": "O you with a hundred quivers"
+       }
+      ],
+      [
+       {
+        "w": "नि॒शीर्य॑",
+        "g": "having blunted"
+       },
+       {
+        "w": "श॒ल्यानां॒",
+        "g": "of the arrowheads"
+       },
+       {
+        "w": "मुखा॑",
+        "g": "the points, faces"
+       },
+       {
+        "w": "शि॒वो",
+        "g": "gentle, kind"
+       },
+       {
+        "w": "नः॑",
+        "g": "our, us"
+       },
+       {
+        "w": "सु॒मना॑",
+        "g": "glad at heart"
+       },
+       {
+        "w": "भव",
+        "g": "be"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "12",
+     "en": [
+      "May the bow of the one with matted hair be unstrung, and his quiver be empty of arrowheads.",
+      "His arrows have vanished, and his scabbard is empty."
+     ],
+     "lines": [
+      [
+       {
+        "w": "विज्यं॒",
+        "g": "unstrung"
+       },
+       {
+        "ref": "धनुः॑"
+       },
+       {
+        "w": "कप॒र्दिनो॒",
+        "g": "of the one with matted hair"
+       },
+       {
+        "w": "विश॑ल्यो॒",
+        "g": "without arrowheads"
+       },
+       {
+        "w": "बाण॑वाꣳ",
+        "g": "the quiver"
+       },
+       {
+        "ref": "उ॒त"
+       }
+      ],
+      [
+       {
+        "w": "अने॑शन्न॒स्येष॑व",
+        "g": "vanished are his arrows"
+       },
+       {
+        "w": "आ॒भुर॑स्य",
+        "g": "empty, his"
+       },
+       {
+        "w": "निष॒ङ्गथिः॑",
+        "g": "scabbard"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "13",
+     "en": [
+      "Most generous one, with the weapon and the bow that are in your hand,",
+      "free of disease as they are, protect us on every side."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "या"
+       },
+       {
+        "ref": "ते॑"
+       },
+       {
+        "w": "हे॒तिर्मी॑ढुष्टम॒",
+        "g": "weapon, O most generous one"
+       },
+       {
+        "w": "हस्ते॑",
+        "g": "in the hand"
+       },
+       {
+        "ref": "ब॒भूव॑"
+       },
+       {
+        "ref": "ते॒"
+       },
+       {
+        "ref": "धनुः॑"
+       }
+      ],
+      [
+       {
+        "w": "तया॒स्मान्",
+        "g": "with that, us"
+       },
+       {
+        "w": "वि॒श्वत॒स्त्वम॑य॒क्ष्मया॒",
+        "g": "on every side, you, with what is free of disease"
+       },
+       {
+        "w": "परि॑ब्भुज",
+        "g": "protect all around"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "14",
+     "en": [
+      "Let there be salutation to your weapon, not drawn yet bold,",
+      "and salutation to both your arms and to your bow."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नम॑स्ते"
+       },
+       {
+        "w": "अ॒स्त्वायु॑धा॒याना॑तताय",
+        "g": "let there be, to the weapon not drawn"
+       },
+       {
+        "w": "धृ॒ष्णवे॑",
+        "g": "to the bold one"
+       }
+      ],
+      [
+       {
+        "w": "उ॒भाभ्या॑मु॒त",
+        "g": "to both, and"
+       },
+       {
+        "ref": "ते॒"
+       },
+       {
+        "ref": "नमो॑"
+       },
+       {
+        "w": "बा॒हुभ्यां॒",
+        "g": "to the two arms"
+       },
+       {
+        "ref": "तव॒"
+       },
+       {
+        "ref": "धन्व॑ने"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "15",
+     "en": [
+      "May the missile of your bow pass us by on every side,",
+      "and place that quiver of yours far away from us."
+     ],
+     "lines": [
+      [
+       {
+        "w": "परि॑",
+        "g": "around"
+       },
+       {
+        "ref": "ते॒"
+       },
+       {
+        "w": "धन्व॑नो",
+        "g": "of the bow"
+       },
+       {
+        "w": "हे॒तिर॒स्मान्वृ॑णक्तु",
+        "g": "may the missile pass us by"
+       },
+       {
+        "w": "वि॒श्वतः॑",
+        "g": "on every side"
+       }
+      ],
+      [
+       {
+        "ref": "अथो॒"
+       },
+       {
+        "w": "य",
+        "g": "who, which"
+       },
+       {
+        "w": "इ॑षु॒धिस्तवा॒रे",
+        "g": "your quiver, far away"
+       },
+       {
+        "w": "अ॒स्मन्नि",
+        "g": "from us, down"
+       },
+       {
+        "w": "धे॑हि॒",
+        "g": "place"
+       },
+       {
+        "w": "तम्",
+        "g": "that, him"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Namakam, anuvāka 2",
+   "verses": [
+    {
+     "n": "1",
+     "en": [
+      "Salutations to the golden-armed leader of armies, and to the lord of the directions, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "w": "नमो॒",
+        "g": "salutation"
+       },
+       {
+        "w": "हिर॑ण्यबाहवे",
+        "g": "to the golden-armed one"
+       },
+       {
+        "w": "सेना॒न्ये॑",
+        "g": "to the leader of armies"
+       },
+       {
+        "w": "दि॒शां",
+        "g": "of the directions"
+       },
+       {
+        "w": "च॒",
+        "g": "and"
+       },
+       {
+        "w": "पत॑ये॒",
+        "g": "to the lord"
+       },
+       {
+        "ref": "नमो॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "2",
+     "en": [
+      "Salutations to the trees with green leaves for hair, to the lord of creatures, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॑"
+       },
+       {
+        "w": "वृ॒क्षेभ्यो॒",
+        "g": "to the trees"
+       },
+       {
+        "w": "हरि॑केशेभ्यः",
+        "g": "to those with green hair"
+       },
+       {
+        "w": "पशू॒नां",
+        "g": "of creatures"
+       },
+       {
+        "ref": "पत॑ये॒"
+       },
+       {
+        "ref": "नमो॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "3",
+     "en": [
+      "Salutations to the one tawny as young grass, the radiant, the lord of paths, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमः॑"
+       },
+       {
+        "w": "स॒स्पिञ्ज॑राय॒",
+        "g": "to the one tawny as young grass"
+       },
+       {
+        "w": "त्विषी॑मते",
+        "g": "to the radiant one"
+       },
+       {
+        "w": "पथी॒नां",
+        "g": "of paths"
+       },
+       {
+        "ref": "पत॑ये॒"
+       },
+       {
+        "ref": "नमो॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "4",
+     "en": [
+      "Salutations to the brown one who pierces, to the lord of foods, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॑"
+       },
+       {
+        "w": "बभ्लु॒शाय॑",
+        "g": "to the brown one, or the one who rides the bull"
+       },
+       {
+        "w": "विव्या॒धिनेऽन्ना॑नां॒",
+        "g": "to the one who pierces; of foods"
+       },
+       {
+        "ref": "पत॑ये॒"
+       },
+       {
+        "ref": "नमो॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "5",
+     "en": [
+      "Salutations to the green-haired one who wears the sacred thread, to the lord of the well-nourished, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॒"
+       },
+       {
+        "w": "हरि॑केशायोपवी॒तिने॑",
+        "g": "to the green-haired one who wears the sacred thread"
+       },
+       {
+        "w": "पु॒ष्टानां॒",
+        "g": "of the well-nourished"
+       },
+       {
+        "ref": "पत॑ये॒"
+       },
+       {
+        "ref": "नमो॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "6",
+     "en": [
+      "Salutations to the weapon that cuts through worldly life, to the lord of the worlds, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॑"
+       },
+       {
+        "w": "भ॒वस्य॑",
+        "g": "of Bhava, of worldly life"
+       },
+       {
+        "w": "हे॒त्यै",
+        "g": "to the weapon"
+       },
+       {
+        "w": "जग॑तां॒",
+        "g": "of the worlds"
+       },
+       {
+        "ref": "पत॑ये॒"
+       },
+       {
+        "ref": "नमो॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "7",
+     "en": [
+      "Salutations to Rudra with his bow drawn, to the lord of fields, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॑"
+       },
+       {
+        "w": "रु॒द्राया॑तता॒विने॒",
+        "g": "to Rudra with bow drawn"
+       },
+       {
+        "w": "क्षेत्रा॑णां॒",
+        "g": "of fields, or of bodies"
+       },
+       {
+        "ref": "पत॑ये॒"
+       },
+       {
+        "ref": "नमो॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "8",
+     "en": [
+      "Salutations to the charioteer who cannot be slain, to the lord of forests, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमः॑"
+       },
+       {
+        "w": "सू॒तायाह॑न्त्याय॒",
+        "g": "to the charioteer who cannot be slain"
+       },
+       {
+        "w": "वना॑नां॒",
+        "g": "of forests"
+       },
+       {
+        "ref": "पत॑ये॒"
+       },
+       {
+        "ref": "नमो॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "9",
+     "en": [
+      "Salutations to the red one, the architect, to the lord of trees, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॒"
+       },
+       {
+        "w": "रोहि॑ताय",
+        "g": "to the red one"
+       },
+       {
+        "w": "स्थ॒पत॑ये",
+        "g": "to the architect, who stands as lord"
+       },
+       {
+        "w": "वृ॒क्षाणां॒",
+        "g": "of trees"
+       },
+       {
+        "ref": "पत॑ये॒"
+       },
+       {
+        "ref": "नमो॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "10",
+     "en": [
+      "Salutations to the counsellor, the trader, to the lord of thickets, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॑"
+       },
+       {
+        "w": "म॒न्त्रिणे॑",
+        "g": "to the counsellor"
+       },
+       {
+        "w": "वाणि॒जाय॒",
+        "g": "to the trader"
+       },
+       {
+        "w": "कक्षा॑णां॒",
+        "g": "of thickets"
+       },
+       {
+        "ref": "पत॑ये॒"
+       },
+       {
+        "ref": "नमो॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "11",
+     "en": [
+      "Salutations to the one who spreads out the earth and makes abundance, to the lord of herbs, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॑"
+       },
+       {
+        "w": "भुव॒न्तये॑",
+        "g": "to the one who spreads out the earth"
+       },
+       {
+        "w": "वारिवस्कृ॒तायौष॑धीनां॒",
+        "g": "to the one who makes abundance; of herbs"
+       },
+       {
+        "ref": "पत॑ये॒"
+       },
+       {
+        "ref": "नमो॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "12",
+     "en": [
+      "Salutations to the one of loud voice who makes enemies cry out, to the lord of foot soldiers, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "w": "नम॑",
+        "g": "salutation"
+       },
+       {
+        "w": "उ॒च्चैर्घो॑षायाक्र॒न्दय॑ते",
+        "g": "to the one of loud voice who makes enemies cry out"
+       },
+       {
+        "w": "पत्ती॒नां",
+        "g": "of foot soldiers"
+       },
+       {
+        "ref": "पत॑ये॒"
+       },
+       {
+        "ref": "नमो॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "13",
+     "en": [
+      "Salutations to the one who surrounds all and runs to help, to the lord of brave beings, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमः॑"
+       },
+       {
+        "w": "कृत्स्नवी॒ताय॒",
+        "g": "to the one who surrounds all"
+       },
+       {
+        "w": "धाव॑ते॒",
+        "g": "to the one who runs"
+       },
+       {
+        "w": "सत्व॑नां॒",
+        "g": "of brave beings"
+       },
+       {
+        "ref": "पत॑ये॒"
+       },
+       {
+        "ref": "नमः॑"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Namakam, anuvāka 3",
+   "verses": [
+    {
+     "n": "1",
+     "en": [
+      "Salutations to the one who prevails and pierces, to the lord of those who attack, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "w": "नमः॒",
+        "g": "salutation"
+       },
+       {
+        "w": "सह॑मानाय",
+        "g": "to the one who prevails"
+       },
+       {
+        "w": "निव्या॒धिन॑",
+        "g": "to the one who pierces"
+       },
+       {
+        "w": "आव्या॒धिनी॑नां॒",
+        "g": "of those who attack"
+       },
+       {
+        "ref": "पत॑ये॒"
+       },
+       {
+        "ref": "नमो॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "2",
+     "en": [
+      "Salutations to the eminent one who bears a sword, to the lord of thieves, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमः॑"
+       },
+       {
+        "w": "ककु॒भाय॑",
+        "g": "to the eminent one"
+       },
+       {
+        "w": "निष॒ङ्गिणे॑",
+        "g": "to the one who bears a sword"
+       },
+       {
+        "w": "स्ते॒नानां॒",
+        "g": "of thieves"
+       },
+       {
+        "ref": "पत॑ये॒"
+       },
+       {
+        "ref": "नमो॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "3",
+     "en": [
+      "Salutations to the one with sword and quiver, to the lord of robbers, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॑"
+       },
+       {
+        "w": "निष॒ङ्गिण॑",
+        "g": "to the one who bears a sword"
+       },
+       {
+        "w": "इषुधि॒मते॒",
+        "g": "to the one with a quiver"
+       },
+       {
+        "w": "तस्क॑राणां॒",
+        "g": "of robbers"
+       },
+       {
+        "ref": "पत॑ये॒"
+       },
+       {
+        "ref": "नमो॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "4",
+     "en": [
+      "Salutations to the one who deceives and deceives all around, to the lord of cheats, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॒"
+       },
+       {
+        "w": "वञ्च॑ते",
+        "g": "to the one who deceives"
+       },
+       {
+        "w": "परि॒वञ्च॑ते",
+        "g": "to the one who deceives all around"
+       },
+       {
+        "w": "स्तायू॒नां",
+        "g": "of cheats"
+       },
+       {
+        "ref": "पत॑ये॒"
+       },
+       {
+        "ref": "नमो॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "5",
+     "en": [
+      "Salutations to the one who moves about within and without, to the lord of forest thieves, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॑"
+       },
+       {
+        "w": "निचे॒रवे॑",
+        "g": "to the one who moves about within"
+       },
+       {
+        "w": "परिच॒रायार॑ण्यानां॒",
+        "g": "to the one who moves about outside; of forest thieves"
+       },
+       {
+        "ref": "पत॑ये॒"
+       },
+       {
+        "ref": "नमो॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "6",
+     "en": [
+      "Salutations to those with sharp weapons who wish to strike, to the lord of plunderers, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमः॑"
+       },
+       {
+        "w": "सृका॒विभ्यो॒",
+        "g": "to those with sharp weapons"
+       },
+       {
+        "w": "जिघा॑ꣳसद्भ्यो",
+        "g": "to those who wish to strike"
+       },
+       {
+        "w": "मुष्ण॒तां",
+        "g": "of plunderers"
+       },
+       {
+        "ref": "पत॑ये॒"
+       },
+       {
+        "ref": "नमो॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "7",
+     "en": [
+      "Salutations to the swordsmen who roam at night, to the lord of those who cut down, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "w": "नमो॑ऽसि॒मद्भ्यो॒",
+        "g": "salutation to the swordsmen"
+       },
+       {
+        "w": "नक्तं॒",
+        "g": "by night"
+       },
+       {
+        "w": "चर॑द्भ्यः",
+        "g": "to those who roam"
+       },
+       {
+        "w": "प्रकृ॒न्तानां॒",
+        "g": "of those who cut down"
+       },
+       {
+        "ref": "पत॑ये॒"
+       },
+       {
+        "ref": "नमो॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "8",
+     "en": [
+      "Salutations to the turbaned one who roams the mountains, to the lord of land-grabbers, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नम॑"
+       },
+       {
+        "w": "उष्णी॒षिणे॑",
+        "g": "to the one in a turban"
+       },
+       {
+        "w": "गिरिच॒राय॑",
+        "g": "to the one who roams the mountains"
+       },
+       {
+        "w": "कुलु॒ञ्चानां॒",
+        "g": "of land-grabbers"
+       },
+       {
+        "ref": "पत॑ये॒"
+       },
+       {
+        "ref": "नमो॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "9",
+     "en": [
+      "Salutations to you who carry arrows and to you who carry bows, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "w": "नम॒",
+        "g": "salutation"
+       },
+       {
+        "w": "इषु॑मद्भ्यो",
+        "g": "to those who carry arrows"
+       },
+       {
+        "w": "धन्वा॒विभ्य॑श्च",
+        "g": "and to those who carry bows"
+       },
+       {
+        "w": "वो॒",
+        "g": "to you all"
+       },
+       {
+        "ref": "नमो॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "10",
+     "en": [
+      "Salutations to you who string the bow and to you who fix the arrow, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नम॑"
+       },
+       {
+        "w": "आतन्वा॒नेभ्यः॑",
+        "g": "to those who string the bow"
+       },
+       {
+        "w": "प्रति॒दधा॑नेभ्यश्च",
+        "g": "and to those who fix the arrow"
+       },
+       {
+        "ref": "वो॒"
+       },
+       {
+        "ref": "नमो॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "11",
+     "en": [
+      "Salutations to you who draw the bow and to you who let the arrow go, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नम॑"
+       },
+       {
+        "w": "आ॒यच्छ॑द्भ्यो",
+        "g": "to those who draw the bow"
+       },
+       {
+        "w": "विसृ॒जद्भ्य॑श्च",
+        "g": "and to those who let the arrow go"
+       },
+       {
+        "ref": "वो॒"
+       },
+       {
+        "ref": "नमो॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "12",
+     "en": [
+      "Salutations to you who shoot and to you who pierce, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "w": "नमोऽस्य॑द्भ्यो॒",
+        "g": "salutation to those who shoot"
+       },
+       {
+        "w": "विध्य॑द्भ्यश्च",
+        "g": "and to those who pierce"
+       },
+       {
+        "ref": "वो॒"
+       },
+       {
+        "ref": "नमो॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "13",
+     "en": [
+      "Salutations to you who sit and to you who lie down, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नम॒"
+       },
+       {
+        "w": "आसी॑नेभ्यः॒",
+        "g": "to those who sit"
+       },
+       {
+        "w": "शया॑नेभ्यश्च",
+        "g": "and to those who lie down"
+       },
+       {
+        "ref": "वो॒"
+       },
+       {
+        "ref": "नमो॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "14",
+     "en": [
+      "Salutations to you who sleep and to you who wake, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमः॑"
+       },
+       {
+        "w": "स्व॒पद्भ्यो॒",
+        "g": "to those who sleep"
+       },
+       {
+        "w": "जाग्र॑द्भ्यश्च",
+        "g": "and to those who wake"
+       },
+       {
+        "ref": "वो॒"
+       },
+       {
+        "ref": "नमो॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "15",
+     "en": [
+      "Salutations to you who stand and to you who run, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "w": "नम॒स्तिष्ठ॑द्भ्यो॒",
+        "g": "salutation to those who stand"
+       },
+       {
+        "w": "धाव॑द्भ्यश्च",
+        "g": "and to those who run"
+       },
+       {
+        "ref": "वो॒"
+       },
+       {
+        "ref": "नमो॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "16",
+     "en": [
+      "Salutations to you who are assemblies and to you who preside over them, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमः॑"
+       },
+       {
+        "w": "स॒भाभ्यः॑",
+        "g": "to the assemblies"
+       },
+       {
+        "w": "स॒भाप॑तिभ्यश्च",
+        "g": "and to those who preside over them"
+       },
+       {
+        "ref": "वो॒"
+       },
+       {
+        "ref": "नमो॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "17",
+     "en": [
+      "Salutations to you who are horses and to you who are masters of horses, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॒"
+       },
+       {
+        "w": "अश्वे॒भ्योऽश्व॑पतिभ्यश्च",
+        "g": "to the horses, and to the masters of horses"
+       },
+       {
+        "ref": "वो॒"
+       },
+       {
+        "ref": "नमः॑"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Namakam, anuvāka 4",
+   "verses": [
+    {
+     "n": "1",
+     "en": [
+      "Salutations to you, the powers that wound and that pierce in many ways, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नम॑"
+       },
+       {
+        "w": "आव्या॒धिनी॑भ्यो",
+        "g": "to the powers that wound"
+       },
+       {
+        "w": "वि॒विध्य॑न्तीभ्यश्च",
+        "g": "and to those that pierce in many ways"
+       },
+       {
+        "ref": "वो॒"
+       },
+       {
+        "ref": "नमो॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "2",
+     "en": [
+      "Salutations to you, the bands of higher powers, and to you who crush, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नम॒"
+       },
+       {
+        "w": "उग॑णाभ्यस्तृꣳह॒तीभ्य॑श्च",
+        "g": "to the bands of higher powers, and to those who crush"
+       },
+       {
+        "ref": "वो॒"
+       },
+       {
+        "ref": "नमो॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "3",
+     "en": [
+      "Salutations to you who are eager and to you who lead the eager, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॑"
+       },
+       {
+        "w": "गृ॒त्सेभ्यो॑",
+        "g": "to the eager, the clever"
+       },
+       {
+        "w": "गृ॒त्सप॑तिभ्यश्च",
+        "g": "and to those who lead the eager"
+       },
+       {
+        "ref": "वो॒"
+       },
+       {
+        "ref": "नमो॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "4",
+     "en": [
+      "Salutations to you who are companies and to you who lead companies, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॒"
+       },
+       {
+        "w": "व्राते॑भ्यो॒",
+        "g": "to the companies"
+       },
+       {
+        "w": "व्रात॑पतिभ्यश्च",
+        "g": "and to those who lead companies"
+       },
+       {
+        "ref": "वो॒"
+       },
+       {
+        "ref": "नमो॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "5",
+     "en": [
+      "Salutations to you, the hosts, and to you, the leaders of hosts, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॑"
+       },
+       {
+        "w": "ग॒णेभ्यो॑",
+        "g": "to the hosts"
+       },
+       {
+        "w": "ग॒णप॑तिभ्यश्च",
+        "g": "and to the leaders of hosts"
+       },
+       {
+        "ref": "वो॒"
+       },
+       {
+        "ref": "नमो॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "6",
+     "en": [
+      "Salutations to you who have no form and to you who have every form, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॒"
+       },
+       {
+        "w": "विरू॑पेभ्यो",
+        "g": "to those without form, or of strange form"
+       },
+       {
+        "w": "वि॒श्वरू॑पेभ्यश्च",
+        "g": "and to those of every form"
+       },
+       {
+        "ref": "वो॒"
+       },
+       {
+        "ref": "नमो॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "7",
+     "en": [
+      "Salutations to you who are great and to you who are small, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॑"
+       },
+       {
+        "w": "म॒हद्भ्यः॑",
+        "g": "to the great"
+       },
+       {
+        "w": "क्षुल्ल॒केभ्य॑श्च",
+        "g": "and to the small"
+       },
+       {
+        "ref": "वो॒"
+       },
+       {
+        "ref": "नमो॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "8",
+     "en": [
+      "Salutations to you who ride chariots and to you who have none, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॑"
+       },
+       {
+        "w": "र॒थिभ्यो॑ऽर॒थेभ्य॑श्च",
+        "g": "to those who ride chariots, and to those with none"
+       },
+       {
+        "ref": "वो॒"
+       },
+       {
+        "ref": "नमो॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "9",
+     "en": [
+      "Salutations to you who are chariots and to you who own chariots, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॒"
+       },
+       {
+        "w": "रथे॑भ्यो॒",
+        "g": "to the chariots"
+       },
+       {
+        "w": "रथ॑पतिभ्यश्च",
+        "g": "and to the owners of chariots"
+       },
+       {
+        "ref": "वो॒"
+       },
+       {
+        "ref": "नमो॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "10",
+     "en": [
+      "Salutations to you who are armies and to you who lead armies, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमः॒"
+       },
+       {
+        "w": "सेना॑भ्यः",
+        "g": "to the armies"
+       },
+       {
+        "w": "सेना॒निभ्य॑श्च",
+        "g": "and to the leaders of armies"
+       },
+       {
+        "ref": "वो॒"
+       },
+       {
+        "ref": "नमो॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "11",
+     "en": [
+      "Salutations to you who train charioteers and to you who hold the reins, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमः॑"
+       },
+       {
+        "w": "क्ष॒त्तृभ्यः॑",
+        "g": "to those who train charioteers"
+       },
+       {
+        "w": "सङ्ग्रही॒तृभ्य॑श्च",
+        "g": "and to those who hold the reins"
+       },
+       {
+        "ref": "वो॒"
+       },
+       {
+        "ref": "नमो॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "12",
+     "en": [
+      "Salutations to you who are carpenters and to you who make chariots, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "w": "नम॒स्तक्ष॑भ्यो",
+        "g": "salutation to the carpenters"
+       },
+       {
+        "w": "रथका॒रेभ्य॑श्च",
+        "g": "and to the makers of chariots"
+       },
+       {
+        "ref": "वो॒"
+       },
+       {
+        "ref": "नमो॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "13",
+     "en": [
+      "Salutations to you who are potters and to you who are blacksmiths, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमः॒"
+       },
+       {
+        "w": "कुला॑लेभ्यः",
+        "g": "to the potters"
+       },
+       {
+        "w": "क॒र्मारे॑भ्यश्च",
+        "g": "and to the blacksmiths"
+       },
+       {
+        "ref": "वो॒"
+       },
+       {
+        "ref": "नमो॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "14",
+     "en": [
+      "Salutations to you who catch birds and to you who catch fish, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमः॑"
+       },
+       {
+        "w": "पु॒ञ्जिष्टे॑भ्यो",
+        "g": "to those who catch birds"
+       },
+       {
+        "w": "निषा॒देभ्य॑श्च",
+        "g": "and to those who catch fish"
+       },
+       {
+        "ref": "वो॒"
+       },
+       {
+        "ref": "नमो॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "15",
+     "en": [
+      "Salutations to you who make arrows and to you who make bows, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नम॑"
+       },
+       {
+        "w": "इषु॒कृद्भ्यो॑",
+        "g": "to the makers of arrows"
+       },
+       {
+        "w": "धन्व॒कृद्भ्य॑श्च",
+        "g": "and to the makers of bows"
+       },
+       {
+        "ref": "वो॒"
+       },
+       {
+        "ref": "नमो॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "16",
+     "en": [
+      "Salutations to you who are hunters and to you who lead the hounds, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॑"
+       },
+       {
+        "w": "मृग॒युभ्यः॑",
+        "g": "to the hunters"
+       },
+       {
+        "w": "श्व॒निभ्य॑श्च",
+        "g": "and to those who lead the hounds"
+       },
+       {
+        "ref": "वो॒"
+       },
+       {
+        "ref": "नमो॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "17",
+     "en": [
+      "Salutations to you who are dogs and to you who keep dogs, salutations."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमः॒"
+       },
+       {
+        "w": "श्वभ्यः॒",
+        "g": "to the dogs"
+       },
+       {
+        "w": "श्वप॑तिभ्यश्च",
+        "g": "and to the keepers of dogs"
+       },
+       {
+        "ref": "वो॒"
+       },
+       {
+        "ref": "नमः॑"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Namakam, anuvāka 5",
+   "verses": [
+    {
+     "n": "1",
+     "en": [
+      "Salutations to Bhava, the source, and to Rudra, who drives away sorrow,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॑"
+       },
+       {
+        "w": "भ॒वाय॑",
+        "g": "to Bhava, the source of all"
+       },
+       {
+        "w": "च",
+        "g": "and"
+       },
+       {
+        "w": "रु॒द्राय॑",
+        "g": "to Rudra, who drives away sorrow"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "2",
+     "en": [
+      "salutations to Sharva, the archer, and to the lord of creatures,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमः॑"
+       },
+       {
+        "w": "श॒र्वाय॑",
+        "g": "to Sharva, the archer who destroys"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "w": "पशु॒पत॑ये",
+        "g": "to the lord of creatures"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "3",
+     "en": [
+      "salutations to the blue-necked and to the white-throated one,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॒"
+       },
+       {
+        "ref": "नील॑ग्रीवाय"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "w": "शिति॒कण्ठा॑य",
+        "g": "to the white-throated one"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "4",
+     "en": [
+      "salutations to the one with matted hair and to the one with shaven head,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमः॑"
+       },
+       {
+        "w": "कप॒र्दिने॑",
+        "g": "to the one with matted hair"
+       },
+       {
+        "ref": "च॒"
+       },
+       {
+        "w": "व्यु॑प्तकेशाय",
+        "g": "to the one with shaven head"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "5",
+     "en": [
+      "salutations to the thousand-eyed and to the one with a hundred bows,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमः॑"
+       },
+       {
+        "ref": "सहस्रा॒क्षाय॑"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "w": "श॒तध॑न्वने",
+        "g": "to the one with a hundred bows"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "6",
+     "en": [
+      "salutations to the one who rests on the mountain and to the one full of light,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॑"
+       },
+       {
+        "w": "गिरि॒शाय॑",
+        "g": "to the one who rests on the mountain"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "w": "शिपिवि॒ष्टाय॑",
+        "g": "to the one full of light"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "7",
+     "en": [
+      "salutations to the most generous one and to the one who has arrows,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॑"
+       },
+       {
+        "w": "मी॒ढुष्ट॑माय॒",
+        "g": "to the most generous one"
+       },
+       {
+        "w": "चेषु॑मते",
+        "g": "and to the one who has arrows"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "8",
+     "en": [
+      "salutations to the short one and to the dwarf,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॑"
+       },
+       {
+        "w": "ह्र॒स्वाय॑",
+        "g": "to the short one"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "w": "वाम॒नाय॑",
+        "g": "to the dwarf"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "9",
+     "en": [
+      "salutations to the tall one and to the one rich in years,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॑"
+       },
+       {
+        "w": "बृह॒ते",
+        "g": "to the tall one"
+       },
+       {
+        "ref": "च॒"
+       },
+       {
+        "w": "वर्षी॑यसे",
+        "g": "to the one rich in years"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "10",
+     "en": [
+      "salutations to the old one and to the one who has grown great with praise,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॑"
+       },
+       {
+        "w": "वृ॒द्धाय॑",
+        "g": "to the old one"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "w": "सं॒वृध्व॑ने",
+        "g": "to the one grown great with praise"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "11",
+     "en": [
+      "salutations to the one who was before all and to the first,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॒"
+       },
+       {
+        "w": "अग्रि॑याय",
+        "g": "to the one who was before all"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "w": "प्रथ॒माय॑",
+        "g": "to the first"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "12",
+     "en": [
+      "salutations to the one who pervades all and to the swift,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नम॑"
+       },
+       {
+        "w": "आ॒शवे॑",
+        "g": "to the one who pervades all"
+       },
+       {
+        "w": "चाजि॒राय॑",
+        "g": "and to the swift one"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "13",
+     "en": [
+      "salutations to the one in quick things and to the one in rushing things,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमः॒"
+       },
+       {
+        "w": "शीघ्रि॑याय",
+        "g": "to the one in quick things"
+       },
+       {
+        "ref": "च॒"
+       },
+       {
+        "w": "शीभ्या॑य",
+        "g": "to the one in rushing things"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "14",
+     "en": [
+      "salutations to the one in waves and to the one in still water,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नम॑"
+       },
+       {
+        "w": "ऊ॒र्म्या॑य",
+        "g": "to the one in waves"
+       },
+       {
+        "w": "चावस्व॒न्या॑य",
+        "g": "and to the one in still water"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "15",
+     "en": [
+      "salutations to the one in streams and to the one in islands."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमः॑"
+       },
+       {
+        "w": "स्रोत॒स्या॑य",
+        "g": "to the one in streams"
+       },
+       {
+        "ref": "च॒"
+       },
+       {
+        "w": "द्वीप्या॑य",
+        "g": "to the one in islands"
+       },
+       {
+        "ref": "च"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Namakam, anuvāka 6",
+   "verses": [
+    {
+     "n": "1",
+     "en": [
+      "Salutations to the eldest and to the youngest,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॑"
+       },
+       {
+        "w": "ज्ये॒ष्ठाय॑",
+        "g": "to the eldest"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "w": "कनि॒ष्ठाय॑",
+        "g": "to the youngest"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "2",
+     "en": [
+      "salutations to the one born first and to the one born later,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमः॑"
+       },
+       {
+        "w": "पूर्व॒जाय॑",
+        "g": "to the one born first"
+       },
+       {
+        "w": "चापर॒जाय॑",
+        "g": "and to the one born later"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "3",
+     "en": [
+      "salutations to the one in the middle and to the one not yet grown,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॑"
+       },
+       {
+        "w": "मध्य॒माय॑",
+        "g": "to the one in the middle"
+       },
+       {
+        "w": "चापग॒ल्भाय॑",
+        "g": "and to the one not yet grown"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "4",
+     "en": [
+      "salutations to the one born last and to the one at the root,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॑"
+       },
+       {
+        "w": "जघ॒न्या॑य",
+        "g": "to the one born last"
+       },
+       {
+        "ref": "च॒"
+       },
+       {
+        "w": "बुध्नि॑याय",
+        "g": "to the one at the root"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "5",
+     "en": [
+      "salutations to the one in the world of both merit and fault and to the one in what moves,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमः॑"
+       },
+       {
+        "w": "सो॒भ्या॑य",
+        "g": "to the one in the world of both merit and fault"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "w": "प्रतिस॒र्या॑य",
+        "g": "to the one in what moves"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "6",
+     "en": [
+      "salutations to the one in Yama's world and to the one in safety,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॒"
+       },
+       {
+        "w": "याम्या॑य",
+        "g": "to the one in Yama's world"
+       },
+       {
+        "ref": "च॒"
+       },
+       {
+        "w": "क्षेम्या॑य",
+        "g": "to the one in safety"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "7",
+     "en": [
+      "salutations to the one in fertile fields and to the one on the threshing floor,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नम॑"
+       },
+       {
+        "w": "उर्व॒र्या॑य",
+        "g": "to the one in fertile fields"
+       },
+       {
+        "ref": "च॒"
+       },
+       {
+        "w": "खल्या॑य",
+        "g": "to the one on the threshing floor"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "8",
+     "en": [
+      "salutations to the one in the verses of praise and to the one in their conclusion,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमः॒"
+       },
+       {
+        "w": "श्लोक्या॑य",
+        "g": "to the one in the verses of praise"
+       },
+       {
+        "w": "चावसा॒न्या॑य",
+        "g": "and to the one in their conclusion"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "9",
+     "en": [
+      "salutations to the one in forests and to the one in thickets,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॒"
+       },
+       {
+        "w": "वन्या॑य",
+        "g": "to the one in forests"
+       },
+       {
+        "ref": "च॒"
+       },
+       {
+        "w": "कक्ष्या॑य",
+        "g": "to the one in thickets"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "10",
+     "en": [
+      "salutations to the one who is sound and to the one who is echo,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमः॑"
+       },
+       {
+        "w": "श्र॒वाय॑",
+        "g": "to the one who is sound"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "w": "प्रतिश्र॒वाय॑",
+        "g": "to the one who is echo"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "11",
+     "en": [
+      "salutations to the one whose army is swift and to the one whose chariot is swift,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नम॑"
+       },
+       {
+        "w": "आ॒शुषे॑णाय",
+        "g": "to the one whose army is swift"
+       },
+       {
+        "w": "चा॒शुर॑थाय",
+        "g": "and to the one whose chariot is swift"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "12",
+     "en": [
+      "salutations to the hero and to the one who breaks down the foe,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमः॒"
+       },
+       {
+        "w": "शूरा॑य",
+        "g": "to the hero"
+       },
+       {
+        "w": "चावभिन्द॒ते",
+        "g": "and to the one who breaks down the foe"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "13",
+     "en": [
+      "salutations to the one in armour and to the one in a chariot with a guard,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॑"
+       },
+       {
+        "w": "व॒र्मिणे॑",
+        "g": "to the one in armour"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "w": "वरू॒थिने॑",
+        "g": "to the one in a chariot with a guard"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "14",
+     "en": [
+      "salutations to the one with a helmet and to the one with a breastplate,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॑"
+       },
+       {
+        "w": "बि॒ल्मिने॑",
+        "g": "to the one with a helmet"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "w": "कव॒चिने॑",
+        "g": "to the one with a breastplate"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "15",
+     "en": [
+      "salutations to the renowned and to the one whose army is renowned."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमः॑"
+       },
+       {
+        "w": "श्रु॒ताय॑",
+        "g": "to the renowned one"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "w": "श्रुतसे॒नाय॑",
+        "g": "to the one whose army is renowned"
+       },
+       {
+        "ref": "च"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Namakam, anuvāka 7",
+   "verses": [
+    {
+     "n": "1",
+     "en": [
+      "Salutations to the one in the kettledrum and to the one in the drumstick,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॑"
+       },
+       {
+        "w": "दुन्दु॒भ्या॑य",
+        "g": "to the one in the kettledrum"
+       },
+       {
+        "w": "चाहन॒न्या॑य",
+        "g": "and to the one in the drumstick"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "2",
+     "en": [
+      "salutations to the bold one and to the one who weighs things well,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॑"
+       },
+       {
+        "ref": "धृ॒ष्णवे॑"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "w": "प्रमृ॒शाय॑",
+        "g": "to the one who weighs things well"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "3",
+     "en": [
+      "salutations to the messenger and to the one sent on an errand,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॑"
+       },
+       {
+        "w": "दू॒ताय॑",
+        "g": "to the messenger"
+       },
+       {
+        "ref": "च॒"
+       },
+       {
+        "w": "प्रहि॑ताय",
+        "g": "to the one sent on an errand"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "4",
+     "en": [
+      "salutations to the one with a sword and to the one with a quiver,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॑"
+       },
+       {
+        "ref": "निष॒ङ्गिणे॑"
+       },
+       {
+        "w": "चेषुधि॒मते॑",
+        "g": "and to the one with a quiver"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "5",
+     "en": [
+      "salutations to the one with sharp arrows and to the one with weapons,"
+     ],
+     "lines": [
+      [
+       {
+        "w": "नम॑स्ती॒क्ष्णेष॑वे",
+        "g": "salutation to the one with sharp arrows"
+       },
+       {
+        "w": "चायु॒धिने॑",
+        "g": "and to the one with weapons"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "6",
+     "en": [
+      "salutations to the one with a good weapon and to the one with a good bow,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमः॑"
+       },
+       {
+        "w": "स्वायु॒धाय॑",
+        "g": "to the one with a good weapon"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "w": "सु॒धन्व॑ने",
+        "g": "to the one with a good bow"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "7",
+     "en": [
+      "salutations to the one on footpaths and to the one on highways,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमः॒"
+       },
+       {
+        "w": "स्रुत्या॑य",
+        "g": "to the one on footpaths"
+       },
+       {
+        "ref": "च॒"
+       },
+       {
+        "w": "पथ्या॑य",
+        "g": "to the one on highways"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "8",
+     "en": [
+      "salutations to the one in narrow channels and to the one in low places,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमः॑"
+       },
+       {
+        "w": "का॒ट्या॑य",
+        "g": "to the one in narrow channels or thorny places"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "w": "नी॒प्या॑य",
+        "g": "to the one in low places"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "9",
+     "en": [
+      "salutations to the one in marshes and to the one in lakes,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमः॒"
+       },
+       {
+        "w": "सूद्या॑य",
+        "g": "to the one in marshes"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "w": "सर॒स्या॑य",
+        "g": "to the one in lakes"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "10",
+     "en": [
+      "salutations to the one in rivers and to the one in ponds,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॑"
+       },
+       {
+        "w": "ना॒द्याय॑",
+        "g": "to the one in rivers"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "w": "वैश॒न्ताय॑",
+        "g": "to the one in ponds"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "11",
+     "en": [
+      "salutations to the one in wells and to the one in pits,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमः॒"
+       },
+       {
+        "w": "कूप्या॑य",
+        "g": "to the one in wells"
+       },
+       {
+        "w": "चाव॒ट्या॑य",
+        "g": "and to the one in pits"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "12",
+     "en": [
+      "salutations to the one in rain and to the one where there is no rain,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॒"
+       },
+       {
+        "w": "वर्ष्या॑य",
+        "g": "to the one in rain"
+       },
+       {
+        "w": "चाव॒र्ष्याय॑",
+        "g": "and to the one where there is no rain"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "13",
+     "en": [
+      "salutations to the one in clouds and to the one in lightning,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॑"
+       },
+       {
+        "w": "मे॒घ्या॑य",
+        "g": "to the one in clouds"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "w": "विद्यु॒त्या॑य",
+        "g": "to the one in lightning"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "14",
+     "en": [
+      "salutations to the one in the clear autumn sky and to the one in sunshine,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नम॑"
+       },
+       {
+        "w": "ई॒ध्रिया॑य",
+        "g": "to the one in the clear autumn sky"
+       },
+       {
+        "w": "चात॒प्या॑य",
+        "g": "and to the one in sunshine"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "15",
+     "en": [
+      "salutations to the one in wind and to the one in the storm that ends the world,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॒"
+       },
+       {
+        "w": "वात्या॑य",
+        "g": "to the one in wind"
+       },
+       {
+        "ref": "च॒"
+       },
+       {
+        "w": "रेष्मि॑याय",
+        "g": "to the one in the storm that ends the world"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "16",
+     "en": [
+      "salutations to the one in dwellings and to the one who guards the dwelling."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॑"
+       },
+       {
+        "w": "वास्त॒व्या॑य",
+        "g": "to the one in dwellings"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "w": "वास्तु॒पाय॑",
+        "g": "to the one who guards the dwelling"
+       },
+       {
+        "ref": "च"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Namakam, anuvāka 8",
+   "verses": [
+    {
+     "n": "1",
+     "en": [
+      "Salutations to the one with Uma and to Rudra,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमः॒"
+       },
+       {
+        "w": "सोमा॑य",
+        "g": "to the one with Uma, or to Soma"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "रु॒द्राय॑"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "2",
+     "en": [
+      "salutations to the coppery one and to the pink one,"
+     ],
+     "lines": [
+      [
+       {
+        "w": "नम॑स्ता॒म्राय॑",
+        "g": "salutation to the coppery one"
+       },
+       {
+        "w": "चारु॒णाय॑",
+        "g": "and to the pink one"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "3",
+     "en": [
+      "salutations to the one who brings happiness and to the lord of creatures,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमः॑"
+       },
+       {
+        "w": "श॒ङ्गाय॑",
+        "g": "to the one who brings happiness"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "पशु॒पत॑ये"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "4",
+     "en": [
+      "salutations to the fierce one and to the fearsome one,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नम॑"
+       },
+       {
+        "w": "उ॒ग्राय॑",
+        "g": "to the fierce one"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "w": "भी॒माय॑",
+        "g": "to the fearsome one"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "5",
+     "en": [
+      "salutations to the one who strikes in front and to the one who strikes from afar,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॑"
+       },
+       {
+        "w": "अग्रेव॒धाय॑",
+        "g": "to the one who strikes in front"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "w": "दूरेव॒धाय॑",
+        "g": "to the one who strikes from afar"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "6",
+     "en": [
+      "salutations to the slayer and to the mightiest slayer,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॑"
+       },
+       {
+        "w": "ह॒न्त्रे",
+        "g": "to the slayer"
+       },
+       {
+        "ref": "च॒"
+       },
+       {
+        "w": "हनी॑यसे",
+        "g": "to the mightiest slayer"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "7",
+     "en": [
+      "salutations to the trees with green leaves for hair,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॑"
+       },
+       {
+        "ref": "वृ॒क्षेभ्यो॒"
+       },
+       {
+        "w": "हरि॑केशेभ्यो॒",
+        "g": "to those with green hair"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "8",
+     "en": [
+      "salutations to the one who carries us across,"
+     ],
+     "lines": [
+      [
+       {
+        "w": "नम॑स्ता॒राय॒",
+        "g": "salutation to the one who carries across"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "9",
+     "en": [
+      "salutations to the source of peace and to the source of joy,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमः॑"
+       },
+       {
+        "w": "श॒म्भवे॑",
+        "g": "to the source of peace"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "w": "मयो॒भवे॑",
+        "g": "to the source of joy"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "10",
+     "en": [
+      "salutations to the one who makes peace and to the one who makes joy,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमः॑"
+       },
+       {
+        "w": "शङ्क॒राय॑",
+        "g": "to the one who makes peace"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "w": "मयस्क॒राय॑",
+        "g": "to the one who makes joy"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "11",
+     "en": [
+      "salutations to the gentle one and to the one more gentle than all,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमः॑"
+       },
+       {
+        "w": "शि॒वाय॑",
+        "g": "to the gentle one"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "w": "शि॒वत॑राय",
+        "g": "to the one more gentle than all"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "12",
+     "en": [
+      "salutations to the one at the sacred ford and to the one on the riverbank,"
+     ],
+     "lines": [
+      [
+       {
+        "w": "नम॒स्तीर्थ्या॑य",
+        "g": "salutation to the one at the sacred ford"
+       },
+       {
+        "ref": "च॒"
+       },
+       {
+        "w": "कूल्या॑य",
+        "g": "to the one on the riverbank"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "13",
+     "en": [
+      "salutations to the one on the far shore and to the one on the near shore,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमः॑"
+       },
+       {
+        "w": "पा॒र्या॑य",
+        "g": "to the one on the far shore"
+       },
+       {
+        "w": "चावा॒र्या॑य",
+        "g": "and to the one on the near shore"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "14",
+     "en": [
+      "salutations to the one who carries us over and to the one who carries us out,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमः॑"
+       },
+       {
+        "w": "प्र॒तर॑णाय",
+        "g": "to the one who carries us over"
+       },
+       {
+        "w": "चो॒त्तर॑णाय",
+        "g": "and to the one who carries us out"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "15",
+     "en": [
+      "salutations to the one who brings us back again and to the one who tastes the fruit,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नम॑"
+       },
+       {
+        "w": "आता॒र्या॑य",
+        "g": "to the one who brings us back again"
+       },
+       {
+        "w": "चाला॒द्या॑य",
+        "g": "and to the one who tastes the fruit"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "16",
+     "en": [
+      "salutations to the one in young grass and to the one in foam,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमः॒"
+       },
+       {
+        "w": "शष्प्या॑य",
+        "g": "to the one in young grass"
+       },
+       {
+        "ref": "च॒"
+       },
+       {
+        "w": "फेन्या॑य",
+        "g": "to the one in foam"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "17",
+     "en": [
+      "salutations to the one in sand and to the one in flowing water."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमः॑"
+       },
+       {
+        "w": "सिक॒त्या॑य",
+        "g": "to the one in sand"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "w": "प्रवा॒ह्या॑य",
+        "g": "to the one in flowing water"
+       },
+       {
+        "ref": "च"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Namakam, anuvāka 9",
+   "verses": [
+    {
+     "n": "1",
+     "en": [
+      "Salutations to the one in barren ground and to the one on the open road,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नम॑"
+       },
+       {
+        "w": "इरि॒ण्या॑य",
+        "g": "to the one in barren ground"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "w": "प्रप॒थ्या॑य",
+        "g": "to the one on the open road"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "2",
+     "en": [
+      "salutations to the one in gravel and to the one in places fit to live,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमः॑"
+       },
+       {
+        "w": "किꣳशि॒लाय॑",
+        "g": "to the one in gravel"
+       },
+       {
+        "ref": "च॒"
+       },
+       {
+        "w": "क्षय॑णाय",
+        "g": "to the one in places fit to live"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "3",
+     "en": [
+      "salutations to the one with matted hair and to the one who stands before us,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमः॑"
+       },
+       {
+        "ref": "कप॒र्दिने॑"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "w": "पुल॒स्तये॑",
+        "g": "to the one who stands before us"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "4",
+     "en": [
+      "salutations to the one in cowsheds and to the one in houses,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॒"
+       },
+       {
+        "w": "गोष्ठ्या॑य",
+        "g": "to the one in cowsheds"
+       },
+       {
+        "ref": "च॒"
+       },
+       {
+        "w": "गृह्या॑य",
+        "g": "to the one in houses"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "5",
+     "en": [
+      "salutations to the one on couches and to the one in mansions,"
+     ],
+     "lines": [
+      [
+       {
+        "w": "नम॒स्तल्प्या॑य",
+        "g": "salutation to the one on couches"
+       },
+       {
+        "ref": "च॒"
+       },
+       {
+        "w": "गेह्या॑य",
+        "g": "to the one in mansions"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "6",
+     "en": [
+      "salutations to the one in thorny places and to the one in mountain caves,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमः॑"
+       },
+       {
+        "ref": "का॒ट्या॑य"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "w": "गह्वरे॒ष्ठाय॑",
+        "g": "to the one who stays in mountain caves"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "7",
+     "en": [
+      "salutations to the one in deep pools and to the one in drops of dew,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॑"
+       },
+       {
+        "w": "ह्रद॒य्या॑य",
+        "g": "to the one in deep pools"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "w": "निवे॒ष्प्या॑य",
+        "g": "to the one in drops of dew"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "8",
+     "en": [
+      "salutations to the one in dust and to the one in fine powder,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमः॑"
+       },
+       {
+        "w": "पाꣳस॒व्या॑य",
+        "g": "to the one in dust"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "w": "रज॒स्या॑य",
+        "g": "to the one in fine powder"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "9",
+     "en": [
+      "salutations to the one in dry wood and to the one in green wood,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमः॒"
+       },
+       {
+        "w": "शुष्क्या॑य",
+        "g": "to the one in dry wood"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "w": "हरि॒त्या॑य",
+        "g": "to the one in green wood"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "10",
+     "en": [
+      "salutations to the one in bare ground and to the one in coarse grass,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॒"
+       },
+       {
+        "w": "लोप्या॑य",
+        "g": "to the one in bare ground"
+       },
+       {
+        "w": "चोल॒प्या॑य",
+        "g": "and to the one in coarse grass"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "11",
+     "en": [
+      "salutations to the one in the earth and to the one in rivers with fine waves,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नम॑"
+       },
+       {
+        "w": "ऊ॒र्व्या॑य",
+        "g": "to the one in the earth"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "w": "सू॒र्म्या॑य",
+        "g": "to the one in rivers with fine waves"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "12",
+     "en": [
+      "salutations to the one in leaves and to the one in heaps of fallen leaves,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमः॑"
+       },
+       {
+        "w": "प॒र्ण्या॑य",
+        "g": "to the one in leaves"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "w": "पर्णश॒द्या॑य",
+        "g": "to the one in heaps of fallen leaves"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "13",
+     "en": [
+      "salutations to the one with weapon raised and to the one who strikes,"
+     ],
+     "lines": [
+      [
+       {
+        "w": "नमो॑ऽपगु॒रमा॑णाय",
+        "g": "salutation to the one with weapon raised"
+       },
+       {
+        "w": "चाभिघ्न॒ते",
+        "g": "and to the one who strikes"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "14",
+     "en": [
+      "salutations to the one who troubles a little and to the one who troubles greatly,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नम॑"
+       },
+       {
+        "w": "आक्खिद॒ते",
+        "g": "to the one who troubles a little"
+       },
+       {
+        "w": "च॑",
+        "g": "and"
+       },
+       {
+        "w": "प्रक्खिद॒ते",
+        "g": "to the one who troubles greatly"
+       },
+       {
+        "ref": "च॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "15",
+     "en": [
+      "salutations to you who shower gifts, to you, the hearts of the gods,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॑"
+       },
+       {
+        "w": "वः",
+        "g": "to you all"
+       },
+       {
+        "w": "किरि॒केभ्यो॑",
+        "g": "to those who shower gifts"
+       },
+       {
+        "w": "दे॒वाना॒ꣳ",
+        "g": "of the gods"
+       },
+       {
+        "w": "हृद॑येभ्यो॒",
+        "g": "to the hearts"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "16",
+     "en": [
+      "salutations to those who do not decay,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॑"
+       },
+       {
+        "w": "विक्षीण॒केभ्यो॒",
+        "g": "to those who do not decay"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "17",
+     "en": [
+      "salutations to those who search and discern,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॑"
+       },
+       {
+        "w": "विचिन्व॒त्केभ्यो॒",
+        "g": "to those who search and discern"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "18",
+     "en": [
+      "salutations to those who have destroyed evil completely,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नम॑"
+       },
+       {
+        "w": "आनिर्ह॒तेभ्यो॒",
+        "g": "to those who have destroyed evil completely"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "19",
+     "en": [
+      "salutations to those who are present everywhere."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नम॑"
+       },
+       {
+        "w": "आमीव॒त्केभ्यः॑",
+        "g": "to those who are present everywhere"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Namakam, anuvāka 10",
+   "verses": [
+    {
+     "n": "1",
+     "en": [
+      "You who make the wicked flee, lord of food, you who own nothing, dark blue and red,",
+      "do not frighten these people and these animals. Let none of them perish, and let none fall ill."
+     ],
+     "lines": [
+      [
+       {
+        "w": "द्रापे॒",
+        "g": "O you who make the wicked flee"
+       },
+       {
+        "w": "अन्ध॑सस्पते॒",
+        "g": "O lord of food"
+       },
+       {
+        "w": "दरि॑द्र॒न्नील॑लोहित",
+        "g": "O you who own nothing, dark blue and red"
+       }
+      ],
+      [
+       {
+        "w": "ए॒षां",
+        "g": "of these"
+       },
+       {
+        "w": "पुरु॑षाणामे॒षां",
+        "g": "of these people, of these"
+       },
+       {
+        "w": "प॑शू॒नां",
+        "g": "of creatures"
+       },
+       {
+        "ref": "मा"
+       },
+       {
+        "w": "भेर्मारो॒",
+        "g": "do not frighten, nor let perish"
+       },
+       {
+        "w": "मो",
+        "g": "nor"
+       },
+       {
+        "w": "ए॑षां॒",
+        "g": "of these"
+       },
+       {
+        "w": "किं",
+        "g": "anything"
+       },
+       {
+        "w": "च॒नाम॑मत्",
+        "g": "at all, let fall ill"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "2",
+     "en": [
+      "Rudra, that form of yours which is gentle, gentle and healing for all days,",
+      "gentle as the medicine of Rudra: with that make us happy, so that we may live."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "या"
+       },
+       {
+        "ref": "ते॑"
+       },
+       {
+        "ref": "रुद्र"
+       },
+       {
+        "ref": "शि॒वा"
+       },
+       {
+        "w": "त॒नूः",
+        "g": "form, body"
+       },
+       {
+        "ref": "शि॒वा"
+       },
+       {
+        "w": "वि॒श्वाह॑भेषजी",
+        "g": "healing for all days"
+       }
+      ],
+      [
+       {
+        "ref": "शि॒वा"
+       },
+       {
+        "w": "रु॒द्रस्य॑",
+        "g": "of Rudra"
+       },
+       {
+        "w": "भेष॒जी",
+        "g": "healing"
+       },
+       {
+        "ref": "तया॑"
+       },
+       {
+        "ref": "नो"
+       },
+       {
+        "w": "मृड",
+        "g": "make happy, be kind"
+       },
+       {
+        "w": "जी॒वसे॑",
+        "g": "so that we may live"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "3",
+     "en": [
+      "To mighty Rudra with matted hair, before whom heroes perish, we bring this thought,",
+      "so that there may be peace for our two-footed and four-footed ones, and all in this village may be well fed and free of illness."
+     ],
+     "lines": [
+      [
+       {
+        "w": "इ॒माꣳ",
+        "g": "this"
+       },
+       {
+        "ref": "रु॒द्राय॑"
+       },
+       {
+        "w": "त॒वसे॑",
+        "g": "to the mighty one"
+       },
+       {
+        "ref": "कप॒र्दिने॑"
+       },
+       {
+        "w": "क्ष॒यद्वी॑राय॒",
+        "g": "to the one before whom heroes perish"
+       },
+       {
+        "ref": "प्र"
+       },
+       {
+        "w": "भ॑रामहे",
+        "g": "we bring"
+       },
+       {
+        "w": "म॒तिम्",
+        "g": "thought, prayer"
+       }
+      ],
+      [
+       {
+        "ref": "यथा॑"
+       },
+       {
+        "ref": "नः॒"
+       },
+       {
+        "w": "शमस॑द्द्वि॒पदे॒",
+        "g": "there may be peace for the two-footed"
+       },
+       {
+        "w": "चतु॑ष्पदे॒",
+        "g": "for the four-footed"
+       },
+       {
+        "w": "विश्वं॑",
+        "g": "all"
+       },
+       {
+        "w": "पु॒ष्टं",
+        "g": "well fed, nourishment"
+       },
+       {
+        "w": "ग्रामे॑",
+        "g": "in the village"
+       },
+       {
+        "w": "अ॒स्मिन्नना॑तुरम्",
+        "g": "in this, free of illness"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "4",
+     "en": [
+      "Be kind to us, Rudra, and make us glad. With salutation we serve you, before whom heroes perish.",
+      "The peace and the safety that father Manu won by worship, may we reach them, Rudra, under your guidance."
+     ],
+     "lines": [
+      [
+       {
+        "w": "मृ॒डा",
+        "g": "be kind, make happy"
+       },
+       {
+        "w": "नो॑",
+        "g": "us, our"
+       },
+       {
+        "w": "रुद्रो॒त",
+        "g": "O Rudra, and"
+       },
+       {
+        "w": "नो॒",
+        "g": "us, our"
+       },
+       {
+        "w": "मय॑स्कृधि",
+        "g": "make joy"
+       },
+       {
+        "ref": "क्ष॒यद्वी॑राय॒"
+       },
+       {
+        "w": "नम॑सा",
+        "g": "with salutation"
+       },
+       {
+        "w": "विधेम",
+        "g": "we would serve"
+       },
+       {
+        "w": "ते",
+        "g": "your, to you"
+       }
+      ],
+      [
+       {
+        "w": "यच्छं",
+        "g": "the peace which"
+       },
+       {
+        "ref": "च॒"
+       },
+       {
+        "w": "योश्च॒",
+        "g": "and the safety"
+       },
+       {
+        "w": "मनु॑राय॒जे",
+        "g": "Manu won by worship"
+       },
+       {
+        "w": "पि॒ता",
+        "g": "father"
+       },
+       {
+        "w": "तद॑श्याम॒",
+        "g": "that may we reach"
+       },
+       {
+        "w": "तव॑",
+        "g": "your"
+       },
+       {
+        "w": "रुद्र॒",
+        "g": "O Rudra"
+       },
+       {
+        "w": "प्रणी॑तौ",
+        "g": "under the guidance"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "5",
+     "en": [
+      "Do not harm our elders, nor our children, nor our young in their prime, nor our unborn.",
+      "Do not slay our father, nor our mother. Do not hurt our own dear bodies, Rudra."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "मा"
+       },
+       {
+        "ref": "नो॑"
+       },
+       {
+        "w": "म॒हान्त॑मु॒त",
+        "g": "the great, the elder, and"
+       },
+       {
+        "ref": "मा"
+       },
+       {
+        "ref": "नो॑"
+       },
+       {
+        "w": "अर्भ॒कं",
+        "g": "the child"
+       },
+       {
+        "ref": "मा"
+       },
+       {
+        "w": "न॒",
+        "g": "our; or \"like\""
+       },
+       {
+        "w": "उक्ष॑न्तमु॒त",
+        "g": "the one in his prime, and"
+       },
+       {
+        "ref": "मा"
+       },
+       {
+        "w": "न॑",
+        "g": "our; or \"like\""
+       },
+       {
+        "w": "उक्षि॒तम्",
+        "g": "the unborn in the womb"
+       }
+      ],
+      [
+       {
+        "ref": "मा"
+       },
+       {
+        "ref": "नो॑"
+       },
+       {
+        "w": "वधीः",
+        "g": "slay"
+       },
+       {
+        "w": "पि॒तरं॒",
+        "g": "father"
+       },
+       {
+        "w": "मोत",
+        "g": "nor"
+       },
+       {
+        "w": "मा॒तरं॑",
+        "g": "mother"
+       },
+       {
+        "w": "प्रि॒या",
+        "g": "dear"
+       },
+       {
+        "ref": "मा"
+       },
+       {
+        "w": "न॑स्त॒नुवो॑",
+        "g": "our bodies"
+       },
+       {
+        "ref": "रुद्र"
+       },
+       {
+        "w": "रीरिषः",
+        "g": "hurt"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "6",
+     "en": [
+      "Do not hurt us in our children and their children, nor in our life, nor in our cattle, nor in our horses.",
+      "Do not slay our heroes in anger, Rudra. With offerings and salutation we serve you."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "मा"
+       },
+       {
+        "w": "न॑स्तो॒के",
+        "g": "in our children"
+       },
+       {
+        "w": "तन॑ये॒",
+        "g": "in their children"
+       },
+       {
+        "ref": "मा"
+       },
+       {
+        "ref": "न॒"
+       },
+       {
+        "w": "आयु॑षि॒",
+        "g": "in life"
+       },
+       {
+        "ref": "मा"
+       },
+       {
+        "ref": "नो॒"
+       },
+       {
+        "w": "गोषु॒",
+        "g": "in cattle"
+       },
+       {
+        "ref": "मा"
+       },
+       {
+        "ref": "नो॒"
+       },
+       {
+        "w": "अश्वे॑षु",
+        "g": "in horses"
+       },
+       {
+        "ref": "रीरिषः"
+       }
+      ],
+      [
+       {
+        "w": "वी॒रान्मा",
+        "g": "heroes, do not"
+       },
+       {
+        "ref": "नो॑"
+       },
+       {
+        "ref": "रुद्र"
+       },
+       {
+        "w": "भामि॒तो",
+        "g": "in anger"
+       },
+       {
+        "w": "व॑धीर्ह॒विष्म॑न्तो॒",
+        "g": "slay; we who bring offerings"
+       },
+       {
+        "ref": "नम॑सा"
+       },
+       {
+        "ref": "विधेम"
+       },
+       {
+        "ref": "ते"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "7",
+     "en": [
+      "Let your grace be near us, you who slay cattle and people and before whom heroes perish.",
+      "Protect us, O god, and speak in our favour. Grant us shelter, you who strengthen both worlds."
+     ],
+     "lines": [
+      [
+       {
+        "w": "आ॒रात्ते॑",
+        "g": "near, your"
+       },
+       {
+        "w": "गो॒घ्न",
+        "g": "to the slayer of cattle"
+       },
+       {
+        "ref": "उ॒त"
+       },
+       {
+        "w": "पू॑रुष॒घ्ने",
+        "g": "to the slayer of people"
+       },
+       {
+        "w": "क्ष॒यद्वी॑राय",
+        "g": "to the one before whom heroes perish"
+       },
+       {
+        "w": "सु॒म्नम॒स्मे",
+        "g": "grace, to us"
+       },
+       {
+        "ref": "ते॑"
+       },
+       {
+        "w": "अस्तु",
+        "g": "let there be"
+       }
+      ],
+      [
+       {
+        "w": "रक्षा॑",
+        "g": "protect"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "नो॒"
+       },
+       {
+        "w": "अधि॑",
+        "g": "over, upon"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "w": "देव",
+        "g": "O god"
+       },
+       {
+        "w": "ब्रू॒ह्यधा॑",
+        "g": "speak, and then"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "नः॒"
+       },
+       {
+        "w": "शर्म॑",
+        "g": "shelter"
+       },
+       {
+        "w": "यच्छ",
+        "g": "grant"
+       },
+       {
+        "w": "द्वि॒बर्हाः॑",
+        "g": "who strengthen both worlds"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "8",
+     "en": [
+      "Praise the renowned one who sits in the heart, the ever young, fierce as a lion that strikes its prey.",
+      "Praised, Rudra, be kind to the one who sings of you. Let your armies strike down another, not us."
+     ],
+     "lines": [
+      [
+       {
+        "w": "स्तु॒हि",
+        "g": "praise"
+       },
+       {
+        "w": "श्रु॒तं",
+        "g": "the renowned one"
+       },
+       {
+        "w": "ग॑र्त॒सदं॒",
+        "g": "who sits in the heart"
+       },
+       {
+        "w": "युवा॑नं",
+        "g": "the ever young"
+       },
+       {
+        "w": "मृ॒गं",
+        "g": "a wild beast, lion"
+       },
+       {
+        "w": "न",
+        "g": "our; or \"like\""
+       },
+       {
+        "w": "भी॒ममु॑पह॒त्नुमु॒ग्रम्",
+        "g": "fearsome, striking, fierce"
+       }
+      ],
+      [
+       {
+        "ref": "मृ॒डा"
+       },
+       {
+        "w": "ज॑रि॒त्रे",
+        "g": "to the one who sings praise"
+       },
+       {
+        "w": "रु॑द्र॒",
+        "g": "O Rudra"
+       },
+       {
+        "w": "स्तवा॑नो",
+        "g": "being praised"
+       },
+       {
+        "w": "अ॒न्यं",
+        "g": "another"
+       },
+       {
+        "ref": "ते॑"
+       },
+       {
+        "ref": "अ॒स्मन्नि"
+       },
+       {
+        "w": "व॑पन्तु॒",
+        "g": "let them strike down"
+       },
+       {
+        "w": "सेनाः॑",
+        "g": "armies"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "9",
+     "en": [
+      "May Rudra's missile pass us by, and the ill will of the blazing one who punishes sin.",
+      "Loosen your firm bow for those who make offerings. Generous one, be kind to our children and theirs."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "परि॑"
+       },
+       {
+        "w": "णो",
+        "g": "us"
+       },
+       {
+        "ref": "रु॒द्रस्य॑"
+       },
+       {
+        "w": "हे॒तिर्वृ॑णक्तु॒",
+        "g": "may the missile pass by"
+       },
+       {
+        "ref": "परि॑"
+       },
+       {
+        "w": "त्वे॒षस्य॑",
+        "g": "of the blazing one"
+       },
+       {
+        "w": "दुर्म॒तिर॑घा॒योः",
+        "g": "the ill will, of the one who punishes sin"
+       }
+      ],
+      [
+       {
+        "w": "अव॑",
+        "g": "down, away"
+       },
+       {
+        "w": "स्थि॒रा",
+        "g": "the firm ones"
+       },
+       {
+        "w": "म॒घव॑द्भ्यस्तनुष्व॒",
+        "g": "for those who make offerings, loosen"
+       },
+       {
+        "w": "मीढ्व॑स्तो॒काय॒",
+        "g": "O generous one, to the children"
+       },
+       {
+        "w": "तन॑याय",
+        "g": "to their children"
+       },
+       {
+        "ref": "मृडय"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "10",
+     "en": [
+      "Most generous, most gentle one, be gentle and kind to us.",
+      "Laying down your weapon on the highest tree, wearing your hide,",
+      "walk towards us, come to us, carrying your bow Pinaka."
+     ],
+     "lines": [
+      [
+       {
+        "w": "मीढु॑ष्टम॒",
+        "g": "O most generous one"
+       },
+       {
+        "w": "शिव॑तम",
+        "g": "O most gentle one"
+       },
+       {
+        "ref": "शि॒वो"
+       },
+       {
+        "ref": "नः॑"
+       },
+       {
+        "ref": "सु॒मना॑"
+       },
+       {
+        "ref": "भव"
+       }
+      ],
+      [
+       {
+        "w": "प॒र॒मे",
+        "g": "on the highest"
+       },
+       {
+        "w": "वृ॒क्ष",
+        "g": "on the tree"
+       },
+       {
+        "w": "आयु॑धं",
+        "g": "weapon"
+       },
+       {
+        "w": "नि॒धाय॒",
+        "g": "having laid down"
+       },
+       {
+        "w": "कृत्तिं॒",
+        "g": "hide"
+       },
+       {
+        "w": "वसा॑न॒",
+        "g": "wearing"
+       }
+      ],
+      [
+       {
+        "w": "आ",
+        "g": "towards"
+       },
+       {
+        "w": "च॑र॒",
+        "g": "walk"
+       },
+       {
+        "w": "पिना॑कं॒",
+        "g": "the bow Pinaka"
+       },
+       {
+        "w": "बिभ्र॒दा",
+        "g": "carrying, towards"
+       },
+       {
+        "w": "ग॑हि",
+        "g": "come"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "11",
+     "en": [
+      "You who scatter gifts, deep red one, let there be salutation to you, lord.",
+      "May your thousand missiles strike down another, not us."
+     ],
+     "lines": [
+      [
+       {
+        "w": "विकि॑रिद॒",
+        "g": "O you who scatter gifts"
+       },
+       {
+        "w": "विलो॑हित॒",
+        "g": "O deep red one"
+       },
+       {
+        "ref": "नम॑स्ते"
+       },
+       {
+        "ref": "अस्तु"
+       },
+       {
+        "w": "भगवः",
+        "g": "O blessed lord"
+       }
+      ],
+      [
+       {
+        "w": "यास्ते॑",
+        "g": "those of yours which"
+       },
+       {
+        "w": "स॒हस्र॑ꣳ",
+        "g": "a thousand"
+       },
+       {
+        "w": "हे॒तयो॒ऽन्यम॒स्मन्नि",
+        "g": "missiles; another than us, down"
+       },
+       {
+        "ref": "व॑पन्तु॒"
+       },
+       {
+        "w": "ताः",
+        "g": "those"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "12",
+     "en": [
+      "Thousands upon thousands are the missiles in your arms.",
+      "Lord who rules them, turn their points away from us."
+     ],
+     "lines": [
+      [
+       {
+        "w": "स॒हस्रा॑णि",
+        "g": "thousands"
+       },
+       {
+        "w": "सहस्र॒धा",
+        "g": "in thousands of ways"
+       },
+       {
+        "w": "बा॑हु॒वोस्तव॑",
+        "g": "in your arms"
+       },
+       {
+        "w": "हे॒तयः॑",
+        "g": "missiles"
+       }
+      ],
+      [
+       {
+        "w": "तासा॒मीशा॑नो",
+        "g": "lord of them"
+       },
+       {
+        "ref": "भगवः"
+       },
+       {
+        "w": "परा॒चीना॒",
+        "g": "turned away"
+       },
+       {
+        "ref": "मुखा॑"
+       },
+       {
+        "w": "कृधि",
+        "g": "make"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Namakam, anuvāka 11",
+   "verses": [
+    {
+     "n": "1",
+     "en": [
+      "The thousands upon thousands of Rudras who are upon the earth:",
+      "we unstring their bows and lay them down a thousand leagues away."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "स॒हस्रा॑णि"
+       },
+       {
+        "w": "सहस्र॒शो",
+        "g": "by the thousand"
+       },
+       {
+        "ref": "ये"
+       },
+       {
+        "ref": "रु॒द्रा"
+       },
+       {
+        "w": "अधि॒",
+        "g": "over, upon"
+       },
+       {
+        "w": "भूम्या॑म्",
+        "g": "on the earth"
+       }
+      ],
+      [
+       {
+        "w": "तेषा॑ꣳ",
+        "g": "of them"
+       },
+       {
+        "w": "सहस्रयोज॒नेऽव॒",
+        "g": "a thousand leagues away, down"
+       },
+       {
+        "w": "धन्वा॑नि",
+        "g": "bows"
+       },
+       {
+        "w": "तन्मसि",
+        "g": "we unstring"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "2",
+     "en": [
+      "The Bhavas who are in this great ocean and in the sky,"
+     ],
+     "lines": [
+      [
+       {
+        "w": "अ॒स्मिन्म॑ह॒त्य॑र्ण॒वे॑ऽन्तरि॑क्षे",
+        "g": "in this great ocean, in the sky"
+       },
+       {
+        "w": "भ॒वा",
+        "g": "the Bhavas"
+       },
+       {
+        "ref": "अधि॑"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "3",
+     "en": [
+      "the blue-necked, white-throated Sharvas who move below the earth,"
+     ],
+     "lines": [
+      [
+       {
+        "w": "नील॑ग्रीवाः",
+        "g": "blue-necked ones"
+       },
+       {
+        "w": "शिति॒कण्ठाः॑",
+        "g": "white-throated ones"
+       },
+       {
+        "w": "श॒र्वा",
+        "g": "the Sharvas"
+       },
+       {
+        "w": "अ॒धः",
+        "g": "below"
+       },
+       {
+        "w": "क्ष॑माच॒राः",
+        "g": "moving in the earth"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "4",
+     "en": [
+      "the blue-necked, white-throated Rudras who dwell in heaven,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नील॑ग्रीवाः"
+       },
+       {
+        "w": "शिति॒कण्ठा॒",
+        "g": "white-throated ones"
+       },
+       {
+        "w": "दिव॑ꣳ",
+        "g": "heaven"
+       },
+       {
+        "ref": "रु॒द्रा"
+       },
+       {
+        "w": "उप॑श्रिताः",
+        "g": "dwelling in"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "5",
+     "en": [
+      "those in the trees, tawny as young grass, blue-necked and deep red,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "ये"
+       },
+       {
+        "w": "वृ॒क्षेषु॑",
+        "g": "in the trees"
+       },
+       {
+        "w": "स॒स्पिञ्ज॑रा॒",
+        "g": "tawny as young grass"
+       },
+       {
+        "w": "नील॑ग्रीवा॒",
+        "g": "blue-necked ones"
+       },
+       {
+        "w": "विलो॑हिताः",
+        "g": "deep red"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "6",
+     "en": [
+      "those who are lords of beings, some without hair and some with matted hair,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "ये"
+       },
+       {
+        "w": "भू॒ताना॒मधि॑पतयो",
+        "g": "lords of beings"
+       },
+       {
+        "w": "विशि॒खासः॑",
+        "g": "without hair"
+       },
+       {
+        "w": "कप॒र्दिनः॑",
+        "g": "with matted hair"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "7",
+     "en": [
+      "those who pierce people in their food, and in their cups as they drink,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "ये"
+       },
+       {
+        "w": "अन्ने॑षु",
+        "g": "in food"
+       },
+       {
+        "w": "वि॒विध्य॑न्ति॒",
+        "g": "they pierce"
+       },
+       {
+        "w": "पात्रे॑षु॒",
+        "g": "in cups"
+       },
+       {
+        "w": "पिब॑तो॒",
+        "g": "drinking"
+       },
+       {
+        "w": "जना॑न्",
+        "g": "people"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "8",
+     "en": [
+      "those who guard the paths, who bring food and who fight,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "ये"
+       },
+       {
+        "w": "प॒थां",
+        "g": "of the paths"
+       },
+       {
+        "w": "प॑थि॒रक्ष॑य",
+        "g": "guardians of the path"
+       },
+       {
+        "w": "ऐलबृ॒दा",
+        "g": "bringers of food"
+       },
+       {
+        "w": "य॒व्युधः॑",
+        "g": "fighters"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "9",
+     "en": [
+      "those who walk the sacred fords with short weapons and swords,"
+     ],
+     "lines": [
+      [
+       {
+        "ref": "ये"
+       },
+       {
+        "w": "ती॒र्थानि॑",
+        "g": "the sacred fords"
+       },
+       {
+        "w": "प्र॒चर॑न्ति",
+        "g": "they walk"
+       },
+       {
+        "w": "सृ॒काव॑न्तो",
+        "g": "with short weapons"
+       },
+       {
+        "w": "निष॒ङ्गिणः॑",
+        "g": "with swords"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "10",
+     "en": [
+      "and the Rudras, as many as these and more still, who are spread through the directions:",
+      "we unstring their bows and lay them down a thousand leagues away."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "य"
+       },
+       {
+        "w": "ए॒ताव॑न्तश्च॒",
+        "g": "and as many as these"
+       },
+       {
+        "w": "भूया॑ꣳसश्च॒",
+        "g": "and more still"
+       },
+       {
+        "w": "दिशो॑",
+        "g": "the directions"
+       },
+       {
+        "ref": "रु॒द्रा"
+       },
+       {
+        "w": "वि॑तस्थि॒रे",
+        "g": "are spread through"
+       }
+      ],
+      [
+       {
+        "ref": "तेषा॑ꣳ"
+       },
+       {
+        "ref": "सहस्रयोज॒नेऽव॒"
+       },
+       {
+        "ref": "धन्वा॑नि"
+       },
+       {
+        "ref": "तन्मसि"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "11",
+     "en": [
+      "Salutations to the Rudras who are on the earth, in the sky and in heaven,",
+      "whose arrows are food, wind and rain.",
+      "To them, ten times to the east, ten to the south, ten to the west, ten to the north, ten upwards,",
+      "to them be salutation. May they make us happy. Whoever we hate and whoever hates us, I place in your jaws."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो॑"
+       },
+       {
+        "w": "रु॒द्रेभ्यो॒",
+        "g": "to the Rudras"
+       },
+       {
+        "ref": "ये"
+       },
+       {
+        "w": "पृ॑थि॒व्यां",
+        "g": "on the earth"
+       },
+       {
+        "w": "ये॑ऽन्तरि॑क्षे॒",
+        "g": "who are in the sky"
+       },
+       {
+        "ref": "ये"
+       },
+       {
+        "w": "दि॒वि",
+        "g": "in heaven"
+       }
+      ],
+      [
+       {
+        "w": "येषा॒मन्नं॒",
+        "g": "whose food"
+       },
+       {
+        "w": "वातो॑",
+        "g": "wind"
+       },
+       {
+        "w": "व॒र्षमिष॑व॒स्तेभ्यो॒",
+        "g": "rain, the arrows; to them"
+       }
+      ],
+      [
+       {
+        "w": "दश॒",
+        "g": "ten"
+       },
+       {
+        "w": "प्राची॒र्दश॑",
+        "g": "to the east; ten"
+       },
+       {
+        "w": "दक्षि॒णा",
+        "g": "to the south"
+       },
+       {
+        "w": "दश॑",
+        "g": "ten"
+       },
+       {
+        "w": "प्र॒तीची॒र्दशोदी॑ची॒र्दशो॒र्ध्वास्तेभ्यो॒",
+        "g": "to the west; ten to the north; ten upwards; to them"
+       }
+      ],
+      [
+       {
+        "w": "नम॒स्ते",
+        "g": "salutation to you"
+       },
+       {
+        "ref": "नो॑"
+       },
+       {
+        "w": "मृडयन्तु॒",
+        "g": "may they make happy"
+       },
+       {
+        "ref": "ते"
+       },
+       {
+        "w": "यं",
+        "g": "whom"
+       },
+       {
+        "w": "द्वि॒ष्मो",
+        "g": "we hate"
+       },
+       {
+        "w": "यश्च॑",
+        "g": "and who"
+       },
+       {
+        "ref": "नो॒"
+       },
+       {
+        "w": "द्वेष्टि॒",
+        "g": "hates"
+       },
+       {
+        "w": "तं",
+        "g": "him, that one"
+       },
+       {
+        "ref": "वो॒"
+       },
+       {
+        "w": "जम्भे॑",
+        "g": "in the jaws"
+       },
+       {
+        "w": "दधामि",
+        "g": "I place"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Closing mantras",
+   "verses": [
+    {
+     "n": "1",
+     "en": [
+      "We worship the three-eyed one, fragrant, who increases well-being.",
+      "As a cucumber is freed from its stem, may I be freed from death, but not from immortality."
+     ],
+     "lines": [
+      [
+       {
+        "w": "त्र्य॑म्बकं",
+        "g": "the three-eyed one"
+       },
+       {
+        "w": "यजामहे",
+        "g": "we worship"
+       },
+       {
+        "w": "सुग॒न्धिं",
+        "g": "fragrant"
+       },
+       {
+        "w": "पु॑ष्टि॒वर्ध॑नम्",
+        "g": "who increases well-being"
+       }
+      ],
+      [
+       {
+        "w": "उ॒र्वा॒रु॒कमि॑व॒",
+        "g": "like a cucumber"
+       },
+       {
+        "w": "बन्ध॑नान्मृ॒त्योर्मु॑क्षीय॒",
+        "g": "from the stem; from death may I be freed"
+       },
+       {
+        "w": "माऽमृता॑त्",
+        "g": "not from immortality"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "2",
+     "en": [
+      "The Rudra who is in fire, in the waters, in the plants,",
+      "the Rudra who has entered all the worlds, to that Rudra let there be salutation."
+     ],
+     "lines": [
+      [
+       {
+        "w": "यो",
+        "g": "who"
+       },
+       {
+        "w": "रु॒द्रो",
+        "g": "Rudra"
+       },
+       {
+        "w": "अ॒ग्नौ",
+        "g": "in fire"
+       },
+       {
+        "ref": "यो"
+       },
+       {
+        "w": "अ॒प्सु",
+        "g": "in the waters"
+       },
+       {
+        "ref": "य"
+       },
+       {
+        "w": "ओष॑धीषु॒",
+        "g": "in the plants"
+       }
+      ],
+      [
+       {
+        "ref": "यो"
+       },
+       {
+        "ref": "रु॒द्रो"
+       },
+       {
+        "w": "विश्वा॒",
+        "g": "all"
+       },
+       {
+        "w": "भुव॑नावि॒वेश॒",
+        "g": "has entered the worlds"
+       },
+       {
+        "w": "तस्मै॑",
+        "g": "to him"
+       },
+       {
+        "w": "रु॒द्राय॒",
+        "g": "to Rudra, who drives away sorrow"
+       },
+       {
+        "ref": "नमो॑"
+       },
+       {
+        "ref": "अस्तु"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "3",
+     "en": [
+      "Death, those thousand and ten thousand snares of yours that kill a mortal,",
+      "all of them we put away by the power of worship."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "ये"
+       },
+       {
+        "ref": "ते॑"
+       },
+       {
+        "w": "स॒हस्र॑म॒युतं॒",
+        "g": "a thousand, ten thousand"
+       },
+       {
+        "w": "पाशा॒",
+        "g": "snares"
+       },
+       {
+        "w": "मृत्यो॒",
+        "g": "O Death"
+       },
+       {
+        "w": "मर्त्या॑य॒",
+        "g": "for the mortal"
+       },
+       {
+        "w": "हन्त॑वे",
+        "g": "to kill"
+       }
+      ],
+      [
+       {
+        "w": "तान्",
+        "g": "them"
+       },
+       {
+        "w": "य॒ज्ञस्य॑",
+        "g": "of worship"
+       },
+       {
+        "w": "मा॒यया॒",
+        "g": "by the power"
+       },
+       {
+        "w": "सर्वा॒नव॑यजामहे",
+        "g": "all, we put away by worship"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "4",
+     "en": [
+      "To death, svaha. To death, svaha."
+     ],
+     "lines": [
+      [
+       {
+        "w": "मृ॒त्यवे॒",
+        "g": "to Death"
+       },
+       {
+        "w": "स्वाहा॑",
+        "g": "svaha, the call with which an offering is made"
+       },
+       {
+        "ref": "मृ॒त्यवे॒"
+       },
+       {
+        "ref": "स्वाहा॑"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "5",
+     "en": [
+      "You are the knot of the life breaths. You are Rudra, the one who ends. Enter me.",
+      "With this food be nourished."
+     ],
+     "lines": [
+      [
+       {
+        "w": "प्राणानां",
+        "g": "of the life breaths"
+       },
+       {
+        "w": "ग्रन्थिरसि",
+        "g": "you are the knot"
+       },
+       {
+        "w": "रुद्रो",
+        "g": "Rudra"
+       },
+       {
+        "w": "मा॑",
+        "g": "do not"
+       },
+       {
+        "w": "विशा॒न्तकः",
+        "g": "enter, the one who ends"
+       }
+      ],
+      [
+       {
+        "w": "तेनान्नेना॑प्याय॒स्व",
+        "g": "with that food, be nourished"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "6",
+     "en": [
+      "Salutations to Rudra, to Vishnu. Protect me from death."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "नमो"
+       },
+       {
+        "ref": "रुद्राय"
+       },
+       {
+        "w": "विष्णवे",
+        "g": "to Vishnu"
+       },
+       {
+        "w": "मृत्यु॑र्मे",
+        "g": "death, me"
+       },
+       {
+        "w": "पा॒हि",
+        "g": "protect"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Chamakam, anuvāka 1",
+   "verses": [
+    {
+     "n": "1",
+     "en": [
+      "Agni and Vishnu, be pleased together. May these songs make you both grow.",
+      "Come to us with splendour and with strength."
+     ],
+     "lines": [
+      [
+       {
+        "w": "अग्ना॑विष्णू",
+        "g": "O Agni and Vishnu"
+       },
+       {
+        "w": "स॒जोष॑से॒मा",
+        "g": "pleased together, these"
+       },
+       {
+        "w": "व॑र्धन्तु",
+        "g": "may they make grow"
+       },
+       {
+        "w": "वां॒",
+        "g": "you both"
+       },
+       {
+        "w": "गिरः॑",
+        "g": "songs"
+       }
+      ],
+      [
+       {
+        "w": "द्यु॒म्नैर्वाजे॑भि॒रा",
+        "g": "with splendour, with strength, towards"
+       },
+       {
+        "w": "ग॑तम्",
+        "g": "come, both of you"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "2",
+     "en": [
+      "May strength be mine, and the urge to act, and effort, and attachment to what is good,",
+      "and thought, and will, and a good voice, and a verse of praise,",
+      "and the power to make others hear, and hearing, and light, and heaven,"
+     ],
+     "lines": [
+      [
+       {
+        "w": "वाज॑श्च",
+        "g": "and food, strength"
+       },
+       {
+        "w": "मे",
+        "g": "mine, for me"
+       },
+       {
+        "w": "प्रस॒वश्च॑",
+        "g": "and the urge to act"
+       },
+       {
+        "w": "मे॒",
+        "g": "mine, for me"
+       },
+       {
+        "w": "प्रय॑तिश्च",
+        "g": "and effort"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "प्रसि॑तिश्च",
+        "g": "and attachment to what is good"
+       },
+       {
+        "ref": "मे"
+       }
+      ],
+      [
+       {
+        "w": "धी॒तिश्च॑",
+        "g": "and thought"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "क्रतु॑श्च",
+        "g": "and will"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "स्वर॑श्च",
+        "g": "and a good voice"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "श्लोक॑श्च",
+        "g": "and a verse of praise"
+       },
+       {
+        "ref": "मे"
+       }
+      ],
+      [
+       {
+        "w": "श्रा॒वश्च॑",
+        "g": "and the power to make others hear"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "श्रुति॑श्च",
+        "g": "and hearing"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "ज्योति॑श्च",
+        "g": "and light"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "सुव॑श्च",
+        "g": "and heaven, the sun"
+       },
+       {
+        "ref": "मे"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "3",
+     "en": [
+      "and the in-breath, and the out-breath, and the spread breath, and life itself,",
+      "and mind, and what the mind has grasped, and speech, and thinking,",
+      "and sight, and hearing, and skill, and bodily power,"
+     ],
+     "lines": [
+      [
+       {
+        "w": "प्रा॒णश्च॑",
+        "g": "and the in-breath"
+       },
+       {
+        "w": "मेऽपा॒नश्च॑",
+        "g": "mine; and the out-breath"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "व्या॒नश्च॒",
+        "g": "and the spread breath"
+       },
+       {
+        "w": "मेऽसु॑श्च",
+        "g": "mine; and life itself"
+       },
+       {
+        "ref": "मे"
+       }
+      ],
+      [
+       {
+        "w": "चि॒त्तं",
+        "g": "mind"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "w": "म॒",
+        "g": "mine, for me"
+       },
+       {
+        "w": "आधी॑तं",
+        "g": "what the mind has grasped"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "वाक्च॑",
+        "g": "and speech"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "मन॑श्च",
+        "g": "and thinking, the mind"
+       },
+       {
+        "ref": "मे॒"
+       }
+      ],
+      [
+       {
+        "w": "चक्षु॑श्च",
+        "g": "and sight, the eye"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "श्रोत्रं॑",
+        "g": "hearing, the ear"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "दक्ष॑श्च",
+        "g": "and skill"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "बलं॑",
+        "g": "strength"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "म॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "4",
+     "en": [
+      "and vigour, and the power to overcome, and long life, and old age,",
+      "and a strong self, and a fine body, and shelter, and armour, and sound limbs, and sound bones,",
+      "and sound joints, and every part of the body."
+     ],
+     "lines": [
+      [
+       {
+        "w": "ओज॑श्च",
+        "g": "and vigour"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "सह॑श्च",
+        "g": "and the power to overcome"
+       },
+       {
+        "ref": "म॒"
+       },
+       {
+        "w": "आयु॑श्च",
+        "g": "and long life"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "ज॒रा",
+        "g": "old age"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "w": "म",
+        "g": "mine, for me"
+       }
+      ],
+      [
+       {
+        "w": "आ॒त्मा",
+        "g": "the self"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "त॒नूश्च॑",
+        "g": "and a fine body"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "ref": "शर्म॑"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "वर्म॑",
+        "g": "armour"
+       },
+       {
+        "ref": "च॒"
+       },
+       {
+        "w": "मेऽङ्गा॑नि",
+        "g": "mine; limbs"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "w": "मे॒ऽस्थानि॑",
+        "g": "mine; bones"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "मे॒"
+       }
+      ],
+      [
+       {
+        "w": "परू॑ꣳषि",
+        "g": "joints"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "शरी॑राणि",
+        "g": "parts of the body"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "मे"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Chamakam, anuvāka 2",
+   "verses": [
+    {
+     "n": "1",
+     "en": [
+      "May eminence be mine, and authority, and spirited anger, and outward anger, and depth, and cool sweet water,",
+      "and victory, and greatness, and breadth, and wide lands,",
+      "and height, and an unbroken line, and wealth and learning that have grown, and growth to come,"
+     ],
+     "lines": [
+      [
+       {
+        "w": "ज्यैष्ठ्यं॑",
+        "g": "eminence"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "म॒"
+       },
+       {
+        "w": "आधि॑पत्यं",
+        "g": "authority"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "म॒न्युश्च॑",
+        "g": "and spirited anger"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "भाम॑श्च॒",
+        "g": "and outward anger"
+       },
+       {
+        "w": "मेऽम॑श्च॒",
+        "g": "mine; and depth"
+       },
+       {
+        "w": "मेऽम्भ॑श्च",
+        "g": "mine; and cool sweet water"
+       },
+       {
+        "ref": "मे"
+       }
+      ],
+      [
+       {
+        "w": "जे॒मा",
+        "g": "victory"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "महि॒मा",
+        "g": "greatness"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "वरि॒मा",
+        "g": "breadth"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "प्रथि॒मा",
+        "g": "extent, wide lands"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "मे"
+       }
+      ],
+      [
+       {
+        "w": "व॒र्ष्मा",
+        "g": "height"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "द्राघु॒या",
+        "g": "length, an unbroken line"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "वृ॒द्धं",
+        "g": "what has grown"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "वृद्धि॑श्च",
+        "g": "and growth"
+       },
+       {
+        "ref": "मे"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "2",
+     "en": [
+      "and truth, and faith, and the living world, and wealth,",
+      "and influence, and radiance, and play, and delight,",
+      "and what is born, and what is yet to be born, and words well spoken, and deeds well done,"
+     ],
+     "lines": [
+      [
+       {
+        "w": "स॒त्यं",
+        "g": "truth"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "श्र॒द्धा",
+        "g": "faith"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "जग॑च्च",
+        "g": "and the living world"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "धनं॑",
+        "g": "wealth"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "मे॒"
+       }
+      ],
+      [
+       {
+        "w": "वश॑श्च",
+        "g": "and influence"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "त्विषि॑श्च",
+        "g": "and radiance"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "क्री॒डा",
+        "g": "play"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "मोद॑श्च",
+        "g": "and delight"
+       },
+       {
+        "ref": "मे"
+       }
+      ],
+      [
+       {
+        "w": "जा॒तं",
+        "g": "what is born"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "जनि॒ष्यमा॑णं",
+        "g": "what is yet to be born"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "सू॒क्तं",
+        "g": "words well spoken"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "सुकृ॒तं",
+        "g": "deeds well done"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "मे"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "3",
+     "en": [
+      "and what is found, and what is still to be found, and what has been, and what will be,",
+      "and an easy way to go, and a good path, and what has prospered, and prosperity,",
+      "and what is well arranged, and the power to arrange it, and understanding, and good understanding."
+     ],
+     "lines": [
+      [
+       {
+        "w": "वि॒त्तं",
+        "g": "what is found, wealth in hand"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "वेद्यं॑",
+        "g": "what is still to be found"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "भू॒तं",
+        "g": "what has been"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "भवि॒ष्यच्च॑",
+        "g": "and what will be"
+       },
+       {
+        "ref": "मे"
+       }
+      ],
+      [
+       {
+        "w": "सु॒गं",
+        "g": "an easy way to go"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "सु॒पथं॑",
+        "g": "a good path"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "म"
+       },
+       {
+        "w": "ऋ॒द्धं",
+        "g": "what has prospered"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "म॒"
+       },
+       {
+        "w": "ऋद्धि॑श्च",
+        "g": "and prosperity"
+       },
+       {
+        "ref": "मे"
+       }
+      ],
+      [
+       {
+        "w": "कॢ॒प्तं",
+        "g": "what is well arranged"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "कॢप्ति॑श्च",
+        "g": "and the power to arrange"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "म॒तिश्च॑",
+        "g": "and understanding"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "सुम॒तिश्च॑",
+        "g": "and good understanding"
+       },
+       {
+        "ref": "मे"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Chamakam, anuvāka 3",
+   "verses": [
+    {
+     "n": "1",
+     "en": [
+      "May well-being be mine, and joy, and what is dear, and what is wished for,",
+      "and what is desired, and gladness of mind, and good fortune, and the better way,",
+      "and a better home, and fame, and good luck, and wealth,"
+     ],
+     "lines": [
+      [
+       {
+        "w": "शं",
+        "g": "well-being, peace"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "मय॑श्च",
+        "g": "and joy"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "प्रि॒यं",
+        "g": "what is dear"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "w": "मेऽनुका॒मश्च॑",
+        "g": "mine; and what is wished for"
+       },
+       {
+        "ref": "मे॒"
+       }
+      ],
+      [
+       {
+        "w": "काम॑श्च",
+        "g": "and what is desired"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "सौमन॒सश्च॑",
+        "g": "and gladness of mind"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "भ॒द्रं",
+        "g": "good fortune"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "श्रेय॑श्च",
+        "g": "and the better way"
+       },
+       {
+        "ref": "मे॒"
+       }
+      ],
+      [
+       {
+        "w": "वस्य॑श्च",
+        "g": "and a better home"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "यश॑श्च",
+        "g": "and fame"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "भग॑श्च",
+        "g": "and good luck"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "द्रवि॑णं",
+        "g": "wealth"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "मे"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "2",
+     "en": [
+      "and a guide, and a supporter, and safety, and steadiness,",
+      "and all things, and honour, and knowledge, and the power to teach,",
+      "and the power to inspire, and the power to bring forth, and the plough, and a home,"
+     ],
+     "lines": [
+      [
+       {
+        "w": "य॒न्ता",
+        "g": "a guide"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "ध॒र्ता",
+        "g": "a supporter"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "क्षेम॑श्च",
+        "g": "and safety"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "धृति॑श्च",
+        "g": "and steadiness"
+       },
+       {
+        "ref": "मे॒"
+       }
+      ],
+      [
+       {
+        "ref": "विश्वं॑"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "मह॑श्च",
+        "g": "and honour, greatness"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "सं॒विच्च॑",
+        "g": "and knowledge"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "ज्ञात्रं॑",
+        "g": "the power to teach"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "मे॒"
+       }
+      ],
+      [
+       {
+        "w": "सूश्च॑",
+        "g": "and the power to inspire"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "प्र॒सूश्च॑",
+        "g": "and the power to bring forth"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "सीरं॑",
+        "g": "the plough"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "ल॒यश्च॑",
+        "g": "and a home, the end of obstacles"
+       },
+       {
+        "ref": "म"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "3",
+     "en": [
+      "and sacred order, and immortality, and freedom from wasting, and freedom from illness,",
+      "and healing for life, and long life, and freedom from enemies, and freedom from fear,",
+      "and an easy way to go, and rest, and a good dawn, and a good day."
+     ],
+     "lines": [
+      [
+       {
+        "w": "ऋ॒तं",
+        "g": "sacred order"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "w": "मे॒ऽमृतं॑",
+        "g": "mine; immortality"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "w": "मेऽय॒क्ष्मं",
+        "g": "mine; freedom from wasting"
+       },
+       {
+        "ref": "च॒"
+       },
+       {
+        "w": "मेऽना॑मयच्च",
+        "g": "mine; and freedom from illness"
+       },
+       {
+        "ref": "मे"
+       }
+      ],
+      [
+       {
+        "w": "जी॒वातु॑श्च",
+        "g": "and healing for life"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "दीर्घायु॒त्वं",
+        "g": "long life"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "w": "मेऽनमि॒त्रं",
+        "g": "mine; freedom from enemies"
+       },
+       {
+        "ref": "च॒"
+       },
+       {
+        "w": "मेऽभ॑यं",
+        "g": "mine; freedom from fear"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "मे"
+       }
+      ],
+      [
+       {
+        "ref": "सु॒गं"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "शय॑नं",
+        "g": "rest, sleep"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "सू॒षा",
+        "g": "a good dawn"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "सु॒दिनं॑",
+        "g": "a good day"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "मे"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Chamakam, anuvāka 4",
+   "verses": [
+    {
+     "n": "1",
+     "en": [
+      "May food be mine, and kind true speech, and milk, and juice,",
+      "and ghee, and honey, and eating together, and drinking together,",
+      "and farming, and rain, and victory, and what springs from the soil,"
+     ],
+     "lines": [
+      [
+       {
+        "w": "ऊर्क्च॑",
+        "g": "and food that strengthens"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "सू॒नृता॑",
+        "g": "kind true speech"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "पय॑श्च",
+        "g": "and milk"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "रस॑श्च",
+        "g": "and juice"
+       },
+       {
+        "ref": "मे"
+       }
+      ],
+      [
+       {
+        "w": "घृ॒तं",
+        "g": "ghee"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "मधु॑",
+        "g": "honey, what is sweet"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "सग्धि॑श्च",
+        "g": "and eating together"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "सपी॑तिश्च",
+        "g": "and drinking together"
+       },
+       {
+        "ref": "मे"
+       }
+      ],
+      [
+       {
+        "w": "कृ॒षिश्च॑",
+        "g": "and farming"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "वृष्टि॑श्च",
+        "g": "and rain"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "जैत्रं॑",
+        "g": "victory"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "म॒"
+       },
+       {
+        "w": "औद्भि॑द्यं",
+        "g": "what springs from the soil"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "मे"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "2",
+     "en": [
+      "and wealth, and riches, and nourishment, and growth,",
+      "and plenty, and abundance, and much, and more still,",
+      "and fullness, and greater fullness, and what never runs out, and coarse grain, and food, and freedom from hunger,"
+     ],
+     "lines": [
+      [
+       {
+        "w": "र॒यिश्च॑",
+        "g": "and wealth"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "राय॑श्च",
+        "g": "and riches"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "ref": "पु॒ष्टं"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "पुष्टि॑श्च",
+        "g": "and growth"
+       },
+       {
+        "ref": "मे"
+       }
+      ],
+      [
+       {
+        "w": "वि॒भु",
+        "g": "plenty"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "प्र॒भु",
+        "g": "abundance"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "ब॒हु",
+        "g": "much"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "भूय॑श्च",
+        "g": "and more still"
+       },
+       {
+        "ref": "मे"
+       }
+      ],
+      [
+       {
+        "w": "पू॒र्णं",
+        "g": "fullness"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "पू॒र्णत॑रं",
+        "g": "greater fullness"
+       },
+       {
+        "ref": "च॒"
+       },
+       {
+        "w": "मेऽक्षि॑तिश्च",
+        "g": "mine; and what never runs out"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "कूय॑वाश्च॒",
+        "g": "and coarse grains"
+       },
+       {
+        "w": "मेऽन्नं॑",
+        "g": "mine; food"
+       },
+       {
+        "ref": "च॒"
+       },
+       {
+        "w": "मेऽक्षु॑च्च",
+        "g": "mine; and freedom from hunger"
+       },
+       {
+        "ref": "मे"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "3",
+     "en": [
+      "and rice, and barley, and black gram, and sesame,",
+      "and green gram, and vetches, and wheat, and lentils,",
+      "and foxtail millet, and fine grain, and dark millet, and wild rice."
+     ],
+     "lines": [
+      [
+       {
+        "w": "व्री॒हय॑श्च",
+        "g": "and rice"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "यवा॑श्च",
+        "g": "and barley"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "माषा॑श्च",
+        "g": "and black gram"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "तिला॑श्च",
+        "g": "and sesame"
+       },
+       {
+        "ref": "मे"
+       }
+      ],
+      [
+       {
+        "w": "मु॒द्गाश्च॑",
+        "g": "and green gram"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "ख॒ल्वा॑श्च",
+        "g": "and vetches"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "गो॒धूमा॑श्च",
+        "g": "and wheat"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "म॒सुरा॑श्च",
+        "g": "and lentils"
+       },
+       {
+        "ref": "मे"
+       }
+      ],
+      [
+       {
+        "w": "प्रि॒यङ्ग॑वश्च॒",
+        "g": "and foxtail millet"
+       },
+       {
+        "w": "मेऽण॑वश्च",
+        "g": "mine; and fine grains"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "श्या॒माका॑श्च",
+        "g": "and dark millet"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "नी॒वारा॑श्च",
+        "g": "and wild rice"
+       },
+       {
+        "ref": "मे"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Chamakam, anuvāka 5",
+   "verses": [
+    {
+     "n": "1",
+     "en": [
+      "May stone be mine, and clay, and hills, and mountains,",
+      "and sand, and great trees, and gold, and iron,",
+      "and lead, and tin, and dark metal, and copper, and fire,",
+      "and water, and creepers, and herbs, and what grows by tilling, and what grows untilled."
+     ],
+     "lines": [
+      [
+       {
+        "w": "अश्मा॑",
+        "g": "stone"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "मृत्ति॑का",
+        "g": "clay"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "गि॒रय॑श्च",
+        "g": "and hills"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "पर्व॑ताश्च",
+        "g": "and mountains"
+       },
+       {
+        "ref": "मे॒"
+       }
+      ],
+      [
+       {
+        "w": "सिक॑ताश्च",
+        "g": "and sand"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "वन॒स्पत॑यश्च",
+        "g": "and great trees"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "हिर॑ण्यं",
+        "g": "gold"
+       },
+       {
+        "ref": "च॒"
+       },
+       {
+        "w": "मेऽय॑श्च",
+        "g": "mine; and iron"
+       },
+       {
+        "ref": "मे॒"
+       }
+      ],
+      [
+       {
+        "w": "सीसं॑",
+        "g": "lead"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "त्रपु॑श्च",
+        "g": "and tin"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "श्या॒मं",
+        "g": "dark metal"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "लो॒हं",
+        "g": "copper"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "w": "मे॒ऽग्निश्च॑",
+        "g": "mine; and fire"
+       },
+       {
+        "ref": "म॒"
+       }
+      ],
+      [
+       {
+        "w": "आप॑श्च",
+        "g": "and water"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "वी॒रुध॑श्च",
+        "g": "and creepers"
+       },
+       {
+        "ref": "म॒"
+       },
+       {
+        "w": "ओष॑धयश्च",
+        "g": "and herbs"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "कृष्टप॒च्यं",
+        "g": "what grows by tilling"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "w": "मेऽकृष्टप॒च्यं",
+        "g": "mine; what grows untilled"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "मे"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "2",
+     "en": [
+      "May tame animals and wild ones be mine, made fit by worship,",
+      "and wealth in hand, and wealth to come, and what is,",
+      "and well-being, and goods, and a dwelling, and work,",
+      "and ability, and purpose, and the going, and the way, and the arriving."
+     ],
+     "lines": [
+      [
+       {
+        "w": "ग्रा॒म्याश्च॑",
+        "g": "and tame ones, of the village"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "प॒शव॑",
+        "g": "animals"
+       },
+       {
+        "w": "आर॒ण्याश्च॑",
+        "g": "and wild ones, of the forest"
+       },
+       {
+        "w": "य॒ज्ञेन॑",
+        "g": "by worship"
+       },
+       {
+        "w": "कल्पन्तां",
+        "g": "may they be made fit"
+       }
+      ],
+      [
+       {
+        "ref": "वि॒त्तं"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "वित्ति॑श्च",
+        "g": "and wealth to come"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "ref": "भू॒तं"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "मे॒"
+       }
+      ],
+      [
+       {
+        "w": "भूति॑श्च",
+        "g": "and well-being"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "वसु॑",
+        "g": "goods"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "वस॒तिश्च॑",
+        "g": "and a dwelling"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "कर्म॑",
+        "g": "work"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "मे॒"
+       }
+      ],
+      [
+       {
+        "w": "शक्ति॑श्च॒",
+        "g": "and ability"
+       },
+       {
+        "w": "मेऽर्थ॑श्च",
+        "g": "mine; and purpose"
+       },
+       {
+        "ref": "म॒"
+       },
+       {
+        "w": "एम॑श्च",
+        "g": "and the going"
+       },
+       {
+        "ref": "म॒"
+       },
+       {
+        "w": "इति॑श्च",
+        "g": "and the way"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "गति॑श्च",
+        "g": "and the arriving"
+       },
+       {
+        "ref": "मे"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Chamakam, anuvāka 6",
+   "verses": [
+    {
+     "n": "1",
+     "en": [
+      "May Agni be mine, and Indra; may Soma be mine, and Indra;",
+      "may Savita be mine, and Indra; may Sarasvati be mine, and Indra;",
+      "may Pusha be mine, and Indra; may Brihaspati be mine, and Indra;",
+      "may Mitra be mine, and Indra; may Varuna be mine, and Indra;"
+     ],
+     "lines": [
+      [
+       {
+        "w": "अ॒ग्निश्च॑",
+        "g": "and Agni, fire"
+       },
+       {
+        "ref": "म॒"
+       },
+       {
+        "w": "इन्द्र॑श्च",
+        "g": "and Indra"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "सोम॑श्च",
+        "g": "and Soma"
+       },
+       {
+        "ref": "म॒"
+       },
+       {
+        "ref": "इन्द्र॑श्च"
+       },
+       {
+        "ref": "मे"
+       }
+      ],
+      [
+       {
+        "w": "सवि॒ता",
+        "g": "Savita, the sun who inspires"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "म॒"
+       },
+       {
+        "ref": "इन्द्र॑श्च"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "सर॑स्वती",
+        "g": "Sarasvati"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "म॒"
+       },
+       {
+        "ref": "इन्द्र॑श्च"
+       },
+       {
+        "ref": "मे"
+       }
+      ],
+      [
+       {
+        "w": "पू॒षा",
+        "g": "Pusha, who nourishes"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "म॒"
+       },
+       {
+        "ref": "इन्द्र॑श्च"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "बृह॒स्पति॑श्च",
+        "g": "and Brihaspati, lord of prayer"
+       },
+       {
+        "ref": "म॒"
+       },
+       {
+        "ref": "इन्द्र॑श्च"
+       },
+       {
+        "ref": "मे"
+       }
+      ],
+      [
+       {
+        "w": "मि॒त्रश्च॑",
+        "g": "and Mitra, the friend"
+       },
+       {
+        "ref": "म॒"
+       },
+       {
+        "ref": "इन्द्र॑श्च"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "वरु॑णश्च",
+        "g": "and Varuna"
+       },
+       {
+        "ref": "म॒"
+       },
+       {
+        "ref": "इन्द्र॑श्च"
+       },
+       {
+        "ref": "मे॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "2",
+     "en": [
+      "may Tvashta be mine, and Indra; may Dhata be mine, and Indra;",
+      "may Vishnu be mine, and Indra; may the two Ashvins be mine, and Indra;",
+      "may the Maruts be mine, and Indra; may all the gods be mine, and Indra;"
+     ],
+     "lines": [
+      [
+       {
+        "w": "त्वष्टा॑",
+        "g": "Tvashta, the maker"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "म॒"
+       },
+       {
+        "ref": "इन्द्र॑श्च"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "धा॒ता",
+        "g": "Dhata, who sets in place"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "म॒"
+       },
+       {
+        "ref": "इन्द्र॑श्च"
+       },
+       {
+        "ref": "मे॒"
+       }
+      ],
+      [
+       {
+        "w": "विष्णु॑श्च",
+        "g": "and Vishnu"
+       },
+       {
+        "ref": "म॒"
+       },
+       {
+        "ref": "इन्द्र॑श्च"
+       },
+       {
+        "w": "मे॒ऽश्विनौ॑",
+        "g": "mine; the two Ashvins"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "म॒"
+       },
+       {
+        "ref": "इन्द्र॑श्च"
+       },
+       {
+        "ref": "मे"
+       }
+      ],
+      [
+       {
+        "w": "म॒रुत॑श्च",
+        "g": "and the Maruts, the storm gods"
+       },
+       {
+        "ref": "म॒"
+       },
+       {
+        "ref": "इन्द्र॑श्च"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "विश्वे॑",
+        "g": "all"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "दे॒वा",
+        "g": "the gods"
+       },
+       {
+        "ref": "इन्द्र॑श्च"
+       },
+       {
+        "ref": "मे"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "3",
+     "en": [
+      "may the earth be mine, and Indra; may the sky be mine, and Indra;",
+      "may heaven be mine, and Indra; may the directions be mine, and Indra;",
+      "may the zenith be mine, and Indra; may Prajapati be mine, and Indra."
+     ],
+     "lines": [
+      [
+       {
+        "w": "पृथि॒वी",
+        "g": "the earth"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "म॒"
+       },
+       {
+        "ref": "इन्द्र॑श्च"
+       },
+       {
+        "w": "मे॒ऽन्तरि॑क्षं",
+        "g": "mine; the sky"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "म॒"
+       },
+       {
+        "ref": "इन्द्र॑श्च"
+       },
+       {
+        "ref": "मे॒"
+       }
+      ],
+      [
+       {
+        "w": "द्यौश्च॑",
+        "g": "and heaven"
+       },
+       {
+        "ref": "म॒"
+       },
+       {
+        "ref": "इन्द्र॑श्च"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "दिश॑श्च",
+        "g": "and the directions"
+       },
+       {
+        "ref": "म॒"
+       },
+       {
+        "ref": "इन्द्र॑श्च"
+       },
+       {
+        "ref": "मे"
+       }
+      ],
+      [
+       {
+        "w": "मू॒र्धा",
+        "g": "the zenith, the head"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "म॒"
+       },
+       {
+        "ref": "इन्द्र॑श्च"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "प्र॒जाप॑तिश्च",
+        "g": "and Prajapati, lord of beings"
+       },
+       {
+        "ref": "म॒"
+       },
+       {
+        "ref": "इन्द्र॑श्च"
+       },
+       {
+        "ref": "मे"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Chamakam, anuvāka 7",
+   "verses": [
+    {
+     "n": "1",
+     "en": [
+      "May these soma cups be mine: Amshu, and Rashmi, and Adabhya, and Adhipati,",
+      "and Upamshu, and Antaryama, and the cup of Indra and Vayu, and the cup of Mitra and Varuna,",
+      "and the cup of the Ashvins, and Pratiprasthana, and Shukra, and Manthi,",
+      "and Agrayana, and the cup of all the gods, and Dhruva, and the cup of Vaishvanara,"
+     ],
+     "lines": [
+      [
+       {
+        "w": "अ॒ꣳशुश्च॑",
+        "g": "and the Amshu cup"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "र॒श्मिश्च॒",
+        "g": "and the Rashmi cup"
+       },
+       {
+        "w": "मेऽदा॑भ्यश्च॒",
+        "g": "mine; and the Adabhya cup"
+       },
+       {
+        "w": "मेऽधि॑पतिश्च",
+        "g": "mine; and the Adhipati cup"
+       },
+       {
+        "ref": "म"
+       }
+      ],
+      [
+       {
+        "w": "उपा॒ꣳशुश्च॑",
+        "g": "and the Upamshu cup, offered in a whisper"
+       },
+       {
+        "w": "मेऽन्तर्या॒मश्च॑",
+        "g": "mine; and the Antaryama cup"
+       },
+       {
+        "ref": "म"
+       },
+       {
+        "w": "ऐन्द्रवाय॒वश्च॑",
+        "g": "and the cup of Indra and Vayu"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "मैत्रावरु॒णश्च॑",
+        "g": "and the cup of Mitra and Varuna"
+       },
+       {
+        "ref": "म"
+       }
+      ],
+      [
+       {
+        "w": "आश्वि॒नश्च॑",
+        "g": "and the cup of the Ashvins"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "प्रतिप्र॒स्थान॑श्च",
+        "g": "and the Pratiprasthana cup"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "शु॒क्रश्च॑",
+        "g": "and the Shukra cup"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "म॒न्थी",
+        "g": "the Manthi cup"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "म"
+       }
+      ],
+      [
+       {
+        "w": "आग्रय॒णश्च॑",
+        "g": "and the Agrayana cup"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "वैश्वदे॒वश्च॑",
+        "g": "and the cup of all the gods"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "ध्रु॒वश्च॑",
+        "g": "and the Dhruva cup"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "वैश्वान॒रश्च॑",
+        "g": "and the cup of Vaishvanara"
+       },
+       {
+        "ref": "म"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "2",
+     "en": [
+      "and the cups of the seasons, and the Atigrahya cups, and the cup of Indra and Agni, and the cup of all the gods,",
+      "and the cups of the Maruts, and the cup of great Indra, and the cup of Aditya, and the cup of Savita,",
+      "and the cup of Sarasvati, and the cup of Pusha, and the cup of Agni with the wives of the gods, and Hariyojana."
+     ],
+     "lines": [
+      [
+       {
+        "w": "ऋतुग्र॒हाश्च॑",
+        "g": "and the cups of the seasons"
+       },
+       {
+        "w": "मेऽतिग्रा॒ह्या॑श्च",
+        "g": "mine; and the Atigrahya cups"
+       },
+       {
+        "ref": "म"
+       },
+       {
+        "w": "ऐन्द्रा॒ग्नश्च॑",
+        "g": "and the cup of Indra and Agni"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "ref": "वैश्वदे॒वश्च॑"
+       },
+       {
+        "ref": "मे"
+       }
+      ],
+      [
+       {
+        "w": "मरुत्व॒तीया॑श्च",
+        "g": "and the cups of the Maruts"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "माहे॒न्द्रश्च॑",
+        "g": "and the cup of great Indra"
+       },
+       {
+        "ref": "म"
+       },
+       {
+        "w": "आदि॒त्यश्च॑",
+        "g": "and the cup of Aditya"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "सावि॒त्रश्च॑",
+        "g": "and the cup of Savita"
+       },
+       {
+        "ref": "मे"
+       }
+      ],
+      [
+       {
+        "w": "सारस्व॒तश्च॑",
+        "g": "and the cup of Sarasvati"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "पौ॒ष्णश्च॑",
+        "g": "and the cup of Pusha"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "पात्नीव॒तश्च॑",
+        "g": "and the cup of Agni with the wives of the gods"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "हारियोज॒नश्च॑",
+        "g": "and the Hariyojana cup"
+       },
+       {
+        "ref": "मे"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Chamakam, anuvāka 8",
+   "verses": [
+    {
+     "n": "1",
+     "en": [
+      "May the firewood be mine, and the sacred grass, and the altar, and the side hearths,",
+      "and the ladles, and the wooden cups, and the pressing stones, and the chips of the post,",
+      "and the sounding holes, and the two pressing boards, and the soma tub, and the cups of Vayu,",
+      "and the jar of purified soma, and the mixing jar, and the fire priest's place, and the shed for offerings,",
+      "and the houses, and the assembly hall, and the offering cakes, and the cooked offerings, and the closing bath, and the closing call."
+     ],
+     "lines": [
+      [
+       {
+        "w": "इ॒ध्मश्च॑",
+        "g": "and firewood"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "ब॒र्हिश्च॑",
+        "g": "and the sacred grass"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "वेदि॑श्च",
+        "g": "and the altar"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "धिष्णि॑याश्च",
+        "g": "and the side hearths"
+       },
+       {
+        "ref": "मे॒"
+       }
+      ],
+      [
+       {
+        "w": "स्रुच॑श्च",
+        "g": "and the ladles"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "चम॒साश्च॑",
+        "g": "and the wooden cups"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "ग्रावा॑णश्च",
+        "g": "and the pressing stones"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "स्वर॑वश्च",
+        "g": "and the chips of the sacrificial post"
+       },
+       {
+        "ref": "म"
+       }
+      ],
+      [
+       {
+        "w": "उपर॒वाश्च॑",
+        "g": "and the sounding holes"
+       },
+       {
+        "w": "मेऽधि॒षव॑णे",
+        "g": "mine; the two pressing boards"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "द्रोणकल॒शश्च॑",
+        "g": "and the soma tub"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "वाय॒व्या॑नि",
+        "g": "the cups of Vayu"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "मे"
+       }
+      ],
+      [
+       {
+        "w": "पूत॒भृच्च॑",
+        "g": "and the jar of purified soma"
+       },
+       {
+        "ref": "म"
+       },
+       {
+        "w": "आधव॒नीय॑श्च",
+        "g": "and the mixing jar"
+       },
+       {
+        "ref": "म॒"
+       },
+       {
+        "w": "आग्नी॑ध्रं",
+        "g": "the fire priest's place"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "हवि॒र्धानं॑",
+        "g": "the shed for offerings"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "मे"
+       }
+      ],
+      [
+       {
+        "w": "गृ॒हाश्च॑",
+        "g": "and the houses"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "सद॑श्च",
+        "g": "and the assembly hall"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "पुरो॒डाशा॑श्च",
+        "g": "and the offering cakes"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "पच॒ताश्च॑",
+        "g": "and the cooked offerings"
+       },
+       {
+        "w": "मेऽवभृ॒थश्च॑",
+        "g": "mine; and the closing bath"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "स्वगाका॒रश्च॑",
+        "g": "and the closing call"
+       },
+       {
+        "ref": "मे"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Chamakam, anuvāka 9",
+   "verses": [
+    {
+     "n": "1",
+     "en": [
+      "May fire be mine, and the heated milk offering, and the sun offering, and the sun,",
+      "and breath, and the horse sacrifice, and the earth, and Aditi,",
+      "and Diti, and heaven.",
+      "May the Shakvari verses, the fingers and the directions be made fit for me by worship."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "अ॒ग्निश्च॑"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "घ॒र्मश्च॑",
+        "g": "and the heated milk offering"
+       },
+       {
+        "w": "मे॒ऽर्कश्च॑",
+        "g": "mine; and the sun offering"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "सूर्य॑श्च",
+        "g": "and the sun"
+       },
+       {
+        "ref": "मे"
+       }
+      ],
+      [
+       {
+        "ref": "प्रा॒णश्च॑"
+       },
+       {
+        "w": "मेऽश्वमे॒धश्च॑",
+        "g": "mine; and the horse sacrifice"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "ref": "पृथि॒वी"
+       },
+       {
+        "ref": "च॒"
+       },
+       {
+        "w": "मेऽदि॑तिश्च",
+        "g": "mine; and Aditi, the boundless"
+       },
+       {
+        "ref": "मे॒"
+       }
+      ],
+      [
+       {
+        "w": "दिति॑श्च",
+        "g": "and Diti"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "ref": "द्यौश्च॑"
+       },
+       {
+        "ref": "मे॒"
+       }
+      ],
+      [
+       {
+        "w": "शक्व॑रीर॒ङ्गुल॑यो॒",
+        "g": "the Shakvari verses, the fingers"
+       },
+       {
+        "ref": "दिश॑श्च"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "ref": "य॒ज्ञेन॑"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "2",
+     "en": [
+      "May the Rig verse be mine, and the Saman, and the hymn of praise, and the Yajus, and the vow of beginning,",
+      "and austerity, and the right season, and discipline.",
+      "By the rain of day and night, may the Brihat and Rathantara songs be made fit for me by worship."
+     ],
+     "lines": [
+      [
+       {
+        "w": "कल्पन्ता॒मृक्च॑",
+        "g": "may they be made fit; and the Rig verse"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "साम॑",
+        "g": "the Saman, the sung verse"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "स्तोम॑श्च",
+        "g": "and the hymn of praise"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "यजु॑श्च",
+        "g": "and the Yajus, the spoken formula"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "दी॒क्षा",
+        "g": "the vow of beginning"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "मे॒"
+       }
+      ],
+      [
+       {
+        "w": "तप॑श्च",
+        "g": "and austerity"
+       },
+       {
+        "ref": "म"
+       },
+       {
+        "w": "ऋ॒तुश्च॑",
+        "g": "and the right season"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "व्र॒तं",
+        "g": "discipline, a vow"
+       },
+       {
+        "ref": "च॑"
+       }
+      ],
+      [
+       {
+        "w": "मेऽहोरा॒त्रयो॑र्वृ॒ष्ट्या",
+        "g": "mine; by the rain of day and night"
+       },
+       {
+        "w": "बृ॑हद्रथन्त॒रे",
+        "g": "the Brihat and Rathantara songs"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "ref": "य॒ज्ञेन॑"
+       },
+       {
+        "w": "कल्पेताम्",
+        "g": "may the two be made fit"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Chamakam, anuvāka 10",
+   "verses": [
+    {
+     "n": "1",
+     "en": [
+      "May calves in the womb be mine, and young calves, and the bull and the cow of a year and a half,",
+      "and the bull and the cow of two years, and the bull and the cow of two years and a half,",
+      "and the bull and the cow of three years, and the bull and the cow of three years and a half,",
+      "and the bull and the cow of four years, and the breeding bull, and the barren cow,"
+     ],
+     "lines": [
+      [
+       {
+        "w": "गर्भा॑श्च",
+        "g": "and calves in the womb"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "व॒त्साश्च॑",
+        "g": "and young calves"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "त्र्यवि॑श्च",
+        "g": "and the bull of a year and a half"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "त्र्य॒वी",
+        "g": "the cow of a year and a half"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "मे"
+       }
+      ],
+      [
+       {
+        "w": "दित्य॒वाट्",
+        "g": "the bull of two years"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "दित्यौ॒ही",
+        "g": "the cow of two years"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "पञ्चा॑विश्च",
+        "g": "and the bull of two years and a half"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "पञ्चा॒वी",
+        "g": "the cow of two years and a half"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "मे"
+       }
+      ],
+      [
+       {
+        "w": "त्रिव॒त्सश्च॑",
+        "g": "and the bull of three years"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "त्रिव॒त्सा",
+        "g": "the cow of three years"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "तुर्य॒वाट्",
+        "g": "the bull of three years and a half"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "तुर्यौ॒ही",
+        "g": "the cow of three years and a half"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "मे"
+       }
+      ],
+      [
+       {
+        "w": "पष्ठ॒वाट्",
+        "g": "the bull of four years"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "पष्ठौ॒ही",
+        "g": "the cow of four years"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "म"
+       },
+       {
+        "w": "उ॒क्षा",
+        "g": "the breeding bull"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "व॒शा",
+        "g": "the barren cow"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "म"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "2",
+     "en": [
+      "and the strong bull, and the cow that has miscarried, and the cart ox, and the milch cow.",
+      "May life be made fit by worship.",
+      "May the in-breath be made fit by worship. May the out-breath be made fit by worship.",
+      "May the spread breath be made fit by worship. May sight be made fit by worship."
+     ],
+     "lines": [
+      [
+       {
+        "w": "ऋष॒भश्च॑",
+        "g": "and the strong bull"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "वे॒हच्च॑",
+        "g": "and the cow that has miscarried"
+       },
+       {
+        "w": "मेऽन॒ड्वाञ्च॑",
+        "g": "mine; and the cart ox"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "धे॒नुश्च॑",
+        "g": "and the milch cow"
+       },
+       {
+        "ref": "म॒"
+       }
+      ],
+      [
+       {
+        "w": "आयु॑र्य॒ज्ञेन॑",
+        "g": "life, by worship"
+       },
+       {
+        "w": "कल्पतां",
+        "g": "may it be made fit"
+       }
+      ],
+      [
+       {
+        "w": "प्रा॒णो",
+        "g": "the in-breath"
+       },
+       {
+        "ref": "य॒ज्ञेन॑"
+       },
+       {
+        "w": "कल्पतामपा॒नो",
+        "g": "may it be made fit; the out-breath"
+       },
+       {
+        "ref": "य॒ज्ञेन॑"
+       },
+       {
+        "ref": "कल्पतां"
+       }
+      ],
+      [
+       {
+        "w": "व्या॒नो",
+        "g": "the spread breath"
+       },
+       {
+        "ref": "य॒ज्ञेन॑"
+       },
+       {
+        "w": "कल्पतां॒",
+        "g": "may it be made fit"
+       },
+       {
+        "w": "चक्षु॑र्य॒ज्ञेन॑",
+        "g": "sight, by worship"
+       },
+       {
+        "w": "कल्पता॒ꣳ",
+        "g": "may it be made fit"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "3",
+     "en": [
+      "May hearing be made fit by worship. May the mind be made fit by worship.",
+      "May speech be made fit by worship. May the self be made fit by worship.",
+      "May worship be made fit by worship."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "श्रोत्रं॑"
+       },
+       {
+        "ref": "य॒ज्ञेन॑"
+       },
+       {
+        "ref": "कल्पतां॒"
+       },
+       {
+        "w": "मनो॑",
+        "g": "the mind"
+       },
+       {
+        "ref": "य॒ज्ञेन॑"
+       },
+       {
+        "ref": "कल्पतां॒"
+       }
+      ],
+      [
+       {
+        "w": "वाग्य॒ज्ञेन॑",
+        "g": "speech, by worship"
+       },
+       {
+        "w": "कल्पतामा॒त्मा",
+        "g": "may it be made fit; the self"
+       },
+       {
+        "ref": "य॒ज्ञेन॑"
+       },
+       {
+        "ref": "कल्पतां"
+       }
+      ],
+      [
+       {
+        "w": "य॒ज्ञो",
+        "g": "worship"
+       },
+       {
+        "ref": "य॒ज्ञेन॑"
+       },
+       {
+        "w": "कल्पताम्",
+        "g": "may it be made fit"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Chamakam, anuvāka 11",
+   "verses": [
+    {
+     "n": "1",
+     "en": [
+      "May one be mine, and three, and five, and seven,",
+      "and nine, and eleven, and thirteen, and fifteen,",
+      "and seventeen, and nineteen, and twenty-one, and twenty-three,",
+      "and twenty-five, and twenty-seven, and twenty-nine, and thirty-one,"
+     ],
+     "lines": [
+      [
+       {
+        "w": "एका॑",
+        "g": "one"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "ति॒स्रश्च॑",
+        "g": "and three"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "पञ्च॑",
+        "g": "five"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "स॒प्त",
+        "g": "seven"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "मे॒"
+       }
+      ],
+      [
+       {
+        "w": "नव॑",
+        "g": "nine"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "म॒"
+       },
+       {
+        "w": "एका॑दश",
+        "g": "eleven"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "त्रयो॑दश",
+        "g": "thirteen"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "पञ्च॑दश",
+        "g": "fifteen"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "मे"
+       }
+      ],
+      [
+       {
+        "w": "स॒प्तद॑श",
+        "g": "seventeen"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "नव॑दश",
+        "g": "nineteen"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "म॒"
+       },
+       {
+        "w": "एक॑विꣳशतिश्च",
+        "g": "and twenty-one"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "त्रयो॑विꣳशतिश्च",
+        "g": "and twenty-three"
+       },
+       {
+        "ref": "मे॒"
+       }
+      ],
+      [
+       {
+        "w": "पञ्च॑विꣳशतिश्च",
+        "g": "and twenty-five"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "स॒प्तवि॑ꣳशतिश्च",
+        "g": "and twenty-seven"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "नव॑विꣳशतिश्च",
+        "g": "and twenty-nine"
+       },
+       {
+        "ref": "म॒"
+       },
+       {
+        "w": "एक॑त्रिꣳशच्च",
+        "g": "and thirty-one"
+       },
+       {
+        "ref": "मे॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "2",
+     "en": [
+      "and thirty-three. May four be mine, and eight, and twelve,",
+      "and sixteen, and twenty, and twenty-four, and twenty-eight,",
+      "and thirty-two, and thirty-six, and forty, and forty-four, and forty-eight."
+     ],
+     "lines": [
+      [
+       {
+        "w": "त्रय॑स्त्रिꣳशच्च",
+        "g": "and thirty-three"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "चत॑स्रश्च",
+        "g": "and four"
+       },
+       {
+        "w": "मे॒ऽष्टौ",
+        "g": "mine; eight"
+       },
+       {
+        "ref": "च॑"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "द्वाद॑श",
+        "g": "twelve"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "मे॒"
+       }
+      ],
+      [
+       {
+        "w": "षोड॑श",
+        "g": "sixteen"
+       },
+       {
+        "ref": "च"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "विꣳश॒तिश्च॑",
+        "g": "and twenty"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "चतु॑र्विꣳशतिश्च",
+        "g": "and twenty-four"
+       },
+       {
+        "w": "मे॒ऽष्टावि॑ꣳशतिश्च",
+        "g": "mine; and twenty-eight"
+       },
+       {
+        "ref": "मे॒"
+       }
+      ],
+      [
+       {
+        "w": "द्वात्रि॑ꣳशच्च",
+        "g": "and thirty-two"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "षट्त्रि॑ꣳशच्च",
+        "g": "and thirty-six"
+       },
+       {
+        "ref": "मे"
+       },
+       {
+        "w": "चत्वारि॒ꣳशच्च॑",
+        "g": "and forty"
+       },
+       {
+        "ref": "मे॒"
+       },
+       {
+        "w": "चतु॑श्चत्वारिꣳशच्च",
+        "g": "and forty-four"
+       },
+       {
+        "w": "मे॒ऽष्टाच॑त्वारिꣳशच्च",
+        "g": "mine; and forty-eight"
+       },
+       {
+        "ref": "मे॒"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "3",
+     "en": [
+      "Food, and its bringing forth, and its coming again, and the will to worship, and the sun, and the sky above,",
+      "and the one that pervades, and the one born at the end, and the last,",
+      "and the one born of the earth, and the world, and the overlord."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "वाज॑श्च"
+       },
+       {
+        "w": "प्रस॒वश्चा॑पि॒जश्च॒",
+        "g": "and bringing forth, and coming again"
+       },
+       {
+        "w": "क्रतु॑श्च॒",
+        "g": "and will"
+       },
+       {
+        "ref": "सुव॑श्च"
+       },
+       {
+        "ref": "मू॒र्धा"
+       },
+       {
+        "ref": "च॒"
+       }
+      ],
+      [
+       {
+        "w": "व्यश्नि॑यश्चान्त्याय॒नश्चान्त्य॑श्च",
+        "g": "and the one that pervades, and the one born at the end, and the last"
+       }
+      ],
+      [
+       {
+        "w": "भौव॒नश्च॒",
+        "g": "and the one born of the earth"
+       },
+       {
+        "w": "भुव॑न॒श्चाधि॑पतिश्च",
+        "g": "and the world, and the overlord"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Peace",
+   "verses": [
+    {
+     "n": "1",
+     "en": [
+      "Ida calls the gods, Manu leads the worship, Brihaspati recites the joyful hymns.",
+      "May all the gods teach. You who speak the hymns,",
+      "mother Earth, do not harm me. I shall think what is sweet,",
+      "I shall bring forth what is sweet, I shall say what is sweet, I shall go on saying what is sweet.",
+      "May I utter speech that is sweet to the gods",
+      "and pleasing for people to hear. May the gods protect me,",
+      "so that it shines, and may the ancestors rejoice in it."
+     ],
+     "lines": [
+      [
+       {
+        "w": "इडा॑",
+        "g": "Ida, goddess of the offering"
+       },
+       {
+        "w": "देव॒हूर्मनु॑र्यज्ञ॒नीर्बृह॒स्पति॑रुक्थाम॒दानि॑",
+        "g": "who calls the gods; Manu, who leads the worship; Brihaspati; the joyful hymns"
+       }
+      ],
+      [
+       {
+        "w": "शꣳसिष॒द्विश्वे॑",
+        "g": "may he recite; all"
+       },
+       {
+        "w": "दे॒वाः",
+        "g": "the gods"
+       },
+       {
+        "w": "सू॑क्त॒वाचः॒",
+        "g": "speakers of the hymns"
+       }
+      ],
+      [
+       {
+        "w": "पृथि॑वि",
+        "g": "O Earth"
+       },
+       {
+        "w": "मात॒र्मा",
+        "g": "O mother, do not"
+       },
+       {
+        "ref": "मा॑"
+       },
+       {
+        "w": "हिꣳसी॒र्मधु॑",
+        "g": "harm; what is sweet"
+       },
+       {
+        "w": "मनिष्ये॒",
+        "g": "I shall think"
+       }
+      ],
+      [
+       {
+        "ref": "मधु॑"
+       },
+       {
+        "w": "जनिष्ये॒",
+        "g": "I shall bring forth"
+       },
+       {
+        "ref": "मधु॑"
+       },
+       {
+        "w": "वक्ष्यामि॒",
+        "g": "I shall say"
+       },
+       {
+        "ref": "मधु॑"
+       },
+       {
+        "w": "वदिष्यामि॒",
+        "g": "I shall go on saying"
+       }
+      ],
+      [
+       {
+        "w": "मधु॑मतीं",
+        "g": "sweet as honey"
+       },
+       {
+        "w": "दे॒वेभ्यो॒",
+        "g": "to the gods"
+       },
+       {
+        "w": "वाच॑मुद्यासꣳ",
+        "g": "speech may I utter"
+       }
+      ],
+      [
+       {
+        "w": "शुश्रू॒षेण्यां॑",
+        "g": "pleasing to hear"
+       },
+       {
+        "w": "मनु॒ष्ये॑भ्य॒स्तं",
+        "g": "to people; that one"
+       },
+       {
+        "ref": "मा॑"
+       },
+       {
+        "ref": "दे॒वा"
+       },
+       {
+        "w": "अ॑वन्तु",
+        "g": "may they protect"
+       }
+      ],
+      [
+       {
+        "w": "शो॒भायै॑",
+        "g": "so that it shines"
+       },
+       {
+        "w": "पि॒तरोऽनु॑",
+        "g": "the ancestors, after"
+       },
+       {
+        "w": "मदन्तु",
+        "g": "may they rejoice"
+       }
+      ]
+     ]
+    },
+    {
+     "n": "2",
+     "en": [
+      "Om, peace, peace, peace."
+     ],
+     "lines": [
+      [
+       {
+        "ref": "ॐ"
+       },
+       {
+        "w": "शान्तिः",
+        "g": "peace"
+       },
+       {
+        "ref": "शान्तिः"
+       },
+       {
+        "ref": "शान्तिः"
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

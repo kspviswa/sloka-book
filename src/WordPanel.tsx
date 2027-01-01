@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { brief, entryFor, flat, keyOf, kindOf, lexicon, members, opens, plain, relatives, type Join, type Lexicon, type Rule } from './lexicon'
 import { canSay, hush, loadVoices, say } from './sound'
+import { Sung } from './Sung'
 import { show } from './translit'
 import type { Book, Script, Word } from './types'
 
@@ -96,7 +97,7 @@ export function WordPanel({ book, word, own, scripts, onClose, onWord, onPractis
 
       <div className="focus" key={trail.join()}>
         <div className="say">
-          <h2 ref={head} tabIndex={-1}>{scripts.map((s, i) => <span key={s} className={`${s} ${i ? 'sub' : ''}`}>{text(top ? word.w : here, s)}</span>)}</h2>
+          <h2 ref={head} tabIndex={-1}>{scripts.map((s, i) => <span key={s} className={`${s} ${i ? 'sub' : ''}`}><Sung text={top ? word.w : plain(here)} lang={book.lang} script={s} /></span>)}</h2>
           {canSay(book, spoken) && <button className={`round gold ${speaking ? 'on' : ''}`} onClick={() => void speak(spoken)} aria-label="Hear it"><SpeakerIcon /></button>}
         </div>
         {top && word.g && <p className="sense">{word.g}</p>}

@@ -3,7 +3,8 @@ import { Dialog } from './Dialog'
 import { nothing, overlapping, saidOf, sameSounds, sungOf, written, type Said } from './mine'
 import type { Player } from './player'
 import { show, toDeva } from './translit'
-import type { Book, Script } from './types'
+import { Sung } from './Sung'
+import type { Book, Script, Word } from './types'
 
 interface Props { book: Book; player: Player; scripts: Script[]; onClose: () => void }
 const lineText = (player: Player, i: number, s: Script) => player.lines[i].words.map((w) => show(written(w), player.book.lang, s)).join(' ')
@@ -17,10 +18,12 @@ export function EditLine({ book, player, scripts, line, onClose }: Props & { lin
   const [text, setText] = useState(() => lineText(player, line, as))
   // A word left as it was keeps its exact spelling and its meaning.
   const known = [...now, ...book.lines[line].words]
-  const read = (t: string): Said[] => t.split(/\s+/).filter(Boolean).map((x) => {
-    const w = known.find((w) => written(w) === x || show(written(w), book.lang, 'iast') === x)
+  const read = (t: string): Said[] => { const left = [...known]; return t.split(/\s+/).filter(Boolean).map((x) => {
+    // English letters carry no svara, so a word that stands twice in a line is matched in order
+    const is = (w: Word) => written(w) === x || show(written(w), book.lang, 'iast') === x, n = left.findIndex(is)
+    const w = n < 0 ? known.find(is) : left.splice(n, 1)[0]
     return w ? saidOf(w) : tamil ? x : toDeva(x)
-  })
+  }) }
   const said = read(text), words = said.map((x) => (typeof x === 'string' ? x : x[1])), odd = words.filter((w) => !readable(w, tamil))
   const edited = !!player.mine.words[line], ok = words.length > 0 && !odd.length
   const put = (w?: Said[]) => { player.setWords(line, w); onClose() }
@@ -33,7 +36,7 @@ export function EditLine({ book, player, scripts, line, onClose }: Props & { lin
         </div>}
         <textarea className={as} rows={3} value={text} onChange={(e) => setText(e.target.value)} aria-label="The line, with a space between words" autoCapitalize="off" autoCorrect="off" autoComplete="off" spellCheck={false} />
         <p className="hint">Leave a space between words.</p>
-        <div className="preview" aria-live="polite">{[...new Set([own, ...scripts] as Script[])].map((s, i) => <p key={s} className={`${s} ${i ? 'sub' : ''}`}>{words.map((w) => show(w, book.lang, s)).join(' ')}</p>)}</div>
+        <div className="preview" aria-live="polite">{[...new Set([own, ...scripts] as Script[])].map((s, i) => <p key={s} className={`${s} ${i ? 'sub' : ''}`}><Sung text={words.join(' ')} lang={book.lang} script={s} /></p>)}</div>
         {odd.length > 0 && <p className="err" role="alert">Not readable as {tamil ? 'Tamil' : 'Sanskrit'}: {odd.join(', ')}</p>}
         {!words.length && <p className="err" role="alert">A line needs at least one word. To leave it out, hide it instead.</p>}
         {book.lines[line].audio && ok && !sameSounds(said.map(sungOf), book.lines[line].words.map((w) => w.w)) && <p className="hint">The chant has no recording of your words, so this line will scroll without a voice.</p>}
@@ -78,7 +81,7 @@ export function MyChanges({ player, scripts, onClose }: Props) {
   const { hidden, loops, words } = player.mine, edits = Object.keys(words).map(Number), s = scripts[0]
   const any = hidden.length + loops.length + edits.length > 0 || player.hasPace
   const Item = ({ i, note, undo, onUndo }: { i: number; note?: string; undo: string; onUndo: () => void }) => (
-    <li><span><span className={s}>{lineText(player, i, s)}</span>{note && <span className="hint">{note}</span>}</span><button className="plain" onClick={onUndo}>{undo}</button></li>
+    <li><span><span className={s}><Sung text={player.lines[i].words.map(written).join(' ')} lang={player.book.lang} script={s} /></span>{note && <span className="hint">{note}</span>}</span><button className="plain" onClick={onUndo}>{undo}</button></li>
   )
   return (
     <Dialog title="My changes" onClose={onClose}>

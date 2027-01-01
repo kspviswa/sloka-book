@@ -16,13 +16,23 @@ const C: Record<string, [string, string, string?]> = {
 }
 const NASAL: [string, string][] = [['कखगघ', 'ங்'], ['चछजझ', 'ஞ்'], ['टठडढ', 'ண்'], ['तथदध', 'ந்']]
 const ACCENTS = /[\u0951\u0952\u1CD0-\u1CFF\uA8E0-\uA8F1\u200B-\u200D]/
+/** Vedic svara: a line under a low syllable (anudātta), a stroke over a falling one (svarita), two strokes over a long one. */
+export type Svara = 'low' | 'fall' | 'long'
+const SVARA: Record<string, Svara> = { '\u0952': 'low', '\u0951': 'fall', '\u1CDA': 'long' }
+/** Letters, and the svara they carry. */
+export type Piece = [string, Svara?]
+export const unaccented = (t: string) => t.replace(/[\u0951\u0952\u1CD0-\u1CFF\uA8E0-\uA8F1]/g, '')
 
-function deva(text: string, to: 'iast' | 'taml'): string {
-  const t = text.normalize('NFC')
-  let out = ''
+function deva(text: string, to: 'iast' | 'taml'): Piece[] {
+  const t = text.normalize('NFC'), all: Piece[] = []
+  // a svara sits on the vowel, which in Tamil letters cannot be parted from its consonant
+  let out = '', sung = -1
+  const put = (x: string, vowel = true) => { if (vowel) sung = all.length; all.push([x]) }
+  const after = (i: number) => { while (i < t.length && ACCENTS.test(t[i])) i++; return t[i] ?? ' ' }
   for (let i = 0; i < t.length; i++) {
     const c = t[i]
-    if (ACCENTS.test(c)) continue
+    if (ACCENTS.test(c)) { if (SVARA[c] && sung >= 0) all[sung][1] = SVARA[c]; continue }
+    out = ''
     const cons = C[c]
     if (cons) {
       let j = i + 1
@@ -30,30 +40,31 @@ function deva(text: string, to: 'iast' | 'taml'): string {
       const n = t[j] ?? ''
       const sign = n && n !== ' ' ? SIGNS.indexOf(n) : -1
       const virama = n === '्'
-      if (to === 'iast') out += cons[0] + (virama ? '' : sign > 0 ? V_IAST[sign] : 'a')
-      else {
+      if (to === 'iast') { put(cons[0], false); if (!virama) put(sign > 0 ? V_IAST[sign] : 'a') } else {
         // Tamil writes ந at the start of a word and before த; ன elsewhere.
         const start = !i || /[\sऽ]/.test(t[i - 1])
         const base = c === 'न' && !start && !(virama && /[तथदध]/.test(t[j + 1] ?? '')) ? 'ன' : cons[1]
         const sup = cons[2] ?? ''
         const s = virama ? '்' : sign > 0 ? S_TAML[sign] : ''
         // the mark follows the first vowel sign, before any following letter: க்³ரு
-        out += s.length > 1 && s[0] === '்' ? base + '்' + sup + s.slice(1) : base + s + sup
+        put(s.length > 1 && s[0] === '்' ? base + '்' + sup + s.slice(1) : base + s + sup, !virama)
       }
-      if (virama || sign > 0) i = j
+      if (virama || sign > 0) { for (const a of t.slice(i + 1, j)) if (SVARA[a] && sung >= 0) all[sung][1] = SVARA[a]; i = j }
       continue
     }
     const v = V.indexOf(c)
-    if (v >= 0) out += to === 'iast' ? V_IAST[v] : V_TAML[v]
-    else if (c === 'ं' || c === 'ँ') {
+    if (v >= 0) { put(to === 'iast' ? V_IAST[v] : V_TAML[v]); continue }
+    if (c === 'ं' || c === 'ँ') {
       if (to === 'iast') out += c === 'ं' ? 'ṃ' : 'm̐'
-      else out += NASAL.find(([k]) => k.includes(t[i + 1] ?? ' '))?.[1] ?? 'ம்'
-    } else if (c === 'ः') out += to === 'iast' ? 'ḥ' : '꞉'
+      else out += NASAL.find(([k]) => k.includes(after(i + 1)))?.[1] ?? 'ம்'
+    } else if (c === 'ꣳ') out += to === 'iast' ? 'gṃ' : 'க்³ம்'      // the Taittirīya way of saying ṃ before r, ś, ṣ, s and h
+    else if (c === 'ः') out += to === 'iast' ? 'ḥ' : ':'
     else if (c === 'ऽ') out += '’'
     else if (c === 'ॐ') out += to === 'iast' ? 'oṃ' : 'ஓம்'
     else out += c
+    put(out, false)
   }
-  return out
+  return all
 }
 
 const TV: Record<string, string> = { அ: 'a', ஆ: 'ā', இ: 'i', ஈ: 'ī', உ: 'u', ஊ: 'ū', எ: 'e', ஏ: 'ē', ஐ: 'ai', ஒ: 'o', ஓ: 'ō', ஔ: 'au' }
@@ -86,6 +97,7 @@ export function toDeva(text: string): string {
   for (const [a, b] of PLAIN) t = t.replace(a, b)
   t = t.replace(/m\u0310/g, '\u0310').replace(/(^|\s)oṃ(?=\s|$)/g, '$1ॐ')
   while (t) {
+    if (/^gṃ/.test(t)) { out += (open ? '्' : '') + 'ꣳ'; open = false; t = t.slice(2); continue }
     const v = VOWELS.find(([x]) => t.startsWith(x)), c = v ? undefined : CONS.find(([x]) => t.startsWith(x))
     if (v) { out += open ? SIGNS[v[1]].trim() : V[v[1]]; open = false; t = t.slice(v[0].length); continue }
     if (open) out += '्'
@@ -101,5 +113,10 @@ export const SCRIPT_NAMES: Record<Script, string> = { deva: 'देवनाग�
 
 export function show(text: string, lang: Lang, script: Script): string {
   if (lang === 'ta') return script === 'iast' ? tamil(text) : text
-  return script === 'deva' ? text : deva(text, script)
+  return script === 'deva' ? text : deva(text, script).map(([x]) => x).join('')
+}
+/** The same, with the svara each vowel carries; runs without one are joined. Devanagari has its own marks. */
+export function sung(text: string, lang: Lang, script: Script): Piece[] {
+  if (lang === 'ta' || script === 'deva' || unaccented(text) === text) return [[show(text, lang, script)]]
+  return deva(text, script).reduce<Piece[]>((all, p) => { const last = all.at(-1); if (last && !last[1] && !p[1]) last[0] += p[0]; else all.push([...p]); return all }, [])
 }

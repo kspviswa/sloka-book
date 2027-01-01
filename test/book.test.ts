@@ -4,7 +4,7 @@ import { createRequire } from 'node:module'
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import init, { Scheme, transliterate } from '@siva-sh/vidyut'
 import { artByLine, build, findArt } from '../src/books'
-import { show, toDeva } from '../src/translit'
+import { show, sung, toDeva, unaccented } from '../src/translit'
 import { estimate, wordMatras } from '../src/metre'
 import { pluck } from '../src/tambura'
 import { entryFor, keyOf, members, opens, plain, type Lexicon } from '../src/lexicon'
@@ -74,11 +74,31 @@ describe('Vishnu Sahasranamam text', () => {
   })
 })
 
+describe('Sri Rudram text', () => {
+  const b = build(JSON.parse(readFileSync('books/sri-rudram/book.json', 'utf8')) as RawBook), line = (i: number) => b.lines.at(i)!.words.map((w) => w.w).join(' ')
+  const all = b.lines.map((l) => unaccented(l.words.map((w) => w.w).join(' ')))
+  it('runs from ॐ नमो भगवते रुद्राय through eleven anuvākas each of Namakam and Chamakam to शान्तिः', () => {
+    expect(all[0]).toBe('ॐ नमो भगवते रुद्राय'); expect(all.at(-1)).toMatch(/शान्तिः$/)
+    for (const part of ['Namakam', 'Chamakam']) expect(new Set(b.verses.map((v) => v.section).filter((s) => s.startsWith(part))).size).toBe(11)
+  })
+  it('counts as the Chamakam counts: odd numbers to 33, then fours to 48', () => {
+    const t = all.join(' ')
+    for (const w of ['एका', 'तिस्रश्च', 'त्रयस्त्रिꣳशच्च', 'चतस्रश्च', 'मेऽष्टाचत्वारिꣳशच्च']) expect(t).toContain(w)
+    expect(t.match(/इन्द्रश्च/g)).toHaveLength(20)
+  })
+  it('has svara marks, never at the head of a word', () => {
+    expect(b.lines.filter((_, i) => !/[॒॑]/.test(line(i))).map((l) => l.i).length).toBeLessThan(4)
+    expect(b.lines.flatMap((l) => l.words).filter((w) => /^[॒॑ꣳःं]/.test(w.w)).map((w) => w.w)).toEqual([])
+  })
+})
+
 // These hold for any Sanskrit book in /books, whatever its text.
 const ids = readdirSync('books').filter((d) => existsSync(`books/${d}/words.json`))
-it('every Sanskrit book has its breakdowns, voices and timings', () => {
-  const missing = readdirSync('books').filter((d) => d[0] !== '_' && existsSync(`books/${d}/book.json`) && JSON.parse(readFileSync(`books/${d}/book.json`, 'utf8')).lang === 'sa').flatMap((d) => ['words', 'voices', 'timings'].map((f) => `books/${d}/${f}.json`)).filter((f) => !existsSync(f))
+const vedic = (id: string) => !!(JSON.parse(readFileSync(`books/${id}/book.json`, 'utf8')) as RawBook).vedic
+it('every Sanskrit book has its breakdowns, and voices and timings unless it is Vedic', () => {
+  const missing = readdirSync('books').filter((d) => d[0] !== '_' && existsSync(`books/${d}/book.json`) && JSON.parse(readFileSync(`books/${d}/book.json`, 'utf8')).lang === 'sa').flatMap((d) => (vedic(d) ? ['words'] : ['words', 'voices', 'timings']).map((f) => `books/${d}/${f}.json`)).filter((f) => !existsSync(f))
   expect(missing).toEqual([])
+  expect(ids.filter((d) => vedic(d) && (existsSync(`books/${d}/voices.json`) || existsSync(`books/${d}/timings.json`)))).toEqual([])   // a computer must not chant the Veda
 })
 // Audio is not in git, so this only runs where it has been made.
 it.each(ids.filter((id) => existsSync(`books/${id}/audio`)))('the audio folder of %s holds exactly the sounds the app asks for', (id) => {
@@ -91,12 +111,17 @@ describe.each(ids)('word trails: %s', (id) => {
   const words = [...new Set(b.lines.flatMap((l) => l.words).map((w) => w.w))]
   it('every line has a translation', () => { for (const l of b.lines) expect(l.en, String(l.i)).toBeTruthy() })
   // a syllable such as हुम् has a meaning but nothing inside it
-  it('every word opens, or is a single syllable with a meaning', () => expect(words.filter((w) => !opens(lex.words[keyOf(w)]) && !(lex.words[keyOf(w)]?.g && w.length <= 4))).toEqual([]))
+  // and the grammar does not know every Vedic form, but each must still have its meaning
+  it('every word opens, or is a single syllable with a meaning', () => {
+    const shut = words.filter((w) => !opens(lex.words[keyOf(w)]))
+    expect(shut.filter((w) => !(lex.words[keyOf(w)]?.g && (w.length <= 4 || vedic(id))))).toEqual([])
+    expect(shut.length / words.length).toBeLessThan(0.05)
+  })
   it('every piece on every trail exists', () => {
     const bad = Object.values(lex.words).flatMap((e) => [...(e.cuts ?? []).flatMap((c) => c.slice(0, 2) as string[]), ...[...(e.forms ?? []), ...(e.roots ?? [])].flatMap((f) => f.p), ...(e.short?.[0] ?? [])]).filter((k) => !lex.words[k])
     expect([...new Set(bad)]).toEqual([])
   })
-  it('every piece except endings has a voice', () => expect(Object.keys(lex.words).filter((k) => k[0] !== '-' && !clips[k.replace(/[√=~-]/g, '')])).toEqual([]))
+  it.skipIf(vedic(id))('every piece except endings has a voice', () => expect(Object.keys(lex.words).filter((k) => k[0] !== '-' && !clips[k.replace(/[√=~-]/g, '')])).toEqual([]))
   it('the two halves of a cut join back into the word', { timeout: 60_000 }, () => {
     const bad: string[] = []
     for (const [k, e] of Object.entries(lex.words)) for (const [x, y, j] of e.cuts ?? []) {
@@ -123,14 +148,14 @@ it('opens a compound into its member words in one step', () => {
   expect(entryFor(lex, 'दिव्य')).toMatch(/दिव्य$/); expect(lex.words[entryFor(lex, 'विष्णोः')]).toBeTruthy()
 })
 
-describe.each(['mahalakshmi-ashtakam', 'vishnu-sahasranamam'])('the member words written down for %s', (id) => {
+describe.each(['mahalakshmi-ashtakam', 'vishnu-sahasranamam', 'sri-rudram'])('the member words written down for %s', (id) => {
   const lex = JSON.parse(readFileSync(`books/${id}/words.json`, 'utf8')) as Lexicon
   const rows = readFileSync(`books/${id}/samasa.txt`, 'utf8').split('\n').filter((x) => x.includes(' = ')).map((x) => x.split(' = ')).map(([w, m]) => [w, m.split(' + ')] as [string, string[]])
   it('spell the long word, in order', () => {
-    const roman = (w: string) => show(w, 'sa', 'iast').replace(/[’'\s]/g, '').replace(/m̐|[ṃṅñṇnm]/g, 'n')
+    const roman = (w: string) => show(w, 'sa', 'iast').replace(/[’'\s]/g, '').replace(/m̐|[ṃṅñṇnm]/g, 'n').replace(/ṭ/g, 't')
     const bad = rows.filter(([w, ms]) => {
       let rest = roman(w)          // joining changes only the ends of a member, never its middle
-      return !ms.every((m) => { const r = roman(m).replace(/^[sś](?=..)/, '').replace(/as$/, 'aḥ').replace(/au$/, 'a'), core = r.replace(/^[aāiīuūṛe](?=..)/, '').replace(/(aḥ|.)$/, '').replace(/^(.)[aāiīuū]$/, '$1'), at = rest.indexOf(core); if (at < 0) return false; rest = rest.slice(at + core.length); return true })
+      return !ms.every((m) => { const r = roman(m).replace(/^[sś](?=..)/, '').replace(/as$/, 'aḥ').replace(/au$/, 'a'), core = r.replace(/^[aāiīuūṛeo](?=..)/, '').replace(/(aḥ|.)$/, '').replace(/^(.)[aāiīuū]$/, '$1'), at = rest.indexOf(core); if (at < 0) return false; rest = rest.slice(at + core.length); return true })
     })
     expect(bad.map(([w, m]) => `${w} = ${m.join(' + ')}`)).toEqual([])
   })
@@ -286,7 +311,7 @@ describe('chant switched off', () => {
 describe('scripts', () => {
   it('reads English letters back into Devanagari, for every word in every book', () => {
     const words = readdirSync('books').filter((d) => existsSync(`books/${d}/book.json`) && d[0] !== '_').map((d) => JSON.parse(readFileSync(`books/${d}/book.json`, 'utf8')) as RawBook).filter((b) => b.lang === 'sa').flatMap((b) => build(b).lines.flatMap((l) => l.words.map((w) => w.w)))
-    expect([...new Set(words)].filter((w) => toDeva(show(w, 'sa', 'iast')) !== w.normalize('NFC'))).toEqual([])
+    expect([...new Set(words)].filter((w) => toDeva(show(w, 'sa', 'iast')) !== unaccented(w.normalize('NFC')))).toEqual([])
     expect(toDeva("namaste mahaamaaye viShNuM oM so'ham")).toBe('नमस्ते महामाये विष्णुं ॐ सोऽहम्')
   })
   it('writes IAST', () => {
@@ -299,9 +324,17 @@ describe('scripts', () => {
     expect(show('शङ्ख', 'sa', 'taml')).toBe('ஶங்க²')
     expect(show('नमस्ते', 'sa', 'taml')).toBe('நமஸ்தே')
     expect(show('कृष्ण', 'sa', 'taml')).toBe('க்ருஷ்ண')
-    expect(show('भक्तिमान्नरः', 'sa', 'taml')).toBe('ப⁴க்திமான்னர꞉')
+    expect(show('भक्तिमान्नरः', 'sa', 'taml')).toBe('ப⁴க்திமான்னர:')
   })
   it('ignores Vedic accents in IAST', () => expect(show('नम॑स्ते', 'sa', 'iast')).toBe('namaste'))
+  it('keeps Vedic svara on the vowel in English letters and on the syllable in Tamil', () => {
+    expect(sung('नम॑स्ते', 'sa', 'iast')).toEqual([['nam'], ['a', 'fall'], ['ste']])
+    expect(sung('रु॒द्राय॑', 'sa', 'iast')).toEqual([['r'], ['u', 'low'], ['drāy'], ['a', 'fall']])
+    expect(sung('रु॒द्राय॑', 'sa', 'taml')).toEqual([['ரு', 'low'], ['த்³ரா'], ['ய', 'fall']])
+    expect(sung('नमः॑', 'sa', 'iast')).toEqual([['nam'], ['a', 'fall'], ['ḥ']])
+    expect(sung('तेषा॑ꣳ', 'sa', 'iast')).toEqual([['teṣ'], ['ā', 'fall'], ['gṃ']])
+    expect(toDeva('teṣāgṃ')).toBe('तेषाꣳ')
+  })
   it('romanises Tamil', () => {
     expect(show('சீதக் களபச்', 'ta', 'iast')).toBe('cītak kaḷapac')
     expect(show('விநாயகர் அகவல்', 'ta', 'iast')).toBe('vināyakar akaval')

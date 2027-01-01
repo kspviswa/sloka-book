@@ -1,11 +1,11 @@
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useRef, useState } from 'react'
 import { Emblem } from './Emblem'
 import { Lesson } from './Lesson'
 import { ink, placeOf, Progress, Speed, Transport, useKeys, type ModeProps } from './Reader'
 import { written } from './mine'
 import { useSaved } from './settings'
 import { hush } from './sound'
-import { show } from './translit'
+import { Sung } from './Sung'
 import type { Book, Line, Script, Word } from './types'
 import { WordPanel } from './WordPanel'
 
@@ -83,7 +83,7 @@ export function Workbench({ book, player, v, scripts, busy, openVerses, openAbou
           <WordPanel key={picked.n} book={book} word={picked.word} own={picked.own} scripts={scripts} onClose={close} onPractise={(word, parts) => setPractise({ word, parts })}
             onWord={(w) => { const is = (x: Word) => x === w || x.of === w, l = player.lines.find((l) => l.words.some(is)); if (l) { player.seek(l.i); pick(w, `${l.i}.${l.words.findIndex(is)}`) } }} />
         ) : (
-          <aside className="panel empty"><Emblem petals={book.verses.length} /><p>Tap any word to hear it, see what it means, and open it down to its root.</p></aside>
+          <aside className="panel empty"><Emblem petals={book.verses.length} /><p>{book.voices ? 'Tap any word to hear it, see what it means,' : 'Tap any word to see what it means'} and open it down to its root.</p></aside>
         )}
       </div>
       <footer>
@@ -110,7 +110,6 @@ export function Workbench({ book, player, v, scripts, busy, openVerses, openAbou
 const MetreLine = memo(function MetreLine({ book, line, scripts, t, turn, chosen, pick, hear }: {
   book: Book; line: Line; scripts: Script[]; t?: number; turn: boolean; chosen?: string; pick: (w: Word, at: string) => void; hear: (i: number) => void
 }) {
-  const text = useMemo(() => line.words.map((w) => scripts.map((s) => show(written(w), book.lang, s))), [line, book, scripts.join()])
   return (
     <div className={`mline ${t !== undefined || turn ? 'now' : ''}`}>
       <div className="mwords">
@@ -118,7 +117,7 @@ const MetreLine = memo(function MetreLine({ book, line, scripts, t, turn, chosen
           const at = `${line.i}.${i}`, k = t === undefined ? { className: 'w inked' } : ink(line.times[i], t)
           return (
             <button key={at} id={`w${at}`} className={`mword ${chosen === at ? 'chosen' : ''}`} aria-pressed={chosen === at} onClick={() => pick(w, at)}>
-              {scripts.map((s, si) => <span key={s} className={`${s} ${si ? 'sub' : ''}`} lang={s === 'deva' ? 'sa' : s === 'taml' ? 'ta' : `${book.lang}-Latn`}><span {...k}>{text[i][si]}</span></span>)}
+              {scripts.map((s, si) => <span key={s} className={`${s} ${si ? 'sub' : ''}`} lang={s === 'deva' ? 'sa' : s === 'taml' ? 'ta' : `${book.lang}-Latn`}><span {...k}><Sung text={written(w)} lang={book.lang} script={s} /></span></span>)}
             </button>
           )
         })}

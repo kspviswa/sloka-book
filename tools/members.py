@@ -16,7 +16,7 @@ NASALS = [("क-घ", "ङ्"), ("च-झ", "ञ्"), ("ट-ढ", "ण्"), (
 
 def key(w):
     """The same spelling as keyOf in src/lexicon.ts."""
-    w = re.sub(r"[।॥,.\d]", "", w.replace("ॐ", "ओम्"))
+    w = re.sub(r"[।॥,.\d\u0951\u0952\u1cd0-\u1cff]", "", w.replace("ॐ", "ओम्").replace("ꣳ", "ं"))
     w = re.sub("ं$", "म्", re.sub("([ाआ])ऽ+", r"\1", w))
     for c, n in NASALS: w = re.sub(f"ं(?=[{c}])", n, w)
     return w

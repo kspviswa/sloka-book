@@ -89,7 +89,7 @@ export function withWords(book: Book, words: Mine['words'], before: Line[] = boo
 
 /** The places a word may be cut: before each syllable, or between two consonants that meet. Every piece can be sung. */
 export function units(word: string): string[] {
-  const parts = word.match(/[क-हळ]़?(?:्|[ा-ौॢॣ]?[ँंः\u0951\u0952\u1CD0-\u1CFF]*)|[ஂ-ஹ][ா-்]?|[^][ँंः\u0951\u0952\u1CD0-\u1CFF]*/g) ?? [word]
+  const parts = word.match(/[क-हळ]़?(?:्|[ा-ौॢॣ]?[ँंःꣳ\u0951\u0952\u1CD0-\u1CFF]*)|[ஂ-ஹ][ா-்]?|[^][ँंःꣳ\u0951\u0952\u1CD0-\u1CFF]*/g) ?? [word]
   const out: string[] = []
   let lead = ''                                       // consonants that open the word belong with its first vowel
   for (const p of parts) {

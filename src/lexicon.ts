@@ -1,3 +1,4 @@
+import { unaccented } from './translit'
 import type { Book, Word } from './types'
 
 /** One of Pāṇini’s rules at work: its number, and the form so far. */
@@ -36,7 +37,7 @@ export const kindOf = (key: string): Kind => (key[0] === '√' ? 'root' : key[0]
 export const plain = (key: string) => key.replace(/^[=~]/, '')
 const NASALS: [RegExp, string][] = [[/ं(?=[क-घ])/g, 'ङ्'], [/ं(?=[च-झ])/g, 'ञ्'], [/ं(?=[ट-ढ])/g, 'ण्'], [/ं(?=[त-ध])/g, 'न्'], [/ं(?=[प-भ])/g, 'म्']]
 /** The spelling tools/lexicon.py files a word under. */
-export const keyOf = (word: string) => NASALS.reduce((w, [dot, n]) => w.replace(dot, n), word.replaceAll('ॐ', 'ओम्').replace(/[।॥,.\d]/g, '').replace(/([ाआ])ऽ+/g, '$1').replace(/ं$/, 'म्'))
+export const keyOf = (word: string) => NASALS.reduce((w, [dot, n]) => w.replace(dot, n), unaccented(word).replaceAll('ॐ', 'ओम्').replaceAll('ꣳ', 'ं').replace(/[।॥,.\d]/g, '').replace(/([ाआ])ऽ+/g, '$1').replace(/ं$/, 'म्'))
 export const opens = (e?: Entry) => !!e && !!(e.short || e.forms?.length || e.roots?.length || e.cuts?.length)
 
 /** The first senses of an entry, for a small card. */

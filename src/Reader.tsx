@@ -5,7 +5,8 @@ import { Player, type Rate } from './player'
 import { Recital } from './Recital'
 import { useSaved } from './settings'
 import { ThemeSwitch } from './Theme'
-import { SCRIPT_NAMES, scriptsFor, show } from './translit'
+import { Sung } from './Sung'
+import { SCRIPT_NAMES, scriptsFor } from './translit'
 import type { Book, Script, Verse } from './types'
 import { Workbench } from './Workbench'
 
@@ -50,7 +51,7 @@ export function Reader({ book, workbench }: { book: Book; workbench: boolean }) 
           <ol className="verses">{book.verses.map((x) => (
             <li key={x.i}>{(x.i === 0 || book.verses[x.i - 1].section !== x.section) && x.section && <h3>{x.section}</h3>}
               <button aria-current={x.i === verse.i} onClick={() => { player.seek(x.first); setPanel(undefined) }}>
-                <span>{x.n ?? x.i + 1}</span><span className={scripts[0]}>{show(player.lines[x.first].words.map((w) => w.w).join(' '), book.lang, scripts[0])}</span></button></li>
+                <span>{x.n ?? x.i + 1}</span><span className={scripts[0]}><Sung text={player.lines[x.first].words.map((w) => w.w).join(' ')} lang={book.lang} script={scripts[0]} /></span></button></li>
           ))}</ol>
         </Dialog>
       )}
@@ -59,6 +60,7 @@ export function Reader({ book, workbench }: { book: Book; workbench: boolean }) 
           {book.about && <p>{book.about}</p>}
           {book.metre && <p>{book.metre.includes(',') ? 'Metres' : 'Metre'}: {book.metre}.</p>}
           {!book.lines.some((l) => l.audio) && <p>This book scrolls without a voice. {book.tonic ? 'The pace is taken from its chant.' : 'The pace is worked out from long and short syllables.'}</p>}
+          {book.vedic && <p>Svara marks: a line under a syllable is anudātta, sung low. A stroke above is svarita, falling from high. A syllable with no mark keeps the level tone. When you split a word, its pieces are shown without marks, because the svara belongs to the joined text. Learn the chanting from a teacher; the marks are only a reminder.</p>}
           {book.sources.length > 0 && <Sources list={book.sources} />}
           {book.lines.some((l) => l.audio) && <p>The chant is a computer voice, Vāgdhenu by Prof. Prathosh A P. Single words are spoken by Alpa.</p>}
           {book.words && <p>Words are split by Pāṇini’s rules, with Vidyut by Ambuda. Every split the rules allow is shown, and not all of them suit the verse. Dictionary meanings are from the Digital Corpus of Sanskrit by Oliver Hellwig (CC BY 4.0), shortened.</p>}

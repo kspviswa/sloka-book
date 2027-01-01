@@ -1,0 +1,970 @@
+The member words of every joined word in this book, one word to a line, without svara marks. Corrections are welcome.
+A line with `:` gives a meaning the dictionary lacks. After a change run: python3 tools/members.py sri-rudram
+
+# Prepared for this app
+नमस्ते = नमः + ते
+उतो = उत + उ
+बाहुभ्यामुत = बाहुभ्याम् + उत
+तनूरघोरापापकाशिनी = तनूः + अघोरा + अपापकाशिनी
+नस्तनुवा = नः + तनुवा
+गिरिशन्ताभि = गिरिशन्त + अभि
+यामिषुं = याम् + इषुम्
+बिभर्ष्यस्तवे = बिभर्षि + अस्तवे
+गिरिशाच्छा = गिरिश + अच्छा
+सर्वमिज्जगदयक्ष्मꣳ = सर्वम् + इत् + जगत् + अयक्ष्मम्
+अध्यवोचदधिवक्ता = अधि + अवोचत् + अधिवक्ता
+अहीꣳश्च = अहीन् + च
+सर्वाञ्जम्भयन्त्सर्वाश्च = सर्वान् + जम्भयन् + सर्वाः + च
+यस्ताम्रो = यः + ताम्रः
+चेमाꣳ = च + इमाम्
+सहस्रशोऽवैषाꣳ = सहस्रशः + अव + एषाम्
+योऽवसर्पति = यः + अवसर्पति
+नीलग्रीवो = नील + ग्रीवः
+उतैनं = उत + एनम्
+अदृशन्नदृशन्नुदहार्यः = अदृशन् + अदृशन् + उदहार्यः
+नीलग्रीवाय = नील + ग्रीवाय
+सहस्राक्षाय = सहस्र + अक्षाय
+सत्वानोऽहं = सत्वानः + अहम्
+तेभ्योऽकरं = तेभ्यः + अकरम्
+धन्वनस्त्वमुभयोरार्त्नियोर्ज्याम् = धन्वनः + त्वम् + उभयोः + आर्त्नियोः + ज्याम्
+याश्च = याः + च
+धनुस्त्वꣳ = धनुः + त्वम्
+सहस्राक्ष = सहस्र + अक्ष
+शतेषुधे = शत + इषुधे
+अनेशन्नस्येषव = अनेशन् + अस्य + इषवः
+आभुरस्य = आभुः + अस्य
+हेतिर्मीढुष्टम = हेतिः + मीढुष्टम
+तयास्मान् = तया + अस्मान्
+विश्वतस्त्वमयक्ष्मया = विश्वतः + त्वम् + अयक्ष्मया
+अस्त्वायुधायानातताय = अस्तु + आयुधाय + अनातताय
+उभाभ्यामुत = उभाभ्याम् + उत
+हेतिरस्मान्वृणक्तु = हेतिः + अस्मान् + वृणक्तु
+इषुधिस्तवारे = इषुधिः + तव + आरे
+अस्मन्नि = अस्मत् + नि
+हिरण्यबाहवे = हिरण्य + बाहवे
+हरिकेशेभ्यः = हरि + केशेभ्यः
+विव्याधिनेऽन्नानां = विव्याधिने + अन्नानाम्
+हरिकेशायोपवीतिने = हरि + केशाय + उपवीतिने
+रुद्रायातताविने = रुद्राय + आतताविने
+सूतायाहन्त्याय = सूताय + अहन्त्याय
+वारिवस्कृतायौषधीनां = वारिवस्कृताय + ओषधीनाम्
+उच्चैर्घोषायाक्रन्दयते = उच्चैः + घोषाय + आक्रन्दयते
+कृत्स्नवीताय = कृत्स्न + वीताय
+परिचरायारण्यानां = परिचराय + अरण्यानाम्
+नमोऽसिमद्भ्यो = नमः + असिमद्भ्यः
+गिरिचराय = गिरि + चराय
+धन्वाविभ्यश्च = धन्वाविभ्यः + च
+प्रतिदधानेभ्यश्च = प्रतिदधानेभ्यः + च
+विसृजद्भ्यश्च = विसृजद्भ्यः + च
+नमोऽस्यद्भ्यो = नमः + अस्यद्भ्यः
+विध्यद्भ्यश्च = विध्यद्भ्यः + च
+शयानेभ्यश्च = शयानेभ्यः + च
+जाग्रद्भ्यश्च = जाग्रद्भ्यः + च
+नमस्तिष्ठद्भ्यो = नमः + तिष्ठद्भ्यः
+धावद्भ्यश्च = धावद्भ्यः + च
+सभापतिभ्यश्च = सभा + पतिभ्यः + च
+अश्वेभ्योऽश्वपतिभ्यश्च = अश्वेभ्यः + अश्व + पतिभ्यः + च
+विविध्यन्तीभ्यश्च = विविध्यन्तीभ्यः + च
+उगणाभ्यस्तृꣳहतीभ्यश्च = उगणाभ्यः + तृꣳहतीभ्यः + च
+गृत्सपतिभ्यश्च = गृत्स + पतिभ्यः + च
+व्रातपतिभ्यश्च = व्रात + पतिभ्यः + च
+गणपतिभ्यश्च = गण + पतिभ्यः + च
+विश्वरूपेभ्यश्च = विश्व + रूपेभ्यः + च
+क्षुल्लकेभ्यश्च = क्षुल्लकेभ्यः + च
+रथिभ्योऽरथेभ्यश्च = रथिभ्यः + अरथेभ्यः + च
+रथपतिभ्यश्च = रथ + पतिभ्यः + च
+सेनानिभ्यश्च = सेनानिभ्यः + च
+सङ्ग्रहीतृभ्यश्च = सङ्ग्रहीतृभ्यः + च
+नमस्तक्षभ्यो = नमः + तक्षभ्यः
+रथकारेभ्यश्च = रथ + कारेभ्यः + च
+कर्मारेभ्यश्च = कर्मारेभ्यः + च
+निषादेभ्यश्च = निषादेभ्यः + च
+इषुकृद्भ्यो = इषु + कृद्भ्यः
+धन्वकृद्भ्यश्च = धन्व + कृद्भ्यः + च
+श्वनिभ्यश्च = श्वनिभ्यः + च
+श्वपतिभ्यश्च = श्व + पतिभ्यः + च
+पशुपतये = पशु + पतये
+शितिकण्ठाय = शिति + कण्ठाय
+व्युप्तकेशाय = व्युप्त + केशाय
+शतधन्वने = शत + धन्वने
+चेषुमते = च + इषुमते
+चाजिराय = च + अजिराय
+चावस्वन्याय = च + अवस्वन्याय
+पूर्वजाय = पूर्व + जाय
+चापरजाय = च + अपर + जाय
+चापगल्भाय = च + अपगल्भाय
+चावसान्याय = च + अवसान्याय
+आशुषेणाय = आशु + सेनाय
+चाशुरथाय = च + आशु + रथाय
+चावभिन्दते = च + अवभिन्दते
+श्रुतसेनाय = श्रुत + सेनाय
+चाहनन्याय = च + आहनन्याय
+चेषुधिमते = च + इषुधिमते
+नमस्तीक्ष्णेषवे = नमः + तीक्ष्ण + इषवे
+चायुधिने = च + आयुधिने
+स्वायुधाय = सु + आयुधाय
+सुधन्वने = सु + धन्वने
+चावट्याय = च + अवट्याय
+चावर्ष्याय = च + अवर्ष्याय
+चातप्याय = च + आतप्याय
+वास्तुपाय = वास्तु + पाय
+नमस्ताम्राय = नमः + ताम्राय
+चारुणाय = च + अरुणाय
+अग्रेवधाय = अग्रे + वधाय
+दूरेवधाय = दूरे + वधाय
+हरिकेशेभ्यो = हरि + केशेभ्यः
+नमस्ताराय = नमः + ताराय
+शम्भवे = शम् + भवे
+मयोभवे = मयः + भवे
+शङ्कराय = शम् + कराय
+मयस्कराय = मयः + कराय
+नमस्तीर्थ्याय = नमः + तीर्थ्याय
+चावार्याय = च + अवार्याय
+चोत्तरणाय = च + उत्तरणाय
+चालाद्याय = च + आलाद्याय
+नमस्तल्प्याय = नमः + तल्प्याय
+गह्वरेष्ठाय = गह्वरे + स्थाय
+चोलप्याय = च + उलप्याय
+पर्णशद्याय = पर्ण + शद्याय
+नमोऽपगुरमाणाय = नमः + अपगुरमाणाय
+चाभिघ्नते = च + अभिघ्नते
+अन्धसस्पते = अन्धसः + पते
+दरिद्रन्नीललोहित = दरिद्रत् + नील + लोहित
+पुरुषाणामेषां = पुरुषाणाम् + एषाम्
+भेर्मारो = भेः + मा + अरः
+चनाममत् = चन + आममत्
+विश्वाहभेषजी = विश्वाह + भेषजी
+क्षयद्वीराय = क्षयत् + वीराय
+शमसद्द्विपदे = शम् + असत् + द्विपदे
+चतुष्पदे = चतुः + पदे
+अस्मिन्ननातुरम् = अस्मिन् + अनातुरम्
+रुद्रोत = रुद्र + उत
+मयस्कृधि = मयः + कृधि
+यच्छं = यत् + शम्
+योश्च = योः + च
+मनुरायजे = मनुः + आयजे
+तदश्याम = तत् + अश्याम
+महान्तमुत = महान्तम् + उत
+उक्षन्तमुत = उक्षन्तम् + उत
+मोत = मा + उत
+नस्तनुवो = नः + तनुवः
+नस्तोके = नः + तोके
+वीरान्मा = वीरान् + मा
+वधीर्हविष्मन्तो = वधीः + हविष्मन्तः
+आरात्ते = आरात् + ते
+पूरुषघ्ने = पूरुष + घ्ने
+सुम्नमस्मे = सुम्नम् + अस्मे
+ब्रूह्यधा = ब्रूहि + अधा
+द्विबर्हाः = द्वि + बर्हाः
+गर्तसदं = गर्त + सदम्
+भीममुपहत्नुमुग्रम् = भीमम् + उपहत्नुम् + उग्रम्
+हेतिर्वृणक्तु = हेतिः + वृणक्तु
+दुर्मतिरघायोः = दुः + मतिः + अघायोः
+मघवद्भ्यस्तनुष्व = मघवद्भ्यः + तनुष्व
+मीढ्वस्तोकाय = मीढ्वः + तोकाय
+बिभ्रदा = बिभ्रत् + आ
+यास्ते = याः + ते
+हेतयोऽन्यमस्मन्नि = हेतयः + अन्यम् + अस्मत् + नि
+बाहुवोस्तव = बाहुवोः + तव
+तासामीशानो = तासाम् + ईशानः
+सहस्रयोजनेऽव = सहस्र + योजने + अव
+अस्मिन्महत्यर्णवेऽन्तरिक्षे = अस्मिन् + महति + अर्णवे + अन्तरिक्षे
+नीलग्रीवाः = नील + ग्रीवाः
+शितिकण्ठाः = शिति + कण्ठाः
+क्षमाचराः = क्षमा + चराः
+शितिकण्ठा = शिति + कण्ठाः
+नीलग्रीवा = नील + ग्रीवाः
+भूतानामधिपतयो = भूतानाम् + अधिपतयः
+पथिरक्षय = पथि + रक्षयः
+एतावन्तश्च = एतावन्तः + च
+भूयाꣳसश्च = भूयाꣳसः + च
+येऽन्तरिक्षे = ये + अन्तरिक्षे
+येषामन्नं = येषाम् + अन्नम्
+वर्षमिषवस्तेभ्यो = वर्षम् + इषवः + तेभ्यः
+प्राचीर्दश = प्राचीः + दश
+प्रतीचीर्दशोदीचीर्दशोर्ध्वास्तेभ्यो = प्रतीचीः + दश + उदीचीः + दश + ऊर्ध्वाः + तेभ्यः
+यश्च = यः + च
+त्र्यम्बकं = त्रि + अम्बकम्
+सुगन्धिं = सु + गन्धिम्
+पुष्टिवर्धनम् = पुष्टि + वर्धनम्
+उर्वारुकमिव = उर्वारुकम् + इव
+बन्धनान्मृत्योर्मुक्षीय = बन्धनात् + मृत्योः + मुक्षीय
+माऽमृतात् = मा + अमृतात्
+भुवनाविवेश = भुवना + आविवेश
+सहस्रमयुतं = सहस्रम् + अयुतम्
+सर्वानवयजामहे = सर्वान् + अवयजामहे
+ग्रन्थिरसि = ग्रन्थिः + असि
+विशान्तकः = विश + अन्तकः
+तेनान्नेनाप्यायस्व = तेन + अन्नेन + आप्यायस्व
+मृत्युर्मे = मृत्युः + मे
+सजोषसेमा = सजोषसा + इमाः
+द्युम्नैर्वाजेभिरा = द्युम्नैः + वाजेभिः + आ
+वाजश्च = वाजः + च
+प्रसवश्च = प्रसवः + च
+प्रयतिश्च = प्रयतिः + च
+प्रसितिश्च = प्रसितिः + च
+धीतिश्च = धीतिः + च
+क्रतुश्च = क्रतुः + च
+स्वरश्च = स्वरः + च
+श्लोकश्च = श्लोकः + च
+श्रावश्च = श्रावः + च
+श्रुतिश्च = श्रुतिः + च
+ज्योतिश्च = ज्योतिः + च
+सुवश्च = सुवः + च
+प्राणश्च = प्राणः + च
+मेऽपानश्च = मे + अपानः + च
+व्यानश्च = व्यानः + च
+मेऽसुश्च = मे + असुः + च
+वाक्च = वाक् + च
+मनश्च = मनः + च
+चक्षुश्च = चक्षुः + च
+दक्षश्च = दक्षः + च
+ओजश्च = ओजः + च
+सहश्च = सहः + च
+आयुश्च = आयुः + च
+तनूश्च = तनूः + च
+मेऽङ्गानि = मे + अङ्गानि
+मेऽस्थानि = मे + अस्थानि
+मन्युश्च = मन्युः + च
+भामश्च = भामः + च
+मेऽमश्च = मे + अमः + च
+मेऽम्भश्च = मे + अम्भः + च
+वृद्धिश्च = वृद्धिः + च
+जगच्च = जगत् + च
+वशश्च = वशः + च
+त्विषिश्च = त्विषिः + च
+मोदश्च = मोदः + च
+सूक्तं = सु + उक्तम्
+सुकृतं = सु + कृतम्
+भविष्यच्च = भविष्यत् + च
+सुगं = सु + गम्
+सुपथं = सु + पथम्
+ऋद्धिश्च = ऋद्धिः + च
+कॢप्तिश्च = कॢप्तिः + च
+मतिश्च = मतिः + च
+सुमतिश्च = सु + मतिः + च
+मयश्च = मयः + च
+मेऽनुकामश्च = मे + अनुकामः + च
+कामश्च = कामः + च
+सौमनसश्च = सौमनसः + च
+श्रेयश्च = श्रेयः + च
+वस्यश्च = वस्यः + च
+यशश्च = यशः + च
+भगश्च = भगः + च
+क्षेमश्च = क्षेमः + च
+धृतिश्च = धृतिः + च
+महश्च = महः + च
+संविच्च = संवित् + च
+सूश्च = सूः + च
+प्रसूश्च = प्रसूः + च
+लयश्च = लयः + च
+मेऽमृतं = मे + अमृतम्
+मेऽयक्ष्मं = मे + अयक्ष्मम्
+मेऽनामयच्च = मे + अनामयत् + च
+जीवातुश्च = जीवातुः + च
+दीर्घायुत्वं = दीर्घ + आयुत्वम्
+मेऽनमित्रं = मे + अनमित्रम्
+मेऽभयं = मे + अभयम्
+सूषा = सु + उषा
+सुदिनं = सु + दिनम्
+ऊर्क्च = ऊर्क् + च
+पयश्च = पयः + च
+रसश्च = रसः + च
+सग्धिश्च = सग्धिः + च
+सपीतिश्च = सपीतिः + च
+कृषिश्च = कृषिः + च
+वृष्टिश्च = वृष्टिः + च
+रयिश्च = रयिः + च
+रायश्च = रायः + च
+पुष्टिश्च = पुष्टिः + च
+भूयश्च = भूयः + च
+मेऽक्षितिश्च = मे + अक्षितिः + च
+कूयवाश्च = कूयवाः + च
+मेऽन्नं = मे + अन्नम्
+मेऽक्षुच्च = मे + अक्षुत् + च
+व्रीहयश्च = व्रीहयः + च
+यवाश्च = यवाः + च
+माषाश्च = माषाः + च
+तिलाश्च = तिलाः + च
+मुद्गाश्च = मुद्गाः + च
+खल्वाश्च = खल्वाः + च
+गोधूमाश्च = गोधूमाः + च
+मसुराश्च = मसुराः + च
+प्रियङ्गवश्च = प्रियङ्गवः + च
+मेऽणवश्च = मे + अणवः + च
+श्यामाकाश्च = श्यामाकाः + च
+नीवाराश्च = नीवाराः + च
+गिरयश्च = गिरयः + च
+पर्वताश्च = पर्वताः + च
+सिकताश्च = सिकताः + च
+वनस्पतयश्च = वनस्पतयः + च
+मेऽयश्च = मे + अयः + च
+त्रपुश्च = त्रपुः + च
+मेऽग्निश्च = मे + अग्निः + च
+आपश्च = आपः + च
+वीरुधश्च = वीरुधः + च
+ओषधयश्च = ओषधयः + च
+कृष्टपच्यं = कृष्ट + पच्यम्
+मेऽकृष्टपच्यं = मे + अकृष्ट + पच्यम्
+ग्राम्याश्च = ग्राम्याः + च
+आरण्याश्च = आरण्याः + च
+वित्तिश्च = वित्तिः + च
+भूतिश्च = भूतिः + च
+वसतिश्च = वसतिः + च
+शक्तिश्च = शक्तिः + च
+मेऽर्थश्च = मे + अर्थः + च
+एमश्च = एमः + च
+इतिश्च = इतिः + च
+गतिश्च = गतिः + च
+अग्निश्च = अग्निः + च
+इन्द्रश्च = इन्द्रः + च
+सोमश्च = सोमः + च
+बृहस्पतिश्च = बृहस्पतिः + च
+मित्रश्च = मित्रः + च
+वरुणश्च = वरुणः + च
+विष्णुश्च = विष्णुः + च
+मेऽश्विनौ = मे + अश्विनौ
+मरुतश्च = मरुतः + च
+मेऽन्तरिक्षं = मे + अन्तरिक्षम्
+द्यौश्च = द्यौः + च
+दिशश्च = दिशः + च
+प्रजापतिश्च = प्रजा + पतिः + च
+अꣳशुश्च = अꣳशुः + च
+रश्मिश्च = रश्मिः + च
+मेऽदाभ्यश्च = मे + अदाभ्यः + च
+मेऽधिपतिश्च = मे + अधिपतिः + च
+उपाꣳशुश्च = उपाꣳशुः + च
+मेऽन्तर्यामश्च = मे + अन्तर्यामः + च
+ऐन्द्रवायवश्च = ऐन्द्रवायवः + च
+मैत्रावरुणश्च = मैत्रावरुणः + च
+आश्विनश्च = आश्विनः + च
+प्रतिप्रस्थानश्च = प्रतिप्रस्थानः + च
+शुक्रश्च = शुक्रः + च
+आग्रयणश्च = आग्रयणः + च
+वैश्वदेवश्च = वैश्वदेवः + च
+ध्रुवश्च = ध्रुवः + च
+वैश्वानरश्च = वैश्वानरः + च
+ऋतुग्रहाश्च = ऋतु + ग्रहाः + च
+मेऽतिग्राह्याश्च = मे + अतिग्राह्याः + च
+ऐन्द्राग्नश्च = ऐन्द्राग्नः + च
+मरुत्वतीयाश्च = मरुत्वतीयाः + च
+माहेन्द्रश्च = माहेन्द्रः + च
+आदित्यश्च = आदित्यः + च
+सावित्रश्च = सावित्रः + च
+सारस्वतश्च = सारस्वतः + च
+पौष्णश्च = पौष्णः + च
+पात्नीवतश्च = पात्नीवतः + च
+हारियोजनश्च = हारियोजनः + च
+इध्मश्च = इध्मः + च
+बर्हिश्च = बर्हिः + च
+वेदिश्च = वेदिः + च
+धिष्णियाश्च = धिष्णियाः + च
+स्रुचश्च = स्रुचः + च
+चमसाश्च = चमसाः + च
+ग्रावाणश्च = ग्रावाणः + च
+स्वरवश्च = स्वरवः + च
+उपरवाश्च = उपरवाः + च
+मेऽधिषवणे = मे + अधिषवणे
+द्रोणकलशश्च = द्रोण + कलशः + च
+पूतभृच्च = पूत + भृत् + च
+आधवनीयश्च = आधवनीयः + च
+हविर्धानं = हविः + धानम्
+गृहाश्च = गृहाः + च
+सदश्च = सदः + च
+पुरोडाशाश्च = पुरोडाशाः + च
+पचताश्च = पचताः + च
+मेऽवभृथश्च = मे + अवभृथः + च
+स्वगाकारश्च = स्वगाकारः + च
+घर्मश्च = घर्मः + च
+मेऽर्कश्च = मे + अर्कः + च
+सूर्यश्च = सूर्यः + च
+मेऽश्वमेधश्च = मे + अश्व + मेधः + च
+मेऽदितिश्च = मे + अदितिः + च
+दितिश्च = दितिः + च
+शक्वरीरङ्गुलयो = शक्वरीः + अङ्गुलयः
+कल्पन्तामृक्च = कल्पन्ताम् + ऋक् + च
+स्तोमश्च = स्तोमः + च
+यजुश्च = यजुः + च
+तपश्च = तपः + च
+ऋतुश्च = ऋतुः + च
+मेऽहोरात्रयोर्वृष्ट्या = मे + अहः + रात्रयोः + वृष्ट्या
+बृहद्रथन्तरे = बृहत् + रथन्तरे
+गर्भाश्च = गर्भाः + च
+वत्साश्च = वत्साः + च
+त्र्यविश्च = त्र्यविः + च
+पञ्चाविश्च = पञ्चाविः + च
+त्रिवत्सश्च = त्रि + वत्सः + च
+त्रिवत्सा = त्रि + वत्सा
+ऋषभश्च = ऋषभः + च
+वेहच्च = वेहत् + च
+मेऽनड्वाञ्च = मे + अनड्वान् + च
+धेनुश्च = धेनुः + च
+आयुर्यज्ञेन = आयुः + यज्ञेन
+कल्पतामपानो = कल्पताम् + अपानः
+चक्षुर्यज्ञेन = चक्षुः + यज्ञेन
+वाग्यज्ञेन = वाक् + यज्ञेन
+कल्पतामात्मा = कल्पताम् + आत्मा
+तिस्रश्च = तिस्रः + च
+एकादश = एक + दश
+त्रयोदश = त्रयः + दश
+पञ्चदश = पञ्च + दश
+सप्तदश = सप्त + दश
+नवदश = नव + दश
+एकविꣳशतिश्च = एक + विꣳशतिः + च
+त्रयोविꣳशतिश्च = त्रयः + विꣳशतिः + च
+पञ्चविꣳशतिश्च = पञ्च + विꣳशतिः + च
+सप्तविꣳशतिश्च = सप्त + विꣳशतिः + च
+नवविꣳशतिश्च = नव + विꣳशतिः + च
+एकत्रिꣳशच्च = एक + त्रिꣳशत् + च
+त्रयस्त्रिꣳशच्च = त्रयः + त्रिꣳशत् + च
+चतस्रश्च = चतस्रः + च
+मेऽष्टौ = मे + अष्टौ
+द्वादश = द्वा + दश
+विꣳशतिश्च = विꣳशतिः + च
+चतुर्विꣳशतिश्च = चतुः + विꣳशतिः + च
+मेऽष्टाविꣳशतिश्च = मे + अष्टा + विꣳशतिः + च
+द्वात्रिꣳशच्च = द्वा + त्रिꣳशत् + च
+षट्त्रिꣳशच्च = षट् + त्रिꣳशत् + च
+चत्वारिꣳशच्च = चत्वारिꣳशत् + च
+चतुश्चत्वारिꣳशच्च = चतुः + चत्वारिꣳशत् + च
+मेऽष्टाचत्वारिꣳशच्च = मे + अष्टा + चत्वारिꣳशत् + च
+प्रसवश्चापिजश्च = प्रसवः + च + अपिजः + च
+व्यश्नियश्चान्त्यायनश्चान्त्यश्च = व्यश्नियः + च + आन्त्यायनः + च + अन्त्यः + च
+भौवनश्च = भौवनः + च
+भुवनश्चाधिपतिश्च = भुवनः + च + अधिपतिः + च
+देवहूर्मनुर्यज्ञनीर्बृहस्पतिरुक्थामदानि = देवहूः + मनुः + यज्ञनीः + बृहस्पतिः + उक्थामदानि
+शꣳसिषद्विश्वे = शꣳसिषत् + विश्वे
+सूक्तवाचः = सूक्त + वाचः
+मातर्मा = मातः + मा
+हिꣳसीर्मधु = हिꣳसीः + मधु
+वाचमुद्यासꣳ = वाचम् + उद्यासम्
+मनुष्येभ्यस्तं = मनुष्येभ्यः + तम्
+पितरोऽनु = पितरः + अनु
+
+ॐ : the sacred syllable
+नमो : salutation
+भगवते : to the blessed lord
+रुद्राय : to Rudra, who drives away sorrow
+रुद्र : O Rudra
+मन्यव : to the anger
+त : your
+इषवे : to the arrow
+नमः : salutation
+अस्तु : let there be
+धन्वने : to the bow
+ते : your, to you
+या : which
+इषुः : arrow
+शिवतमा : most gentle
+शिवं : gentle, kind
+बभूव : has become
+धनुः : bow
+शिवा : gentle, kind
+शरव्या : quiver, or volley of arrows
+तव : your
+तया : with that
+नो : us, our
+मृडय : make happy
+शन्तमया : with the most peaceful
+चाकशीहि : look upon
+गिरिशन्त : O you who bless from the mountain
+हस्ते : in the hand
+शिवां : gentle
+गिरित्र : O protector on the mountain
+तां : her, that one
+कुरु : make
+मा : do not
+हिꣳसीः : harm
+पुरुषं : person, people
+जगत् : the moving world
+शिवेन : with kind
+वचसा : with words
+त्वा : you
+वदामसि : we speak
+यथा : so that
+नः : our, us
+सुमना : glad at heart
+असत् : may be
+प्रथमो : the first
+दैव्यो : divine
+भिषक् : physician
+यातुधान्यः : sorceresses
+असौ : he there
+अरुण : pink as dawn
+उत : and
+बभ्रुः : tawny
+सुमङ्गलः : most auspicious
+ये : those who
+रुद्रा : the Rudras
+अभितो : around
+दिक्षु : in the directions
+श्रिताः : standing, resting
+हेड : anger
+ईमहे : we ask
+विलोहितः : deep red
+गोपा : the cowherds
+विश्वा : all
+भूतानि : beings
+स : he, that one
+दृष्टो : once seen
+मृडयाति : may he make happy
+मीढुषे : to the generous one
+अथो : and then
+अस्य : his
+प्र : forth, fully
+मुञ्च : loosen
+हस्त : in the hand
+इषवः : arrows
+परा : away
+ता : those
+भगवो : O blessed lord
+वप : throw, put away
+अवतत्य : having unstrung
+निशीर्य : having blunted
+शल्यानां : of the arrowheads
+मुखा : the points, faces
+शिवो : gentle, kind
+भव : be
+विज्यं : unstrung
+कपर्दिनो : of the one with matted hair
+विशल्यो : without arrowheads
+बाणवाꣳ : the quiver
+निषङ्गथिः : scabbard
+परिब्भुज : protect all around
+धृष्णवे : to the bold one
+बाहुभ्यां : to the two arms
+परि : around
+धन्वनो : of the bow
+विश्वतः : on every side
+य : who, which
+धेहि : place
+तम् : that, him
+सेनान्ये : to the leader of armies
+दिशां : of the directions
+च : and
+पतये : to the lord
+वृक्षेभ्यो : to the trees
+पशूनां : of creatures
+सस्पिञ्जराय : to the one tawny as young grass
+त्विषीमते : to the radiant one
+पथीनां : of paths
+बभ्लुशाय : to the brown one, or the one who rides the bull
+पुष्टानां : of the well-nourished
+भवस्य : of Bhava, of worldly life
+हेत्यै : to the weapon
+जगतां : of the worlds
+क्षेत्राणां : of fields, or of bodies
+वनानां : of forests
+रोहिताय : to the red one
+स्थपतये : to the architect, who stands as lord
+वृक्षाणां : of trees
+मन्त्रिणे : to the counsellor
+वाणिजाय : to the trader
+कक्षाणां : of thickets
+भुवन्तये : to the one who spreads out the earth
+नम : salutation
+पत्तीनां : of foot soldiers
+धावते : to the one who runs
+सत्वनां : of brave beings
+सहमानाय : to the one who prevails
+निव्याधिन : to the one who pierces
+आव्याधिनीनां : of those who attack
+ककुभाय : to the eminent one
+निषङ्गिणे : to the one who bears a sword
+स्तेनानां : of thieves
+निषङ्गिण : to the one who bears a sword
+इषुधिमते : to the one with a quiver
+तस्कराणां : of robbers
+वञ्चते : to the one who deceives
+परिवञ्चते : to the one who deceives all around
+स्तायूनां : of cheats
+निचेरवे : to the one who moves about within
+सृकाविभ्यो : to those with sharp weapons
+जिघाꣳसद्भ्यो : to those who wish to strike
+मुष्णतां : of plunderers
+नक्तं : by night
+चरद्भ्यः : to those who roam
+प्रकृन्तानां : of those who cut down
+उष्णीषिणे : to the one in a turban
+कुलुञ्चानां : of land-grabbers
+इषुमद्भ्यो : to those who carry arrows
+वो : to you all
+आतन्वानेभ्यः : to those who string the bow
+आयच्छद्भ्यो : to those who draw the bow
+आसीनेभ्यः : to those who sit
+स्वपद्भ्यो : to those who sleep
+सभाभ्यः : to the assemblies
+आव्याधिनीभ्यो : to the powers that wound
+गृत्सेभ्यो : to the eager, the clever
+व्रातेभ्यो : to the companies
+गणेभ्यो : to the hosts
+विरूपेभ्यो : to those without form, or of strange form
+महद्भ्यः : to the great
+रथेभ्यो : to the chariots
+सेनाभ्यः : to the armies
+क्षत्तृभ्यः : to those who train charioteers
+कुलालेभ्यः : to the potters
+पुञ्जिष्टेभ्यो : to those who catch birds
+मृगयुभ्यः : to the hunters
+श्वभ्यः : to the dogs
+भवाय : to Bhava, the source of all
+शर्वाय : to Sharva, the archer who destroys
+कपर्दिने : to the one with matted hair
+गिरिशाय : to the one who rests on the mountain
+शिपिविष्टाय : to the one full of light
+मीढुष्टमाय : to the most generous one
+ह्रस्वाय : to the short one
+वामनाय : to the dwarf
+बृहते : to the tall one
+वर्षीयसे : to the one rich in years
+वृद्धाय : to the old one
+संवृध्वने : to the one grown great with praise
+अग्रियाय : to the one who was before all
+प्रथमाय : to the first
+आशवे : to the one who pervades all
+शीघ्रियाय : to the one in quick things
+शीभ्याय : to the one in rushing things
+ऊर्म्याय : to the one in waves
+स्रोतस्याय : to the one in streams
+द्वीप्याय : to the one in islands
+ज्येष्ठाय : to the eldest
+कनिष्ठाय : to the youngest
+मध्यमाय : to the one in the middle
+जघन्याय : to the one born last
+बुध्नियाय : to the one at the root
+सोभ्याय : to the one in the world of both merit and fault
+प्रतिसर्याय : to the one in what moves
+याम्याय : to the one in Yama's world
+क्षेम्याय : to the one in safety
+उर्वर्याय : to the one in fertile fields
+खल्याय : to the one on the threshing floor
+श्लोक्याय : to the one in the verses of praise
+वन्याय : to the one in forests
+कक्ष्याय : to the one in thickets
+श्रवाय : to the one who is sound
+प्रतिश्रवाय : to the one who is echo
+शूराय : to the hero
+वर्मिणे : to the one in armour
+वरूथिने : to the one in a chariot with a guard
+बिल्मिने : to the one with a helmet
+कवचिने : to the one with a breastplate
+श्रुताय : to the renowned one
+दुन्दुभ्याय : to the one in the kettledrum
+प्रमृशाय : to the one who weighs things well
+दूताय : to the messenger
+प्रहिताय : to the one sent on an errand
+स्रुत्याय : to the one on footpaths
+पथ्याय : to the one on highways
+काट्याय : to the one in narrow channels or thorny places
+नीप्याय : to the one in low places
+सूद्याय : to the one in marshes
+सरस्याय : to the one in lakes
+नाद्याय : to the one in rivers
+वैशन्ताय : to the one in ponds
+कूप्याय : to the one in wells
+वर्ष्याय : to the one in rain
+मेघ्याय : to the one in clouds
+विद्युत्याय : to the one in lightning
+ईध्रियाय : to the one in the clear autumn sky
+वात्याय : to the one in wind
+रेष्मियाय : to the one in the storm that ends the world
+वास्तव्याय : to the one in dwellings
+सोमाय : to the one with Uma, or to Soma
+शङ्गाय : to the one who brings happiness
+उग्राय : to the fierce one
+भीमाय : to the fearsome one
+हन्त्रे : to the slayer
+हनीयसे : to the mightiest slayer
+शिवाय : to the gentle one
+शिवतराय : to the one more gentle than all
+कूल्याय : to the one on the riverbank
+पार्याय : to the one on the far shore
+प्रतरणाय : to the one who carries us over
+आतार्याय : to the one who brings us back again
+शष्प्याय : to the one in young grass
+फेन्याय : to the one in foam
+सिकत्याय : to the one in sand
+प्रवाह्याय : to the one in flowing water
+इरिण्याय : to the one in barren ground
+प्रपथ्याय : to the one on the open road
+किꣳशिलाय : to the one in gravel
+क्षयणाय : to the one in places fit to live
+पुलस्तये : to the one who stands before us
+गोष्ठ्याय : to the one in cowsheds
+गृह्याय : to the one in houses
+गेह्याय : to the one in mansions
+ह्रदय्याय : to the one in deep pools
+निवेष्प्याय : to the one in drops of dew
+पाꣳसव्याय : to the one in dust
+रजस्याय : to the one in fine powder
+शुष्क्याय : to the one in dry wood
+हरित्याय : to the one in green wood
+लोप्याय : to the one in bare ground
+ऊर्व्याय : to the one in the earth
+सूर्म्याय : to the one in rivers with fine waves
+पर्ण्याय : to the one in leaves
+आक्खिदते : to the one who troubles a little
+प्रक्खिदते : to the one who troubles greatly
+वः : to you all
+किरिकेभ्यो : to those who shower gifts
+देवानाꣳ : of the gods
+हृदयेभ्यो : to the hearts
+विक्षीणकेभ्यो : to those who do not decay
+विचिन्वत्केभ्यो : to those who search and discern
+आनिर्हतेभ्यो : to those who have destroyed evil completely
+आमीवत्केभ्यः : to those who are present everywhere
+द्रापे : O you who make the wicked flee
+एषां : of these
+मो : nor
+किं : anything
+तनूः : form, body
+रुद्रस्य : of Rudra
+भेषजी : healing
+मृड : make happy, be kind
+जीवसे : so that we may live
+इमाꣳ : this
+तवसे : to the mighty one
+भरामहे : we bring
+मतिम् : thought, prayer
+विश्वं : all
+पुष्टं : well fed, nourishment
+ग्रामे : in the village
+मृडा : be kind, make happy
+नमसा : with salutation
+विधेम : we would serve
+पिता : father
+प्रणीतौ : under the guidance
+अर्भकं : the child
+उक्षितम् : the unborn in the womb
+वधीः : slay
+पितरं : father
+मातरं : mother
+प्रिया : dear
+रीरिषः : hurt
+तनये : in their children
+आयुषि : in life
+गोषु : in cattle
+अश्वेषु : in horses
+भामितो : in anger
+गोघ्न : to the slayer of cattle
+रक्षा : protect
+अधि : over, upon
+देव : O god
+शर्म : shelter
+यच्छ : grant
+स्तुहि : praise
+श्रुतं : the renowned one
+युवानं : the ever young
+मृगं : a wild beast, lion
+जरित्रे : to the one who sings praise
+स्तवानो : being praised
+अन्यं : another
+वपन्तु : let them strike down
+सेनाः : armies
+णो : us
+त्वेषस्य : of the blazing one
+अव : down, away
+स्थिरा : the firm ones
+तनयाय : to their children
+मीढुष्टम : O most generous one
+शिवतम : O most gentle one
+परमे : on the highest
+वृक्ष : on the tree
+आयुधं : weapon
+निधाय : having laid down
+कृत्तिं : hide
+वसान : wearing
+आ : towards
+चर : walk
+पिनाकं : the bow Pinaka
+गहि : come
+विकिरिद : O you who scatter gifts
+विलोहित : O deep red one
+भगवः : O blessed lord
+सहस्रꣳ : a thousand
+ताः : those
+सहस्राणि : thousands
+सहस्रधा : in thousands of ways
+हेतयः : missiles
+पराचीना : turned away
+कृधि : make
+सहस्रशो : by the thousand
+भूम्याम् : on the earth
+तेषाꣳ : of them
+धन्वानि : bows
+तन्मसि : we unstring
+भवा : the Bhavas
+शर्वा : the Sharvas
+अधः : below
+दिवꣳ : heaven
+उपश्रिताः : dwelling in
+वृक्षेषु : in the trees
+सस्पिञ्जरा : tawny as young grass
+विलोहिताः : deep red
+विशिखासः : without hair
+कपर्दिनः : with matted hair
+अन्नेषु : in food
+विविध्यन्ति : they pierce
+पात्रेषु : in cups
+पिबतो : drinking
+जनान् : people
+पथां : of the paths
+ऐलबृदा : bringers of food
+यव्युधः : fighters
+तीर्थानि : the sacred fords
+प्रचरन्ति : they walk
+सृकावन्तो : with short weapons
+निषङ्गिणः : with swords
+दिशो : the directions
+वितस्थिरे : are spread through
+रुद्रेभ्यो : to the Rudras
+पृथिव्यां : on the earth
+दिवि : in heaven
+वातो : wind
+दश : ten
+दक्षिणा : to the south
+मृडयन्तु : may they make happy
+यं : whom
+द्विष्मो : we hate
+द्वेष्टि : hates
+तं : him, that one
+जम्भे : in the jaws
+दधामि : I place
+यजामहे : we worship
+यो : who
+रुद्रो : Rudra
+अग्नौ : in fire
+अप्सु : in the waters
+ओषधीषु : in the plants
+तस्मै : to him
+पाशा : snares
+मृत्यो : O Death
+मर्त्याय : for the mortal
+हन्तवे : to kill
+तान् : them
+यज्ञस्य : of worship
+मायया : by the power
+मृत्यवे : to Death
+स्वाहा : svaha, the call with which an offering is made
+प्राणानां : of the life breaths
+विष्णवे : to Vishnu
+पाहि : protect
+अग्नाविष्णू : O Agni and Vishnu
+वर्धन्तु : may they make grow
+वां : you both
+गिरः : songs
+गतम् : come, both of you
+मे : mine, for me
+चित्तं : mind
+म : mine, for me
+आधीतं : what the mind has grasped
+श्रोत्रं : hearing, the ear
+बलं : strength
+जरा : old age
+आत्मा : the self
+वर्म : armour
+परूꣳषि : joints
+शरीराणि : parts of the body
+ज्यैष्ठ्यं : eminence
+आधिपत्यं : authority
+जेमा : victory
+महिमा : greatness
+वरिमा : breadth
+प्रथिमा : extent, wide lands
+वर्ष्मा : height
+द्राघुया : length, an unbroken line
+वृद्धं : what has grown
+सत्यं : truth
+श्रद्धा : faith
+धनं : wealth
+क्रीडा : play
+जातं : what is born
+जनिष्यमाणं : what is yet to be born
+वित्तं : what is found, wealth in hand
+वेद्यं : what is still to be found
+भूतं : what has been
+ऋद्धं : what has prospered
+कॢप्तं : what is well arranged
+शं : well-being, peace
+प्रियं : what is dear
+भद्रं : good fortune
+द्रविणं : wealth
+यन्ता : a guide
+धर्ता : a supporter
+ज्ञात्रं : the power to teach
+सीरं : the plough
+ऋतं : sacred order
+शयनं : rest, sleep
+सूनृता : kind true speech
+घृतं : ghee
+मधु : honey, what is sweet
+जैत्रं : victory
+औद्भिद्यं : what springs from the soil
+विभु : plenty
+प्रभु : abundance
+बहु : much
+पूर्णं : fullness
+पूर्णतरं : greater fullness
+अश्मा : stone
+मृत्तिका : clay
+हिरण्यं : gold
+सीसं : lead
+श्यामं : dark metal
+लोहं : copper
+पशव : animals
+यज्ञेन : by worship
+कल्पन्तां : may they be made fit
+वसु : goods
+कर्म : work
+सविता : Savita, the sun who inspires
+सरस्वती : Sarasvati
+पूषा : Pusha, who nourishes
+त्वष्टा : Tvashta, the maker
+धाता : Dhata, who sets in place
+विश्वे : all
+देवा : the gods
+पृथिवी : the earth
+मूर्धा : the zenith, the head
+मन्थी : the Manthi cup
+वायव्यानि : the cups of Vayu
+आग्नीध्रं : the fire priest's place
+साम : the Saman, the sung verse
+दीक्षा : the vow of beginning
+व्रतं : discipline, a vow
+कल्पेताम् : may the two be made fit
+त्र्यवी : the cow of a year and a half
+दित्यवाट् : the bull of two years
+दित्यौही : the cow of two years
+पञ्चावी : the cow of two years and a half
+तुर्यवाट् : the bull of three years and a half
+तुर्यौही : the cow of three years and a half
+पष्ठवाट् : the bull of four years
+पष्ठौही : the cow of four years
+उक्षा : the breeding bull
+वशा : the barren cow
+कल्पतां : may it be made fit
+प्राणो : the in-breath
+व्यानो : the spread breath
+कल्पताꣳ : may it be made fit
+मनो : the mind
+यज्ञो : worship
+कल्पताम् : may it be made fit
+एका : one
+पञ्च : five
+सप्त : seven
+नव : nine
+षोडश : sixteen
+इडा : Ida, goddess of the offering
+देवाः : the gods
+पृथिवि : O Earth
+मनिष्ये : I shall think
+जनिष्ये : I shall bring forth
+वक्ष्यामि : I shall say
+वदिष्यामि : I shall go on saying
+मधुमतीं : sweet as honey
+देवेभ्यो : to the gods
+शुश्रूषेण्यां : pleasing to hear
+अवन्तु : may they protect
+शोभायै : so that it shines
+मदन्तु : may they rejoice
+शान्तिः : peace

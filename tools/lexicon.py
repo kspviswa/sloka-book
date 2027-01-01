@@ -29,7 +29,8 @@ NASAL = {**dict.fromkeys("kKgG", "N"), **dict.fromkeys("cCjJ", "Y"), **dict.from
 def norm(s):
     """One spelling for each word: a dot before a stop is that stop's own nasal, and an avagraha after long a only marks the join."""
     return re.sub(r"M(?=([kKgGcCjJwWqQtTdDpPbB]))", lambda m: NASAL[m.group(1)], s.replace("A''", "A").replace("A'", "A"))
-slp = lambda s: norm(transliterate(s.replace("ॐ", "ओम्"), Scheme.Devanagari, Scheme.Slp1))
+slp = lambda s: norm(transliterate(re.sub("[\u0951\u0952\u1cd0-\u1cff]", "", s).replace("ॐ", "ओम्").replace("ꣳ", "ं"),          # svara marks change the tune, not the word
+                                    Scheme.Devanagari, Scheme.Slp1))
 deva = lambda s: transliterate(s, Scheme.Slp1, Scheme.Devanagari)
 name = lambda x: repr(x).split(".")[-1]
 kosha, grammar = Kosha(f"{DATA}/kosha"), Vyakarana()

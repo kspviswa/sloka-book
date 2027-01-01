@@ -51,6 +51,7 @@ export function cutInto(word: string, members: string[]): Said[] | undefined {
     })
     best = next
   }
+  // Svara belongs to the joined text: the sung piece keeps its marks, the member standing alone has none.
   return best[n]?.cuts.slice(1).map((to, i, all): Said => { const sung = u.slice(all[i - 1] ?? 0, to).join(''); return sung === members[i] ? sung : [sung, members[i]] })
 }
 

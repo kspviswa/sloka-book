@@ -7,6 +7,7 @@ import { written, type Said } from './mine'
 import { samasa, tapWord, type Members } from './samasa'
 import { useSaved } from './settings'
 import { TamburaControl } from './TamburaControl'
+import { Sung } from './Sung'
 import { show } from './translit'
 import type { Book, Line, Script } from './types'
 
@@ -138,6 +139,7 @@ const Row = memo(function Row({ line, book, scripts, t, now, seek, hidden, times
   hidden: boolean; /** on the first line of a repeat */ times?: number; looped: boolean; open: boolean; more: (i?: number) => void; act: (what: 'hide' | 'repeat' | 'edit', i: number) => void; put: (i: number, words: Said[]) => void
 }) {
   const text = useMemo(() => scripts.map((s) => line.words.map((w) => show(written(w), book.lang, s))), [line, book, scripts.join()])
+  const draw = (i: number, s: Script) => <Sung text={written(line.words[i])} lang={book.lang} script={s} />
   // With its options open, a tap on a long word opens it into its samasa members, and a tap on a piece joins them again.
   const [known, setKnown] = useState<Members>()
   useEffect(() => { if (open) samasa(book)?.then(setKnown, () => {}) }, [open, book])
@@ -162,8 +164,8 @@ const Row = memo(function Row({ line, book, scripts, t, now, seek, hidden, times
     {scripts.map((s, si) => (
       <span key={s} className={`${s} ${si ? 'sub' : ''}`} lang={s === 'deva' ? 'sa' : s === 'taml' ? 'ta' : `${book.lang}-Latn`}>
         {text[si].map((w, i) => <Fragment key={i}>{taps[i]
-          ? <button {...ink(line.times[i], t)} data-cut aria-label={`${line.words[i].of ? 'Join' : 'Split'} ${w}`} onClick={() => put(line.i, taps[i]!)}>{w}</button>
-          : <span {...ink(line.times[i], t)}>{w}</span>}{' '}</Fragment>)}
+          ? <button {...ink(line.times[i], t)} data-cut aria-label={`${line.words[i].of ? 'Join' : 'Split'} ${w}`} onClick={() => put(line.i, taps[i]!)}>{draw(i, s)}</button>
+          : <span {...ink(line.times[i], t)}>{draw(i, s)}</span>}{' '}</Fragment>)}
       </span>
     ))}
     {hidden && <span className="tagged">Hidden</span>}

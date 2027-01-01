@@ -110,6 +110,12 @@ a { color: var(--zari); text-underline-offset: .2em; }
 .tray { display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem; padding: .25rem 1rem .9rem; animation: unfold .2s ease-out; }
 .tray button { min-height: 44px; padding: 0 1.1rem; border-radius: 22px; background: var(--silk-3); } .tray button:hover { background: var(--silk-4); }
 .tray .hint { flex-basis: 100%; margin: 0 0 .25rem; text-align: center; }
+/* Vedic svara on English and Tamil letters. Devanagari draws its own. Backgrounds, not positioned boxes: Safari leaves positioned letters out of the ink that fills a word. */
+.svara { --mark: var(--zari); --ink: linear-gradient(var(--mark) 0 0); background-repeat: no-repeat; --over: .1em; --under: 1.22em; } .taml .svara { --over: 0em; --under: 1.37em; }   /* clear of ā and ரு */
+.svara.low { background-image: var(--ink); background-size: calc(100% - .12em) .06em; background-position: 50% var(--under); }
+.svara.fall { background-image: var(--ink); background-size: .06em .3em; background-position: 50% var(--over); }
+.svara.long { background-image: var(--ink), var(--ink); background-size: .06em .3em; background-position: calc(50% - .08em) var(--over), calc(50% + .08em) var(--over); }
+.mword.chosen .svara { --mark: currentColor; }
 .row.open, .row.open.now { scale: .9; opacity: 1; cursor: default; } .row.open [data-cut] { font: inherit; cursor: pointer; text-decoration: underline dotted var(--zari) 2px; text-underline-offset: .3em; } .row.open .w[data-cut] { min-height: 44px; }
 .hid .row, .hid .row.now { opacity: .38; background: none; scale: .62; } .hid .row .w, .hid .row.now .w { color: var(--soft); background: none; padding-block: 0; } .tagged { font: 1.2rem/1.4 var(--sans); color: var(--pale); }
 .looped::before { content: ''; position: absolute; left: .5rem; top: 0; bottom: 0; width: 3px; background: var(--zari); } .times { font-size: .95rem; color: var(--zari); padding-top: .4rem; }
@@ -222,7 +228,7 @@ dialog.wide { width: min(46rem, calc(100vw - 1.5rem)); } dialog::backdrop { back
   .easel .art { aspect-ratio: auto; height: 22dvh; }
   .reader > header { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .1rem .4rem; padding: .35rem .75rem .35rem .35rem; }
   .modes { grid-column: 1 / -1; grid-row: 2; margin-left: .4rem; } .modes a { flex: 1; text-align: center; } .scripts { gap: .1rem; }
-  .row { padding: .55rem 1rem; scale: .8; }
+  .row { padding: .55rem 2.1rem; scale: .8; }   /* clear of the … button */
   .bench-body { grid-template-columns: minmax(0, 1fr); } .panel.empty { display: none; }
   .lines { padding: 0 1rem 4rem; } .bench-body.open .lines { padding-bottom: 75dvh; } .sloka .leaf { padding-left: 1.9rem; } .sloka .num { left: -.35rem; }
   .panel:not(.empty) { position: fixed; inset: auto 0 0; z-index: 8; max-height: 68dvh; border-radius: 20px 20px 0 0; padding: .5rem 1.15rem max(1.5rem, env(safe-area-inset-bottom)); box-shadow: 0 -10px 30px rgb(60 50 30 / .22); animation: rise .28s ease-out; }
